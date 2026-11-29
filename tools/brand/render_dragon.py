@@ -22,8 +22,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from render_brand import PAL, PIXEL, DENSITIES, HEADER, rgb, font, wordmark, word_width  # noqa: E402
-from PIL import Image, ImageDraw  # noqa: E402
+from render_brand import PAL, PIXEL, PAL_PIXEL_CARD, DENSITIES, HEADER, Canvas, CARD, TABS, TABS_S, DOT, SHADOW, VB_TIGHT, rgb, font, wordmark, word_width  # noqa: E402
+from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
 TEXT = 'stube.box'
 TEXT_PARTS = [('stube', '#FFFFFF'), ('.box', None)]  # None -> variant accent filled in
@@ -48,6 +48,48 @@ def dragon_fit(img, px, fill=0.66):
     out = Image.new('RGBA', (px, px), (0, 0, 0, 0))
     out.alpha_composite(img.resize((nw, nh), Image.LANCZOS), ((px - nw) // 2, (px - nh) // 2))
     return out
+
+
+def dragon_mark(p, px, dimg, small=False):
+    """In-app mark: gradient card + white dragon, i.e. the old flip-card with the triangle swapped out."""
+    c = Canvas(px, VB_TIGHT)
+    c.dy = 2
+    obj = c.layer()
+    for t in (TABS_S if small else TABS):
+        c.rrect(obj, t, rgb(p['deep']))
+    card = c.mask()
+    c.rrect(card, CARD, 255)
+    obj.paste(rgb(p['top']), (0, 0), c.split(card, True))
+    obj.paste(rgb(p['bot']), (0, 0), c.split(card, False))
+    s = 34 * c.k / max(dimg.size)
+    dd = dimg.resize((max(1, round(dimg.width * s)), max(1, round(dimg.height * s))), Image.LANCZOS)
+    obj.alpha_composite(dd, (round(c.x(54) - dd.width / 2), round(c.y(52) - dd.height / 2)))
+    if p.get('dot') and not small:
+        ImageDraw.Draw(obj).ellipse(c.box(DOT[0] - DOT[2], DOT[1] - DOT[2], DOT[0] + DOT[2], DOT[1] + DOT[2]), fill=rgb(p['dot']))
+    return obj.resize((px, px), Image.LANCZOS)
+
+
+def dragon_launcher(p, px, dimg):
+    """Launcher foreground: the card + dragon on the full 108 canvas, with shadow like before."""
+    c = Canvas(px, (0, 108))
+    c.dy = 2
+    obj = c.layer()
+    for t in TABS:
+        c.rrect(obj, t, rgb(p['deep']))
+    card = c.mask()
+    c.rrect(card, CARD, 255)
+    obj.paste(rgb(p['top']), (0, 0), c.split(card, True))
+    obj.paste(rgb(p['bot']), (0, 0), c.split(card, False))
+    s = 34 * c.k / max(dimg.size)
+    dd = dimg.resize((max(1, round(dimg.width * s)), max(1, round(dimg.height * s))), Image.LANCZOS)
+    obj.alpha_composite(dd, (round(c.x(54) - dd.width / 2), round(c.y(52) - dd.height / 2)))
+    if p.get('dot'):
+        ImageDraw.Draw(obj).ellipse(c.box(DOT[0] - DOT[2], DOT[1] - DOT[2], DOT[0] + DOT[2], DOT[1] + DOT[2]), fill=rgb(p['dot']))
+    a = obj.getchannel('A').filter(ImageFilter.GaussianBlur(SHADOW['blur'] * c.k))
+    a = a.point(lambda v: int(v * SHADOW['alpha']))
+    sh = c.layer()
+    sh.paste((0, 0, 0, 255), (0, int(round(SHADOW['dy'] * c.k))), a)
+    return Image.alpha_composite(sh, obj).resize((px, px), Image.LANCZOS)
 
 
 def rm(path, removed):
@@ -135,12 +177,12 @@ def android(res, font_path, dragon_path, tfont=None):
         for dens, k in DENSITIES.items():  # launcher foregrounds keep density structure + names
             d = os.path.join(res, f'mipmap-{dens}')
             os.makedirs(d, exist_ok=True)
-            dragon_fit(dragon, round(108 * k)).save(os.path.join(d, f'stubebox_icon_{key}_foreground.png'))
+            dragon_launcher(p, round(108 * k), dragon).save(os.path.join(d, f'stubebox_icon_{key}_foreground.png'))
             written += 1
         d = os.path.join(res, 'drawable-xxxhdpi')
         os.makedirs(d, exist_ok=True)
-        dragon_fit(dragon, 256, fill=0.85).save(os.path.join(d, f'stubebox_mark_{key}.png'))
-        dragon_fit(dragon, 128, fill=0.85).save(os.path.join(d, f'stubebox_mark_small_{key}.png'))
+        dragon_mark(p, 256, dragon).save(os.path.join(d, f'stubebox_mark_{key}.png'))
+        dragon_mark(p, 128, dragon, small=True).save(os.path.join(d, f'stubebox_mark_small_{key}.png'))
         dragon_fit(dragon, 432).save(os.path.join(d, f'stubebox_splash_static_{key}.png'))
         written += 3
         for n in (f'stubebox_mark_{key}.xml', f'stubebox_mark_small_{key}.xml',
@@ -178,7 +220,7 @@ def stage(res, dragon_path):
     dragon = load_dragon(dragon_path)
     removed, written = [], 0
     for dens, k in DENSITIES.items():
-        dragon_fit(dragon, round(108 * k)).save(
+        dragon_launcher(PAL_PIXEL_CARD, round(108 * k), dragon).save(
             os.path.join(res, f'mipmap-{dens}', 'stubebox_icon_pixel_foreground.png'))
         written += 1
         stage_splash_name_text(round(200 * k), round(80 * k)).save(
@@ -186,8 +228,8 @@ def stage(res, dragon_path):
         written += 1
     d = os.path.join(res, 'drawable-xxxhdpi')
     os.makedirs(d, exist_ok=True)
-    dragon_fit(dragon, 256, fill=0.85).save(os.path.join(d, 'stubebox_mark_pixel.png'))
-    dragon_fit(dragon, 128, fill=0.85).save(os.path.join(d, 'stubebox_mark_small_pixel.png'))
+    dragon_mark(PAL_PIXEL_CARD, 256, dragon).save(os.path.join(d, 'stubebox_mark_pixel.png'))
+    dragon_mark(PAL_PIXEL_CARD, 128, dragon, small=True).save(os.path.join(d, 'stubebox_mark_small_pixel.png'))
     dragon_fit(dragon, 432).save(os.path.join(d, 'stubebox_splash_static_pixel.png'))
     written += 3
     for n in ('stubebox_mark_pixel.xml', 'stubebox_mark_small_pixel.xml',

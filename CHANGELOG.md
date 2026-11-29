@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.2.0 — 2026-11-29
+
+### ✨ New features
+
+- **🐉 App icons: white dragon on the variant card**
+
 ## core-1.1.0 — 2026-11-27
 
 ### ✨ New features
