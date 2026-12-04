@@ -2866,14 +2866,6 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         }
     }
 
-    }
-
-    }
-
-    }
-
-    }
-
     /** Live TV latency preset (a [LiveLatency] name). */
     val liveLatencyMode: Flow<String> = prefsFlow { prefs ->
         // Also report Balanced before the startup migration coroutine completes, so an auto-resumed
