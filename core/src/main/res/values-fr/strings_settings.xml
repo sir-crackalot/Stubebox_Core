@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Note</string>
     <string name="settings_sort_date_added">Date d’ajout</string>
-    <string name="settings_mini_player">Mini-lecteur</string>
-    <string name="settings_mini_player_description">Le petit lecteur flottant qui s’affiche lorsque vous ancrez une chaîne (PiP) pendant la navigation. Modifiez ces réglages ici, ou à la volée avec les boutons de redimensionnement et de déplacement du mini-lecteur.</string>
     <string name="settings_size">Taille</string>
-    <string name="settings_position">Position</string>
     <string name="settings_home_screen">Écran d’accueil</string>
     <string name="settings_sections">Sections</string>
     <string name="settings_hidden_sections">Les sections masquées restent répertoriées afin que vous puissiez les réactiver.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Reprendre le dernier programme</string>
     <string name="settings_remote_action_focus_now_playing">Cibler Lecture en cours</string>
     <string name="settings_remote_action_expand_now_playing">Agrandir Lecture en cours</string>
-    <string name="settings_remote_action_mini_player">Déplacer vers le mini-lecteur</string>
     <string name="settings_remote_action_play_pause">Lire ou mettre en pause</string>
     <string name="settings_remote_action_page_first">Page vers les premiers éléments</string>
     <string name="settings_remote_action_page_last">Page vers les derniers éléments</string>
@@ -237,8 +233,6 @@
     <string name="settings_preview_audio_description">Lire le son dans l’aperçu en direct</string>
     <string name="settings_preview_on_ok">OK affiche d’abord l’aperçu</string>
     <string name="settings_preview_on_ok_description">OK lit la chaîne dans l’aperçu, un second OK l’ouvre en plein écran</string>
-    <string name="settings_mini_player_root">Mini-lecteur</string>
-    <string name="settings_mini_player_root_description">Taille et position du mini-lecteur ancré</string>
     <string name="settings_pip_on_leave">Picture-in-picture en quittant l’app</string>
     <string name="settings_pip_on_leave_description">La vidéo continue dans une petite fenêtre quand vous appuyez sur Accueil</string>
     <string name="settings_prefer_sdr_description">Quand un flux propose une image SDR et une image HDR, l’image SDR est lue : pour un téléviseur où le HDR paraît délavé ou trop sombre. Un flux uniquement HDR reste en HDR. ExoPlayer uniquement.</string>
@@ -388,7 +382,6 @@
     <string name="settings_search_keywords_sound">son direct aperçu</string>
     <string name="settings_search_keywords_audio">volume fort faible synchronisation labiale décalage piste audio langue</string>
     <string name="settings_search_keywords_channel_numbers">chaîne numéro accès direct saisir chiffres pavé numérique zap lcn</string>
-    <string name="settings_search_keywords_mini">ancré pip mini-lecteur taille position échelle pourcentage coin déplacer</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr plage dynamique standard image délavée sombre</string>
     <string name="settings_search_keywords_afr">afr rafraîchissement fréquence hz saccades 24fps 25fps 50hz 60hz affichage mode adaptation</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 récepteur audio</string>
@@ -1203,9 +1196,6 @@
     <string name="settings_gesture_sensitivity">Sensibilité des gestes</string>
     <string name="settings_downloads_wifi_only">Télécharger en Wi-Fi uniquement</string>
     <string name="settings_downloads_wifi_only_description">Attendre le Wi-Fi au lieu d’utiliser les données mobiles</string>
-    <string name="settings_mini_player_style_description">Comment la lecture vous suit pendant que vous naviguez</string>
-    <string name="settings_mini_player_style_floating">Fenêtre flottante</string>
-    <string name="settings_mini_player_style_docked">Barre ancrée</string>
     <string name="settings_pip_size">Taille de la fenêtre</string>
     <string name="settings_pip_size_small">Petite</string>
     <string name="settings_pip_size_medium">Moyenne</string>
@@ -1556,7 +1546,6 @@
     <string name="settings_line_resume">Quand un film a une position enregistrée</string>
     <string name="settings_line_autoplay">Et jusqu’à la saison suivante</string>
     <string name="settings_line_tiles">Chaque vignette est un flux de plus</string>
-    <string name="settings_line_mini">Taille et position</string>
     <string name="settings_line_pip">Continuer à regarder dans une petite fenêtre</string>
     <string name="settings_line_rec_reserve">Ne jamais enregistrer sur toutes les connexions</string>
     <string name="settings_line_rec_watching">Sans second flux</string>
@@ -1602,7 +1591,6 @@
     <string name="settings_help_preview_on_ok">Choisissez où OK sur une chaîne la lit d’abord dans l’aperçu, et où un nouvel OK sur la même chaîne l’ouvre en plein écran. Dans TV en direct, l’aperçu reste alors sur cette chaîne pendant que vous parcourez la liste. Là où c’est désactivé, OK ouvre la chaîne en plein écran tout de suite et l’aperçu suit la sélection.</string>
     <string name="settings_help_timeshift_window">Jusqu’où Mettre en pause et revenir en arrière peut remonter sur une chaîne sans replay. Plus long garde davantage de la chaîne dans le stockage de l’appareil.</string>
     <string name="settings_help_resume">Demander propose Reprendre ou Recommencer quand un film ou un épisode a une position enregistrée. Toujours reprendre continue où vous vous êtes arrêté ; Ne jamais reprendre recommence au début.</string>
-    <string name="settings_help_mini">Le petit lecteur qui garde une chaîne dans un coin pendant que vous naviguez. Choisissez sa taille et son coin.</string>
     <string name="settings_help_pip">Appuyez sur Accueil ou ouvrez une autre app pendant qu’une vidéo est lue en plein écran ou dans le mini-lecteur : elle continue dans une petite fenêtre par-dessus le reste du téléviseur. Rouvrez Stubebox pour la retrouver en plein écran ; fermez la fenêtre pour arrêter la lecture. Multivue reste dans Stubebox.</string>
     <string name="settings_key_palette">Palette</string>
     <string name="settings_live_preview_note">Les changements s’affichent ici au fil de vos déplacements, avant de quitter la ligne.</string>

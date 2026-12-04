@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Bewertung</string>
     <string name="settings_sort_date_added">Hinzugefügt am</string>
-    <string name="settings_mini_player">Mini-Player</string>
-    <string name="settings_mini_player_description">Der kleine schwebende Player, der angezeigt wird, wenn Sie beim Durchsuchen einen Sender andocken (PiP). Ändern Sie diese Einstellungen hier oder direkt über die Schaltflächen zum Ändern der Größe und Verschieben am Mini-Player.</string>
     <string name="settings_size">Größe</string>
-    <string name="settings_position">Position</string>
     <string name="settings_home_screen">Startbildschirm</string>
     <string name="settings_sections">Bereiche</string>
     <string name="settings_hidden_sections">Ausgeblendete Bereiche bleiben aufgeführt, damit Sie sie wieder einschalten können.</string>
@@ -79,7 +76,7 @@
     <string name="settings_help_player_short_ok">Ein kurzes OK im Vollbild-Player blendet die Steuerung ein. Wählen Sie Senderliste oder Programmübersicht, um bei Live-Sendern stattdessen diese zu öffnen; jede andere Taste, die der Player nicht nutzt, blendet weiterhin die Steuerung ein. Filme und Episoden zeigen immer die Steuerung.</string>
     <string name="settings_player_swap_channel_keys">Sender hoch/runter tauschen</string>
     <string name="settings_player_swap_channel_keys_description">CH+ und Hoch wechseln zum vorherigen Sender</string>
-    <string name="settings_help_player_swap_channel_keys">Normalerweise wechseln CH+ und Steuerkreuz-Hoch zum nächsten Sender, CH− und Runter zum vorherigen. Schalten Sie dies ein, um beides beim Fernsehen zu tauschen, im Vollbild und im Mini-Player. Listen beim Stöbern sind nicht betroffen.</string>
+    <string name="settings_help_player_swap_channel_keys">Normalerweise wechseln CH+ und Steuerkreuz-Hoch zum nächsten Sender, CH− und Runter zum vorherigen. Schalten Sie dies ein, um beides beim Fernsehen zu tauschen, im Vollbild. Listen beim Stöbern sind nicht betroffen.</string>
     <string name="settings_player_number_keys_tune">Zifferntasten wählen Sender</string>
     <string name="settings_player_number_keys_tune_description">Eine Sendernummer im Live-Player eingeben</string>
     <string name="settings_help_player_number_keys_tune">Geben Sie im Live-Player im Vollbild eine Sendernummer auf der Fernbedienung ein, um zu diesem Sender zu springen. Schalten Sie dies aus, um die Zifferntasten für Ihre Fernbedienungs-Kurzbefehle freizuhalten. Für die Eingabe muss außerdem Sendernummern in den Live-TV-Einstellungen eingeschaltet sein.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Zuletzt Gesehenes fortsetzen</string>
     <string name="settings_remote_action_focus_now_playing">Aktuelle Wiedergabe fokussieren</string>
     <string name="settings_remote_action_expand_now_playing">Aktuelle Wiedergabe vergrößern</string>
-    <string name="settings_remote_action_mini_player">In Mini-Player verschieben</string>
     <string name="settings_remote_action_play_pause">Wiedergabe oder Pause</string>
     <string name="settings_remote_action_page_first">Zu ersten Einträgen blättern</string>
     <string name="settings_remote_action_page_last">Zu letzten Einträgen blättern</string>
@@ -236,8 +232,6 @@
     <string name="settings_preview_audio_description">Ton in der Live-Vorschau wiedergeben</string>
     <string name="settings_preview_on_ok">OK zeigt zuerst die Vorschau</string>
     <string name="settings_preview_on_ok_description">OK spielt den Sender in der Vorschau ab, ein zweites OK öffnet ihn im Vollbild</string>
-    <string name="settings_mini_player_root">Mini-Player</string>
-    <string name="settings_mini_player_root_description">Größe und Position des angedockten Mini-Players</string>
     <string name="settings_pip_on_leave">Bild-im-Bild beim Verlassen der App</string>
     <string name="settings_pip_on_leave_description">Das Video läuft in einem kleinen Fenster weiter, wenn Sie Home drücken</string>
     <string name="settings_prefer_sdr_description">Bietet ein Stream ein SDR- und ein HDR-Bild, wird das SDR-Bild abgespielt: für Fernseher, auf denen HDR blass oder zu dunkel aussieht. Ein Stream nur mit HDR bleibt HDR. Nur ExoPlayer.</string>
@@ -357,7 +351,7 @@
     <string name="settings_vp_cat_frame_rate_summary">Bildschirm an das Video anpassen</string>
     <string name="settings_vp_cat_streaming">Streaming</string>
     <string name="settings_vp_cat_live_tuning">Live-Abstimmung</string>
-    <string name="settings_vp_cat_multiview">Multiview und Mini-Player</string>
+    <string name="settings_vp_cat_multiview">Multiview</string>
     <string name="settings_vp_cat_multiview_summary_mobile">Mehrere Live-Sender gleichzeitig</string>
     <string name="settings_vp_cat_languages">Sprachen und Untertitel</string>
     <string name="settings_group_summary_app">Sprache, Start, Updates und App-Infos</string>
@@ -386,7 +380,6 @@
     <string name="settings_search_keywords_sound">Ton Live Vorschau</string>
     <string name="settings_search_keywords_audio">Lautstärke laut leise Lippensynchron Verzögerung Tonspur Sprache</string>
     <string name="settings_search_keywords_channel_numbers">Sender Nummer direkt einschalten eingeben Ziffern Tastenfeld numerisch zappen lcn</string>
-    <string name="settings_search_keywords_mini">angedockt pip Mini-Player Größe Position skalieren Prozent Ecke verschieben</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr Standard-Dynamikumfang blass dunkel Bild</string>
     <string name="settings_search_keywords_afr">afr Bildwiederholfrequenz hz Ruckeln 24fps 25fps 50hz 60hz Anzeigemodus anpassen</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 Receiver Audio</string>
@@ -1182,9 +1175,6 @@
     <string name="settings_gesture_sensitivity">Gestenempfindlichkeit</string>
     <string name="settings_downloads_wifi_only">Nur über WLAN herunterladen</string>
     <string name="settings_downloads_wifi_only_description">Auf WLAN warten, statt mobile Daten zu nutzen</string>
-    <string name="settings_mini_player_style_description">Wie die Wiedergabe dir beim Stöbern folgt</string>
-    <string name="settings_mini_player_style_floating">Schwebendes Fenster</string>
-    <string name="settings_mini_player_style_docked">Angedockte Leiste</string>
     <string name="settings_pip_size">Fenstergröße</string>
     <string name="settings_pip_size_small">Klein</string>
     <string name="settings_pip_size_medium">Mittel</string>
@@ -1528,7 +1518,6 @@
     <string name="settings_line_resume">Wenn ein Film eine gespeicherte Position hat</string>
     <string name="settings_line_autoplay">Und weiter in die nächste Staffel</string>
     <string name="settings_line_tiles">Jede Kachel ist ein weiterer Stream</string>
-    <string name="settings_line_mini">Größe und Position</string>
     <string name="settings_line_pip">In einem kleinen Fenster weiterschauen</string>
     <string name="settings_line_rec_reserve">Nie auf allen Verbindungen aufnehmen</string>
     <string name="settings_line_rec_watching">Kein zweiter Stream</string>
@@ -1574,8 +1563,7 @@
     <string name="settings_help_preview_on_ok">Wählen Sie, wo OK einen Sender zuerst in der Vorschau abspielt und ein weiteres OK auf demselben Sender ihn im Vollbild öffnet. In Live-TV bleibt die Vorschau dann beim Blättern auf diesem Sender. Wo es aus ist, öffnet OK den Sender sofort im Vollbild, und die Vorschau folgt der Auswahl.</string>
     <string name="settings_help_timeshift_window">Wie weit „Live-TV pausieren und zurückspulen“ bei einem Sender ohne Catch-up zurückgehen kann. Länger hält mehr vom Sender im Speicher dieses Geräts.</string>
     <string name="settings_help_resume">Fragen bietet Fortsetzen oder Von vorn an, wenn ein Film oder eine Folge eine gespeicherte Position hat. Immer fortsetzen macht dort weiter, wo Sie aufgehört haben; Nie fortsetzen beginnt von vorn.</string>
-    <string name="settings_help_mini">Der kleine Player, der einen Sender in einer Ecke weiterlaufen lässt, während Sie stöbern. Wählen Sie Größe und Ecke.</string>
-    <string name="settings_help_pip">Drücken Sie Home oder öffnen Sie eine andere App, während ein Video im Vollbild oder im Mini-Player läuft, und es spielt in einem kleinen Fenster über dem Rest des Fernsehers weiter. Öffnen Sie Stubebox erneut, um es wieder im Vollbild zu sehen; schließen Sie das Fenster, um die Wiedergabe zu beenden. Multiview bleibt in Stubebox.</string>
+    <string name="settings_help_pip">Drücken Sie Home oder öffnen Sie eine andere App, während ein Video im Vollbild läuft, und es spielt in einem kleinen Fenster über dem Rest des Fernsehers weiter. Öffnen Sie Stubebox erneut, um es wieder im Vollbild zu sehen; schließen Sie das Fenster, um die Wiedergabe zu beenden. Multiview bleibt in Stubebox.</string>
     <string name="settings_key_palette">Palette</string>
     <string name="settings_live_preview_note">Änderungen erscheinen hier schon beim Durchgehen, bevor Sie die Zeile verlassen.</string>
     <string name="settings_synced_at">Synchronisiert <xliff:g id="when">%1$s</xliff:g></string>
@@ -1711,7 +1699,7 @@
     <string name="settings_bg_preview_note">Live-TV mit diesem Hintergrund. Änderungen erscheinen beim Bewegen.</string>
     <string name="settings_root_hint_mobile">Halten Sie eine Zeile, um sie an Schnellzugriff anzuheften</string>
     <string name="settings_card_layout_mobile">Navigation, Start, Listen, Menüs</string>
-    <string name="settings_card_watching_mobile">Springen, Fortsetzen, Mini-Player, Aufnahme</string>
+    <string name="settings_card_watching_mobile">Springen, Fortsetzen, Aufnahme</string>
     <string name="settings_line_live_preview_mobile">Den gewählten Sender oben in Live-TV abspielen</string>
     <string name="settings_line_hw_mobile">Den Decoder des Telefons verwenden</string>
     <string name="settings_line_surround_mobile">5.1 und 7.1, wie das Telefon sie bekommt</string>

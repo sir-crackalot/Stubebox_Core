@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Értékelés</string>
     <string name="settings_sort_date_added">Hozzáadás dátuma</string>
-    <string name="settings_mini_player">Mini lejátszó</string>
-    <string name="settings_mini_player_description">A kis lebegő lejátszó, amit akkor kapsz, ha böngészés közben dokkolsz (PiP) egy csatornát. Itt módosíthatod, vagy menet közben a mini lejátszó átméretezés / mozgatás gombjaival.</string>
     <string name="settings_size">Méret</string>
-    <string name="settings_position">Pozíció</string>
     <string name="settings_home_screen">Kezdőképernyő</string>
     <string name="settings_sections">Szakaszok</string>
     <string name="settings_hidden_sections">A rejtett szakaszok listázva maradnak, hogy vissza tudd kapcsolni őket.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Utoljára nézett folytatása</string>
     <string name="settings_remote_action_focus_now_playing">Fókusz a Most játszottra</string>
     <string name="settings_remote_action_expand_now_playing">Most játszott teljes képernyőre</string>
-    <string name="settings_remote_action_mini_player">Áthelyezés a mini lejátszóba</string>
     <string name="settings_remote_action_play_pause">Lejátszás vagy szüneteltetés</string>
     <string name="settings_remote_action_page_first">Lapozás az első elemek felé</string>
     <string name="settings_remote_action_page_last">Lapozás az utolsó elemek felé</string>
@@ -281,8 +277,6 @@
     <string name="settings_preview_audio_description">Hang lejátszása az élő előnézetben</string>
     <string name="settings_preview_on_ok">Az OK először előnézetet mutat</string>
     <string name="settings_preview_on_ok_description">Az OK az előnézetben játssza le a csatornát, egy újabb OK teljes képernyőn nyitja meg</string>
-    <string name="settings_mini_player_root">Mini lejátszó</string>
-    <string name="settings_mini_player_root_description">A dokkolt mini lejátszó mérete és pozíciója</string>
     <string name="settings_pip_on_leave">Kép a képben az alkalmazás elhagyásakor</string>
     <string name="settings_pip_on_leave_description">A videó egy kis ablakban folytatódik, ha megnyomod a Kezdőlap gombot</string>
     <string name="settings_prefer_sdr_description">Ha egy stream SDR és HDR képet is kínál, az SDR kép játszódik le: olyan tévéhez, amelyen a HDR fakónak vagy túl sötétnek tűnik. A csak HDR-es stream HDR marad. Csak ExoPlayer.</string>
@@ -438,7 +432,6 @@
     <string name="settings_search_keywords_sound">hang élő előnézet</string>
     <string name="settings_search_keywords_audio">hangerő hangos halk szájszinkron késleltetés hangsáv nyelv</string>
     <string name="settings_search_keywords_channel_numbers">csatornaszám közvetlen hangolás számjegyek billentyűzet numerikus zapping lcn</string>
-    <string name="settings_search_keywords_mini">dokkolt pip mini lejátszó méret pozíció méretezés százalék sarok mozgatás</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr normál dinamikatartomány fakó sötét kép</string>
     <string name="settings_search_keywords_afr">afr frissítési frekvencia hz remegés 24fps 25fps 50hz 60hz megjelenítési mód igazítás</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 vevő hang</string>
@@ -1182,9 +1175,6 @@
     <string name="settings_gesture_sensitivity">Mozdulatok érzékenysége</string>
     <string name="settings_downloads_wifi_only">Letöltés csak Wi-Fin</string>
     <string name="settings_downloads_wifi_only_description">Várj a Wi-Fire mobiladat helyett</string>
-    <string name="settings_mini_player_style_description">Hogyan követ a lejátszás, amíg böngészel</string>
-    <string name="settings_mini_player_style_floating">Lebegő ablak</string>
-    <string name="settings_mini_player_style_docked">Rögzített sáv</string>
     <string name="settings_pip_size">Ablak mérete</string>
     <string name="settings_pip_size_small">Kicsi</string>
     <string name="settings_pip_size_medium">Közepes</string>
@@ -1528,7 +1518,6 @@
     <string name="settings_line_resume">Ha egy filmnek van mentett pozíciója</string>
     <string name="settings_line_autoplay">És tovább a következő évadba</string>
     <string name="settings_line_tiles">Minden csempe egy újabb adás</string>
-    <string name="settings_line_mini">Méret és pozíció</string>
     <string name="settings_line_pip">Nézd tovább egy kis ablakban</string>
     <string name="settings_line_rec_reserve">Soha ne rögzítsen minden kapcsolaton</string>
     <string name="settings_line_rec_watching">Nem egy második adás</string>
@@ -1574,7 +1563,6 @@
     <string name="settings_help_preview_on_ok">Válassza ki, hol játssza le az OK a csatornát először az előnézetben, és hol nyitja meg ugyanazon a csatornán egy újabb OK teljes képernyőn. Az élő tévében az előnézet ekkor ezen a csatornán marad, amíg böngészik. Ahol ki van kapcsolva, az OK azonnal teljes képernyőn nyitja meg a csatornát, és az előnézet követi a kijelölést.</string>
     <string name="settings_help_timeshift_window">Mennyit tud visszamenni az Élő tévé szüneteltetése és visszatekerése visszanézés nélküli csatornán. A hosszabb több tartalmat tárol a készüléken.</string>
     <string name="settings_help_resume">A Kérdezzen felajánlja a Folytatást vagy az Elölről kezdést, ha a filmnek vagy résznek van mentett pozíciója. A Mindig folytassa ott folytatja, ahol abbahagyta; a Soha ne folytassa az elejéről indít.</string>
-    <string name="settings_help_mini">A kis lejátszó, amely böngészés közben egy sarokban tovább viszi a csatornát. Válassza ki a méretét és a sarkot.</string>
     <string name="settings_help_pip">Nyomd meg a Kezdőlap gombot, vagy nyiss meg egy másik alkalmazást, miközben egy videó teljes képernyőn vagy a mini lejátszóban fut, és egy kis ablakban folytatódik a tévé többi része fölött. Nyisd meg újra az Stubebox-t, hogy visszakerüljön teljes képernyőre; zárd be az ablakot a lejátszás leállításához. A Többnézet az Stubebox-ben marad.</string>
     <string name="settings_key_palette">Paletta</string>
     <string name="settings_live_preview_note">A változások itt látszanak, még mielőtt elhagyná a sort.</string>

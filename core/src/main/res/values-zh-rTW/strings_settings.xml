@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">評分</string>
     <string name="settings_sort_date_added">新增日期</string>
-    <string name="settings_mini_player">迷你播放器</string>
-    <string name="settings_mini_player_description">瀏覽時將頻道停駐為子母畫面 (PiP) 後顯示的小型浮動播放器。您可以在此變更這些設定，也可以使用迷你播放器本身的調整大小／移動按鈕即時變更。</string>
     <string name="settings_size">大小</string>
-    <string name="settings_position">位置</string>
     <string name="settings_home_screen">主畫面</string>
     <string name="settings_sections">區段</string>
     <string name="settings_hidden_sections">隱藏的區段仍會列出，方便您再次開啟。</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">繼續上次觀看</string>
     <string name="settings_remote_action_focus_now_playing">聚焦正在播放</string>
     <string name="settings_remote_action_expand_now_playing">展開正在播放</string>
-    <string name="settings_remote_action_mini_player">移到迷你播放器</string>
     <string name="settings_remote_action_play_pause">播放或暫停</string>
     <string name="settings_remote_action_page_first">向前段項目翻頁</string>
     <string name="settings_remote_action_page_last">向後段項目翻頁</string>
@@ -235,8 +231,6 @@
     <string name="settings_preview_audio_description">在直播預覽中播放聲音</string>
     <string name="settings_preview_on_ok">按 OK 先預覽</string>
     <string name="settings_preview_on_ok_description">按 OK 在預覽中播放頻道，再按一次 OK 以全螢幕開啟</string>
-    <string name="settings_mini_player_root">迷你播放器</string>
-    <string name="settings_mini_player_root_description">已停駐迷你播放器的大小和位置</string>
     <string name="settings_pip_on_leave">離開應用程式時使用子母畫面</string>
     <string name="settings_pip_on_leave_description">按首頁鍵時，影片會在小視窗中繼續播放</string>
     <string name="settings_prefer_sdr_description">當串流同時提供 SDR 和 HDR 畫面時，播放 SDR 畫面：適合 HDR 看起來泛白或過暗的電視。僅有 HDR 的串流仍為 HDR。僅限 ExoPlayer。</string>
@@ -384,7 +378,6 @@
     <string name="settings_search_keywords_sound">聲音 直播 預覽</string>
     <string name="settings_search_keywords_audio">音量 大聲 小聲 對嘴同步 延遲 音軌 語言</string>
     <string name="settings_search_keywords_channel_numbers">頻道 編號 直接選台 輸入 數字 鍵盤 數字鍵 換台 LCN</string>
-    <string name="settings_search_keywords_mini">停駐 子母畫面 迷你播放器 大小 位置 縮放 百分比 角落 移動</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr 標準動態範圍 泛白 過暗 畫面</string>
     <string name="settings_search_keywords_afr">AFR 更新率 Hz 畫面抖動 24fps 25fps 50Hz 60Hz 顯示模式 配合</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 接收器 音訊</string>
@@ -1161,9 +1154,6 @@
     <string name="settings_gesture_sensitivity">手勢靈敏度</string>
     <string name="settings_downloads_wifi_only">僅在 Wi-Fi 下下載</string>
     <string name="settings_downloads_wifi_only_description">等待 Wi-Fi，而不使用行動數據</string>
-    <string name="settings_mini_player_style_description">瀏覽清單時播放如何跟著你</string>
-    <string name="settings_mini_player_style_floating">浮動視窗</string>
-    <string name="settings_mini_player_style_docked">停駐列</string>
     <string name="settings_pip_size">視窗大小</string>
     <string name="settings_pip_size_small">小</string>
     <string name="settings_pip_size_medium">中</string>
@@ -1500,7 +1490,6 @@
     <string name="settings_line_resume">電影有已儲存位置時</string>
     <string name="settings_line_autoplay">並接著播下一季</string>
     <string name="settings_line_tiles">每個畫面都占一路串流</string>
-    <string name="settings_line_mini">大小和位置</string>
     <string name="settings_line_pip">在小視窗中繼續觀看</string>
     <string name="settings_line_rec_reserve">絕不占滿所有連線錄製</string>
     <string name="settings_line_rec_watching">不占用第二路串流</string>
@@ -1546,7 +1535,6 @@
     <string name="settings_help_preview_on_ok">選擇在哪裡按頻道上的 OK 會先在預覽中播放，在同一頻道上再按一次 OK 才以全螢幕開啟。在直播電視中，瀏覽時預覽會停留在該頻道。關閉時，按 OK 會立即以全螢幕開啟頻道，預覽跟隨所選項目。</string>
     <string name="settings_help_timeshift_window">在沒有回看的頻道上，「暫停和倒轉直播電視」最多能倒轉多久。越長，此裝置儲存空間中保留的頻道內容越多。</string>
     <string name="settings_help_resume">「詢問是否繼續」會在電影或集數有已儲存位置時提供「繼續」或「從頭開始」。「一律繼續」從上次停止處播放；「永不繼續」從頭開始。</string>
-    <string name="settings_help_mini">瀏覽時在角落繼續播放頻道的小播放器。可選擇大小和所在角落。</string>
     <string name="settings_help_pip">影片以全螢幕或在迷你播放器中播放時，按首頁鍵或開啟其他應用程式，影片會在電視其他畫面上方的小視窗中繼續播放。再次開啟 Stubebox 即可回到全螢幕；關閉視窗即停止播放。多畫面只在 Stubebox 內使用。</string>
     <string name="settings_key_palette">調色盤</string>
     <string name="settings_live_preview_note">移動時變更就會顯示在這裡，無需離開該列。</string>

@@ -39,7 +39,6 @@
     <string name="player_tool_speed">വേഗത</string>
     <string name="player_tool_aspect">അനുപാതം</string>
     <string name="player_tool_quality">നിലവാരം</string>
-    <string name="player_tool_mini">മിനി</string>
     <string name="player_tool_audio_only">ഓഡിയോ മാത്രം</string>
     <string name="player_tool_engine">പ്ലെയർ</string>
     <string name="player_tool_info">വിവരം</string>

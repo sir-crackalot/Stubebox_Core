@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Beoordeling</string>
     <string name="settings_sort_date_added">Datum toegevoegd</string>
-    <string name="settings_mini_player">Minispeler</string>
-    <string name="settings_mini_player_description">De kleine zwevende speler die verschijnt wanneer je tijdens het bladeren een zender vastzet (PiP). Pas deze instellingen hier aan, of rechtstreeks met de knoppen voor vergroten/verkleinen en verplaatsen op de minispeler zelf.</string>
     <string name="settings_size">Grootte</string>
-    <string name="settings_position">Positie</string>
     <string name="settings_home_screen">Startscherm</string>
     <string name="settings_sections">Secties</string>
     <string name="settings_hidden_sections">Verborgen secties blijven in de lijst staan, zodat je ze weer kunt inschakelen.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Laatst bekeken hervatten</string>
     <string name="settings_remote_action_focus_now_playing">Focus op Wordt nu afgespeeld</string>
     <string name="settings_remote_action_expand_now_playing">Wordt nu afgespeeld vergroten</string>
-    <string name="settings_remote_action_mini_player">Naar minispeler verplaatsen</string>
     <string name="settings_remote_action_play_pause">Afspelen of pauzeren</string>
     <string name="settings_remote_action_page_first">Pagina naar eerste items</string>
     <string name="settings_remote_action_page_last">Pagina naar laatste items</string>
@@ -236,8 +232,6 @@
     <string name="settings_preview_audio_description">Speel geluid af tijdens de livevoorvertoning</string>
     <string name="settings_preview_on_ok">OK toont eerst het voorbeeld</string>
     <string name="settings_preview_on_ok_description">OK speelt het kanaal af in het voorbeeld, nog een keer OK opent het schermvullend</string>
-    <string name="settings_mini_player_root">Minispeler</string>
-    <string name="settings_mini_player_root_description">Grootte en positie van de vastgezette minispeler</string>
     <string name="settings_pip_on_leave">Beeld-in-beeld bij het verlaten van de app</string>
     <string name="settings_pip_on_leave_description">De video speelt verder in een klein venster als je op Home drukt</string>
     <string name="settings_prefer_sdr_description">Als een stream zowel een SDR- als een HDR-beeld biedt, wordt het SDR-beeld afgespeeld: voor een tv waarop HDR flets of te donker oogt. Een stream met alleen HDR blijft HDR. Alleen ExoPlayer.</string>
@@ -386,7 +380,6 @@
     <string name="settings_search_keywords_sound">geluid live voorvertoning</string>
     <string name="settings_search_keywords_audio">volume luid zacht lipsynchronisatie vertraging audiospoor taal</string>
     <string name="settings_search_keywords_channel_numbers">zender nummer direct afstemmen typen cijfers toetsenblok numeriek zappen lcn</string>
-    <string name="settings_search_keywords_mini">vastgezet pip minispeler grootte positie schaal percentage hoek verplaatsen</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr standaard dynamisch bereik flets donker beeld</string>
     <string name="settings_search_keywords_afr">afr vernieuwingsfrequentie hz schokken 24fps 25fps 50hz 60hz weergavemodus afstemmen</string>
     <string name="settings_search_keywords_surround">dolby DTS 5.1 7.1 ontvanger audio</string>
@@ -1182,9 +1175,6 @@
     <string name="settings_gesture_sensitivity">Gevoeligheid van gebaren</string>
     <string name="settings_downloads_wifi_only">Alleen downloaden via wifi</string>
     <string name="settings_downloads_wifi_only_description">Wachten op wifi in plaats van mobiele data gebruiken</string>
-    <string name="settings_mini_player_style_description">Hoe het spelen met je meegaat terwijl je rondkijkt</string>
-    <string name="settings_mini_player_style_floating">Zwevend venster</string>
-    <string name="settings_mini_player_style_docked">Vaste balk</string>
     <string name="settings_pip_size">Venstergrootte</string>
     <string name="settings_pip_size_small">Klein</string>
     <string name="settings_pip_size_medium">Middel</string>
@@ -1528,7 +1518,6 @@
     <string name="settings_line_resume">Als een film een opgeslagen positie heeft</string>
     <string name="settings_line_autoplay">En door naar het volgende seizoen</string>
     <string name="settings_line_tiles">Elke tegel is een extra stream</string>
-    <string name="settings_line_mini">Grootte en positie</string>
     <string name="settings_line_pip">Verder kijken in een klein venster</string>
     <string name="settings_line_rec_reserve">Nooit op alle verbindingen opnemen</string>
     <string name="settings_line_rec_watching">Geen tweede stream</string>
@@ -1574,7 +1563,6 @@
     <string name="settings_help_preview_on_ok">Kies waar OK op een kanaal het eerst in het voorbeeld afspeelt en nog een keer OK op hetzelfde kanaal het schermvullend opent. In Live tv blijft het voorbeeld dan op dat kanaal terwijl je bladert. Waar het uit staat, opent OK het kanaal meteen schermvullend en volgt het voorbeeld de selectie.</string>
     <string name="settings_help_timeshift_window">Hoe ver Live tv pauzeren en terugspoelen terug kan op een zender zonder terugkijken. Langer bewaart meer van de zender in de opslag van dit apparaat.</string>
     <string name="settings_help_resume">Vragen biedt Hervatten of Opnieuw beginnen als een film of aflevering een opgeslagen positie heeft. Altijd hervatten gaat verder waar je was; Nooit hervatten begint vooraan.</string>
-    <string name="settings_help_mini">De kleine speler die een zender in een hoek laat doorlopen terwijl je bladert. Kies de grootte en de hoek.</string>
     <string name="settings_help_pip">Druk op Home of open een andere app terwijl een video schermvullend of in de minispeler speelt, en hij speelt verder in een klein venster boven de rest van de tv. Open Stubebox opnieuw om terug te gaan naar schermvullend; sluit het venster om het afspelen te stoppen. Multiview blijft in Stubebox.</string>
     <string name="settings_key_palette">Palet</string>
     <string name="settings_live_preview_note">Wijzigingen verschijnen hier terwijl je beweegt, nog voor je de rij verlaat.</string>

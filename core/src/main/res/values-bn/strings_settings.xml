@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">রেটিং</string>
     <string name="settings_sort_date_added">যোগ করার তারিখ</string>
-    <string name="settings_mini_player">মিনি-প্লেয়ার</string>
-    <string name="settings_mini_player_description">ব্রাউজ করার সময় কোনো চ্যানেল ডক (PiP) করলে যে ছোট ভাসমান প্লেয়ারটি দেখা যায়। এগুলো এখানে পরিবর্তন করুন, অথবা মিনি-প্লেয়ারের আকার পরিবর্তন / সরানোর বোতাম দিয়ে তাৎক্ষণিকভাবে পরিবর্তন করুন।</string>
     <string name="settings_size">আকার</string>
-    <string name="settings_position">অবস্থান</string>
     <string name="settings_home_screen">হোম স্ক্রিন</string>
     <string name="settings_sections">বিভাগগুলো</string>
     <string name="settings_hidden_sections">লুকানো বিভাগগুলো তালিকায় থাকবে, যাতে সেগুলো আবার চালু করতে পারেন।</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">সর্বশেষ দেখা চালিয়ে যান</string>
     <string name="settings_remote_action_focus_now_playing">Now Playing-এ ফোকাস</string>
     <string name="settings_remote_action_expand_now_playing">Now Playing বড় করুন</string>
-    <string name="settings_remote_action_mini_player">মিনি প্লেয়ারে নিন</string>
     <string name="settings_remote_action_play_pause">চালান বা বিরতি দিন</string>
     <string name="settings_remote_action_page_first">প্রথম আইটেমগুলোর দিকে পেজ</string>
     <string name="settings_remote_action_page_last">শেষ আইটেমগুলোর দিকে পেজ</string>
@@ -236,8 +232,6 @@
     <string name="settings_preview_audio_description">লাইভ প্রিভিউতে শব্দ চালান</string>
     <string name="settings_preview_on_ok">OK আগে প্রিভিউ দেখায়</string>
     <string name="settings_preview_on_ok_description">OK চ্যানেলটি প্রিভিউতে চালায়, আবার OK চাপলে ফুল স্ক্রিনে খোলে</string>
-    <string name="settings_mini_player_root">মিনি-প্লেয়ার</string>
-    <string name="settings_mini_player_root_description">ডক করা মিনি-প্লেয়ারের আকার ও অবস্থান</string>
     <string name="settings_pip_on_leave">অ্যাপ ছাড়লে পিকচার-ইন-পিকচার</string>
     <string name="settings_pip_on_leave_description">হোম চাপলে ভিডিওটি একটি ছোট উইন্ডোতে চলতে থাকে</string>
     <string name="settings_prefer_sdr_description">কোনো স্ট্রিমে SDR ও HDR দুই ধরনের ছবি থাকলে SDR ছবিটি চালানো হয়: যে টিভিতে HDR ফ্যাকাশে বা খুব অন্ধকার দেখায় তার জন্য। শুধু HDR থাকা স্ট্রিম HDR-ই থাকে। শুধু ExoPlayer-এ।</string>
@@ -386,7 +380,6 @@
     <string name="settings_search_keywords_sound">শব্দ লাইভ প্রিভিউ</string>
     <string name="settings_search_keywords_audio">ভলিউম জোরে আস্তে লিপ সিঙ্ক বিলম্ব অডিও ট্র্যাক ভাষা</string>
     <string name="settings_search_keywords_channel_numbers">চ্যানেল নম্বর সরাসরি টিউন টাইপ অঙ্ক কীপ্যাড সংখ্যাসূচক জ্যাপ lcn</string>
-    <string name="settings_search_keywords_mini">ডক-করা pip মিনি-প্লেয়ার আকার অবস্থান স্কেল শতাংশ কোণ সরান</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr স্ট্যান্ডার্ড ডাইনামিক রেঞ্জ ফ্যাকাশে অন্ধকার ছবি</string>
     <string name="settings_search_keywords_afr">afr রিফ্রেশ রেট hz জাডার 24fps 25fps 50hz 60hz ডিসপ্লে মোড মিল</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 রিসিভার অডিও</string>
@@ -1182,9 +1175,6 @@
     <string name="settings_gesture_sensitivity">অঙ্গভঙ্গির সংবেদনশীলতা</string>
     <string name="settings_downloads_wifi_only">শুধু Wi-Fi-তে ডাউনলোড</string>
     <string name="settings_downloads_wifi_only_description">মোবাইল ডেটার বদলে Wi-Fi-র জন্য অপেক্ষা করুন</string>
-    <string name="settings_mini_player_style_description">ব্রাউজ করার সময় প্লেব্যাক কীভাবে আপনার সঙ্গে থাকবে</string>
-    <string name="settings_mini_player_style_floating">ভাসমান উইন্ডো</string>
-    <string name="settings_mini_player_style_docked">আটকানো বার</string>
     <string name="settings_pip_size">উইন্ডোর আকার</string>
     <string name="settings_pip_size_small">ছোট</string>
     <string name="settings_pip_size_medium">মাঝারি</string>
@@ -1528,7 +1518,6 @@
     <string name="settings_line_resume">মুভির সংরক্ষিত অবস্থান থাকলে</string>
     <string name="settings_line_autoplay">এবং পরের সিজনেও</string>
     <string name="settings_line_tiles">প্রতিটি টাইল আরেকটি স্ট্রিম</string>
-    <string name="settings_line_mini">আকার ও অবস্থান</string>
     <string name="settings_line_pip">ছোট উইন্ডোতে দেখা চালিয়ে যান</string>
     <string name="settings_line_rec_reserve">সব সংযোগে কখনো রেকর্ড নয়</string>
     <string name="settings_line_rec_watching">দ্বিতীয় স্ট্রিম নয়</string>
@@ -1574,7 +1563,6 @@
     <string name="settings_help_preview_on_ok">বেছে নিন কোথায় কোনো চ্যানেলে OK চাপলে সেটি আগে প্রিভিউতে চলবে এবং একই চ্যানেলে আবার OK চাপলে ফুল স্ক্রিনে খুলবে। লাইভ টিভিতে তখন ব্রাউজ করার সময় প্রিভিউ সেই চ্যানেলেই থাকে। যেখানে এটি বন্ধ, সেখানে OK চ্যানেলটি সঙ্গে সঙ্গে ফুল স্ক্রিনে খোলে এবং প্রিভিউ নির্বাচনের সঙ্গে চলে।</string>
     <string name="settings_help_timeshift_window">ক্যাচ-আপ ছাড়া চ্যানেলে লাইভ টিভি থামানো ও পেছানো কতটা পেছনে যেতে পারে। বেশি হলে চ্যানেলের বেশি অংশ এই ডিভাইসের স্টোরেজে থাকে।</string>
     <string name="settings_help_resume">মুভি বা পর্বের সংরক্ষিত অবস্থান থাকলে \'জিজ্ঞাসা করুন\' আবার শুরু বা গোড়া থেকে বেছে নিতে দেয়। \'সবসময়\' থামা জায়গা থেকে চালায়; \'কখনো না\' শুরু থেকে চালায়।</string>
-    <string name="settings_help_mini">ছোট প্লেয়ার, যা ব্রাউজ করার সময় কোণায় চ্যানেল চালু রাখে। এর আকার ও কোন কোণে থাকবে বেছে নিন।</string>
     <string name="settings_help_pip">পূর্ণ স্ক্রিনে বা মিনি-প্লেয়ারে ভিডিও চলার সময় হোম চাপুন বা অন্য অ্যাপ খুলুন, ভিডিওটি টিভির বাকি অংশের উপরে একটি ছোট উইন্ডোতে চলতে থাকবে। পূর্ণ স্ক্রিনে ফেরাতে আবার Stubebox খুলুন; প্লেব্যাক থামাতে উইন্ডোটি বন্ধ করুন। মাল্টিভিউ Stubebox-এর ভিতরেই থাকে।</string>
     <string name="settings_key_palette">প্যালেট</string>
     <string name="settings_live_preview_note">আপনি সরাতেই পরিবর্তন এখানে দেখা যায়, সারি ছাড়ার আগেই।</string>

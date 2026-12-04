@@ -39,7 +39,6 @@
     <string name="player_tool_speed">Hastighet</string>
     <string name="player_tool_aspect">Format</string>
     <string name="player_tool_quality">Kvalitet</string>
-    <string name="player_tool_mini">Mini</string>
     <string name="player_tool_audio_only">Endast ljud</string>
     <string name="player_tool_engine">Spelare</string>
     <string name="player_tool_info">Info</string>

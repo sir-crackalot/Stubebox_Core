@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">가나다순</string>
     <string name="settings_sort_rating">평점</string>
     <string name="settings_sort_date_added">추가한 날짜</string>
-    <string name="settings_mini_player">미니 플레이어</string>
-    <string name="settings_mini_player_description">채널을 탐색하면서 화면 속 화면(PiP)으로 고정할 때 표시되는 작은 플로팅 플레이어입니다. 여기에서 변경하거나 미니 플레이어의 크기 조절/이동 버튼으로 바로 변경할 수 있습니다.</string>
     <string name="settings_size">크기</string>
-    <string name="settings_position">위치</string>
     <string name="settings_home_screen">홈 화면</string>
     <string name="settings_sections">섹션</string>
     <string name="settings_hidden_sections">숨긴 섹션도 목록에 남아 있어 다시 표시할 수 있습니다.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">마지막 시청 계속</string>
     <string name="settings_remote_action_focus_now_playing">지금 재생 중에 포커스</string>
     <string name="settings_remote_action_expand_now_playing">지금 재생 중 확대</string>
-    <string name="settings_remote_action_mini_player">미니 플레이어로 이동</string>
     <string name="settings_remote_action_play_pause">재생 또는 일시정지</string>
     <string name="settings_remote_action_page_first">처음 항목 방향으로 페이지</string>
     <string name="settings_remote_action_page_last">마지막 항목 방향으로 페이지</string>
@@ -235,8 +231,6 @@
     <string name="settings_preview_audio_description">실시간 미리보기에서 소리를 재생합니다</string>
     <string name="settings_preview_on_ok">OK로 먼저 미리보기</string>
     <string name="settings_preview_on_ok_description">OK를 누르면 채널을 미리보기에서 재생하고, 한 번 더 누르면 전체 화면으로 엽니다</string>
-    <string name="settings_mini_player_root">미니 플레이어</string>
-    <string name="settings_mini_player_root_description">고정된 미니 플레이어의 크기와 위치</string>
     <string name="settings_pip_on_leave">앱을 나갈 때 화면 속 화면</string>
     <string name="settings_pip_on_leave_description">홈을 누르면 동영상이 작은 창에서 계속 재생됩니다</string>
     <string name="settings_prefer_sdr_description">스트림에 SDR과 HDR 화면이 모두 있으면 SDR을 재생합니다. HDR이 바래 보이거나 너무 어둡게 보이는 TV를 위한 설정입니다. HDR만 있는 스트림은 HDR로 유지됩니다. ExoPlayer 전용.</string>
@@ -384,7 +378,6 @@
     <string name="settings_search_keywords_sound">소리 실시간 미리보기</string>
     <string name="settings_search_keywords_audio">볼륨 크게 작게 립싱크 지연 오디오 트랙 언어</string>
     <string name="settings_search_keywords_channel_numbers">채널 번호 바로 선국 입력 숫자 키패드 숫자형 재핑 LCN</string>
-    <string name="settings_search_keywords_mini">고정 PiP 미니 플레이어 크기 위치 배율 퍼센트 모서리 이동</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr 표준 다이내믹 레인지 바랜 어두운 화면</string>
     <string name="settings_search_keywords_afr">AFR 화면 주사율 Hz 저더 24fps 25fps 50Hz 60Hz 디스플레이 모드 일치</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 리시버 오디오</string>
@@ -1161,9 +1154,6 @@
     <string name="settings_gesture_sensitivity">제스처 민감도</string>
     <string name="settings_downloads_wifi_only">Wi-Fi에서만 다운로드</string>
     <string name="settings_downloads_wifi_only_description">모바일 데이터 대신 Wi-Fi를 기다립니다</string>
-    <string name="settings_mini_player_style_description">목록을 둘러볼 때 재생이 따라오는 방식</string>
-    <string name="settings_mini_player_style_floating">떠 있는 창</string>
-    <string name="settings_mini_player_style_docked">고정된 바</string>
     <string name="settings_pip_size">창 크기</string>
     <string name="settings_pip_size_small">작게</string>
     <string name="settings_pip_size_medium">보통</string>
@@ -1500,7 +1490,6 @@
     <string name="settings_line_resume">영화에 저장된 위치가 있을 때</string>
     <string name="settings_line_autoplay">다음 시즌까지 이어서</string>
     <string name="settings_line_tiles">타일마다 스트림이 하나씩</string>
-    <string name="settings_line_mini">크기와 위치</string>
     <string name="settings_line_pip">작은 창에서 계속 시청</string>
     <string name="settings_line_rec_reserve">모든 연결로 녹화하지 않음</string>
     <string name="settings_line_rec_watching">두 번째 스트림 없이</string>
@@ -1546,7 +1535,6 @@
     <string name="settings_help_preview_on_ok">채널에서 OK를 누르면 먼저 미리보기에서 재생하고, 같은 채널에서 OK를 한 번 더 누르면 전체 화면으로 열 곳을 고릅니다. 실시간 TV에서는 목록을 둘러보는 동안 미리보기가 그 채널에 그대로 있습니다. 꺼진 곳에서는 OK가 채널을 바로 전체 화면으로 열고, 미리보기는 선택을 따라갑니다.</string>
     <string name="settings_help_timeshift_window">다시보기가 없는 채널에서 실시간 TV 일시정지 및 되감기가 얼마나 뒤로 갈 수 있는지 정합니다. 길수록 이 기기 저장공간에 더 많이 보관합니다.</string>
     <string name="settings_help_resume">이어 보기 묻기는 영화나 에피소드에 저장된 위치가 있으면 이어 보기와 처음부터를 제안합니다. 항상 이어 보기는 멈춘 곳부터, 이어 보지 않기는 처음부터 재생합니다.</string>
-    <string name="settings_help_mini">둘러보는 동안 모서리에서 채널을 계속 재생하는 작은 플레이어입니다. 크기와 위치할 모서리를 고르세요.</string>
     <string name="settings_help_pip">전체 화면이나 미니 플레이어에서 동영상이 재생되는 동안 홈을 누르거나 다른 앱을 열면, TV의 다른 화면 위 작은 창에서 계속 재생됩니다. Stubebox를 다시 열면 전체 화면으로 돌아오고, 창을 닫으면 재생이 멈춥니다. 멀티뷰는 Stubebox 안에서만 됩니다.</string>
     <string name="settings_key_palette">팔레트</string>
     <string name="settings_live_preview_note">행을 벗어나기 전에도 변경 사항이 여기에 바로 보입니다.</string>

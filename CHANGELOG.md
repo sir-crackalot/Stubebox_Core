@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.0 — 2026-12-04
+### ✨ New features
+
+- **🗑️ Mini-player removed (fullscreen or preview window only)**
+- **Breaking: PlayerControl.MINI_PLAYER, RemoteShortcutAction.ENTER_MINI_PLAYER, MiniPlayerStyle/Size/Position keys, flows, setters and 12 settings strings removed**
+
 ## core-1.2.0 — 2026-11-29
 
 ### ✨ New features

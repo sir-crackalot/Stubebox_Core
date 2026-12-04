@@ -39,7 +39,6 @@
     <string name="player_tool_speed">速度</string>
     <string name="player_tool_aspect">画面比</string>
     <string name="player_tool_quality">画質</string>
-    <string name="player_tool_mini">ミニ</string>
     <string name="player_tool_audio_only">音声のみ</string>
     <string name="player_tool_engine">プレーヤー</string>
     <string name="player_tool_info">情報</string>

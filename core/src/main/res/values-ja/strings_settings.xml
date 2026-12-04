@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">評価</string>
     <string name="settings_sort_date_added">追加日</string>
-    <string name="settings_mini_player">ミニプレーヤー</string>
-    <string name="settings_mini_player_description">ブラウズ中にチャンネルをドッキング（PiP）すると表示される、小さなフローティングプレーヤーです。ここで変更するか、ミニプレーヤー本体のサイズ変更／移動ボタンを使って、その場で変更できます。</string>
     <string name="settings_size">サイズ</string>
-    <string name="settings_position">位置</string>
     <string name="settings_home_screen">ホーム画面</string>
     <string name="settings_sections">セクション</string>
     <string name="settings_hidden_sections">非表示のセクションも一覧に残るため、いつでも再表示できます。</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">最後に見た項目を続ける</string>
     <string name="settings_remote_action_focus_now_playing">再生中にフォーカス</string>
     <string name="settings_remote_action_expand_now_playing">再生中を全画面表示</string>
-    <string name="settings_remote_action_mini_player">ミニプレーヤーへ移動</string>
     <string name="settings_remote_action_play_pause">再生または一時停止</string>
     <string name="settings_remote_action_page_first">先頭方向へページ移動</string>
     <string name="settings_remote_action_page_last">末尾方向へページ移動</string>
@@ -235,8 +231,6 @@
     <string name="settings_preview_audio_description">ライブプレビューで音声を再生</string>
     <string name="settings_preview_on_ok">OK でまずプレビュー</string>
     <string name="settings_preview_on_ok_description">OK でチャンネルをプレビュー再生し、もう一度 OK で全画面で開きます</string>
-    <string name="settings_mini_player_root">ミニプレーヤー</string>
-    <string name="settings_mini_player_root_description">ドッキングしたミニプレーヤーのサイズと位置</string>
     <string name="settings_pip_on_leave">アプリを離れたときのピクチャー イン ピクチャー</string>
     <string name="settings_pip_on_leave_description">ホームを押すと、動画が小さなウィンドウで再生され続けます</string>
     <string name="settings_prefer_sdr_description">ストリームに SDR と HDR の両方の映像がある場合、SDR を再生します。HDR が白っぽく、または暗すぎて見えるテレビ向けです。HDR のみのストリームは HDR のままです。ExoPlayer のみ。</string>
@@ -384,7 +378,6 @@
     <string name="settings_search_keywords_sound">音声 ライブ プレビュー</string>
     <string name="settings_search_keywords_audio">音量 大きい 小さい リップシンク 遅延 音声トラック 言語</string>
     <string name="settings_search_keywords_channel_numbers">チャンネル 番号 ダイレクト選局 入力 数字 キーパッド 数値 ザッピング LCN</string>
-    <string name="settings_search_keywords_mini">ドッキング PiP ミニプレーヤー サイズ 位置 拡大縮小 パーセント 隅 移動</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr 標準ダイナミックレンジ 白っぽい 暗い 映像</string>
     <string name="settings_search_keywords_afr">AFR リフレッシュレート Hz ジャダー 24fps 25fps 50Hz 60Hz 表示モード 一致</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 レシーバー 音声</string>
@@ -1161,9 +1154,6 @@
     <string name="settings_gesture_sensitivity">ジェスチャーの感度</string>
     <string name="settings_downloads_wifi_only">Wi-Fi のときだけダウンロード</string>
     <string name="settings_downloads_wifi_only_description">モバイルデータを使わず Wi-Fi を待ちます</string>
-    <string name="settings_mini_player_style_description">一覧を見ている間、再生をどう続けるか</string>
-    <string name="settings_mini_player_style_floating">フローティングウィンドウ</string>
-    <string name="settings_mini_player_style_docked">固定バー</string>
     <string name="settings_pip_size">ウィンドウのサイズ</string>
     <string name="settings_pip_size_small">小</string>
     <string name="settings_pip_size_medium">中</string>
@@ -1500,7 +1490,6 @@
     <string name="settings_line_resume">映画に保存位置があるとき</string>
     <string name="settings_line_autoplay">次のシーズンへも続けて</string>
     <string name="settings_line_tiles">タイル1つごとにストリームが1つ</string>
-    <string name="settings_line_mini">サイズと位置</string>
     <string name="settings_line_pip">小さなウィンドウで視聴を続ける</string>
     <string name="settings_line_rec_reserve">全接続で録画しない</string>
     <string name="settings_line_rec_watching">2本目のストリームは使わない</string>
@@ -1546,7 +1535,6 @@
     <string name="settings_help_preview_on_ok">チャンネルで OK を押すとまずプレビューで再生し、同じチャンネルでもう一度 OK を押すと全画面で開く場所を選びます。ライブ TV では、一覧を移動してもプレビューはそのチャンネルのままです。オフの場所では OK ですぐに全画面で開き、プレビューは選択に合わせて切り替わります。</string>
     <string name="settings_help_timeshift_window">キャッチアップのないチャンネルで、ライブ TV の一時停止と巻き戻しがどこまで戻れるか。長いほど、このデバイスのストレージにチャンネルを多く保存します。</string>
     <string name="settings_help_resume">「再開を確認」では、映画やエピソードに保存位置があると「再開」か「最初から」を選べます。「常に再開」は止めた位置から、「再開しない」は最初から再生します。</string>
-    <string name="settings_help_mini">閲覧中も隅でチャンネルを流し続ける小さなプレーヤーです。サイズと置く隅を選べます。</string>
     <string name="settings_help_pip">全画面またはミニプレーヤーで動画を再生中にホームを押すか別のアプリを開くと、テレビの他の画面の上に小さなウィンドウで再生が続きます。Stubebox をもう一度開くと全画面に戻り、ウィンドウを閉じると再生が止まります。マルチビューは Stubebox の中だけです。</string>
     <string name="settings_key_palette">パレット</string>
     <string name="settings_live_preview_note">行を離れる前から、変更がここに表示されます。</string>

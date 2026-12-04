@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">റേറ്റിംഗ്</string>
     <string name="settings_sort_date_added">ചേർത്ത തീയതി</string>
-    <string name="settings_mini_player">മിനി പ്ലെയർ</string>
-    <string name="settings_mini_player_description">ബ്രൗസ് ചെയ്യുന്നതിനിടെ ഒരു ചാനൽ (PiP) ഡോക്ക് ചെയ്യുമ്പോൾ ലഭിക്കുന്ന ചെറിയ ഫ്ലോട്ടിംഗ് പ്ലെയർ. ഇവ ഇവിടെ മാറ്റാം, അല്ലെങ്കിൽ മിനി പ്ലെയറിലെ വലുപ്പം മാറ്റുക / നീക്കുക ബട്ടണുകൾ ഉപയോഗിച്ച് തത്സമയം മാറ്റാം.</string>
     <string name="settings_size">വലുപ്പം</string>
-    <string name="settings_position">സ്ഥാനം</string>
     <string name="settings_home_screen">ഹോം സ്ക്രീൻ</string>
     <string name="settings_sections">വിഭാഗങ്ങൾ</string>
     <string name="settings_hidden_sections">മറച്ച വിഭാഗങ്ങൾ വീണ്ടും പ്രവർത്തനക്ഷമമാക്കാൻ കഴിയുന്ന വിധം പട്ടികയിൽ തുടരും.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">അവസാനം കണ്ടത് തുടരുക</string>
     <string name="settings_remote_action_focus_now_playing">ഇപ്പോൾ പ്ലേ ചെയ്യുന്നതിൽ ഫോക്കസ്</string>
     <string name="settings_remote_action_expand_now_playing">ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത് വികസിപ്പിക്കുക</string>
-    <string name="settings_remote_action_mini_player">മിനി പ്ലേയറിലേക്ക് മാറ്റുക</string>
     <string name="settings_remote_action_play_pause">പ്ലേ അല്ലെങ്കിൽ താൽക്കാലിക വിരാമം</string>
     <string name="settings_remote_action_page_first">ആദ്യ ഇനങ്ങളിലേക്ക് പേജ്</string>
     <string name="settings_remote_action_page_last">അവസാന ഇനങ്ങളിലേക്ക് പേജ്</string>
@@ -236,8 +232,6 @@
     <string name="settings_preview_audio_description">തത്സമയ പ്രിവ്യൂവിൽ ശബ്ദം പ്ലേ ചെയ്യുക</string>
     <string name="settings_preview_on_ok">OK ആദ്യം പ്രിവ്യൂ കാണിക്കും</string>
     <string name="settings_preview_on_ok_description">OK ചാനൽ പ്രിവ്യൂവിൽ പ്ലേ ചെയ്യും, വീണ്ടും OK അമർത്തിയാൽ ഫുൾ സ്ക്രീനിൽ തുറക്കും</string>
-    <string name="settings_mini_player_root">മിനി പ്ലെയർ</string>
-    <string name="settings_mini_player_root_description">ഡോക്ക് ചെയ്ത മിനി പ്ലെയറിന്റെ വലുപ്പവും സ്ഥാനവും</string>
     <string name="settings_pip_on_leave">ആപ്പ് വിടുമ്പോൾ പിക്ചർ-ഇൻ-പിക്ചർ</string>
     <string name="settings_pip_on_leave_description">ഹോം അമർത്തുമ്പോൾ വീഡിയോ ഒരു ചെറിയ വിൻഡോയിൽ തുടരും</string>
     <string name="settings_prefer_sdr_description">ഒരു സ്ട്രീമിൽ SDR, HDR ചിത്രങ്ങൾ രണ്ടും ഉണ്ടെങ്കിൽ SDR പ്ലേ ചെയ്യും: HDR മങ്ങിയോ വളരെ ഇരുണ്ടോ കാണുന്ന ടിവിക്കായി. HDR മാത്രമുള്ള സ്ട്രീം HDR ആയി തുടരും. ExoPlayer-ൽ മാത്രം.</string>
@@ -386,7 +380,6 @@
     <string name="settings_search_keywords_sound">ശബ്ദം തത്സമയ പ്രിവ്യൂ</string>
     <string name="settings_search_keywords_audio">ശബ്ദനില ഉച്ചത്തിൽ പതുക്കെ ലിപ് സിങ്ക് കാലതാമസം ഓഡിയോ ട്രാക്ക് ഭാഷ</string>
     <string name="settings_search_keywords_channel_numbers">ചാനൽ നമ്പർ നേരിട്ടുള്ള ട്യൂൺ ടൈപ്പ് അക്കങ്ങൾ കീപാഡ് സംഖ്യാ സാപ്പ് lcn</string>
-    <string name="settings_search_keywords_mini">ഡോക്ക് ചെയ്തത് pip മിനി പ്ലെയർ വലുപ്പം സ്ഥാനം സ്കെയിൽ ശതമാനം മൂല നീക്കുക</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr സ്റ്റാൻഡേർഡ് ഡൈനാമിക് റേഞ്ച് മങ്ങിയ ഇരുണ്ട ചിത്രം</string>
     <string name="settings_search_keywords_afr">afr പുതുക്കൽ നിരക്ക് hz ജഡർ 24fps 25fps 50hz 60hz ഡിസ്പ്ലേ മോഡ് പൊരുത്തപ്പെടുത്തൽ</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 റിസീവർ ഓഡിയോ</string>
@@ -1182,9 +1175,6 @@
     <string name="settings_gesture_sensitivity">ജെസ്ചർ സംവേദനക്ഷമത</string>
     <string name="settings_downloads_wifi_only">Wi-Fi-യിൽ മാത്രം ഡൗൺലോഡ്</string>
     <string name="settings_downloads_wifi_only_description">മൊബൈൽ ഡാറ്റയ്ക്ക് പകരം Wi-Fi-ക്കായി കാത്തിരിക്കുക</string>
-    <string name="settings_mini_player_style_description">ബ്രൗസ് ചെയ്യുമ്പോൾ പ്ലേബാക്ക് എങ്ങനെ കൂടെ വരും</string>
-    <string name="settings_mini_player_style_floating">ഒഴുകുന്ന വിൻഡോ</string>
-    <string name="settings_mini_player_style_docked">ഉറപ്പിച്ച ബാർ</string>
     <string name="settings_pip_size">വിൻഡോയുടെ വലുപ്പം</string>
     <string name="settings_pip_size_small">ചെറുത്</string>
     <string name="settings_pip_size_medium">ഇടത്തരം</string>
@@ -1528,7 +1518,6 @@
     <string name="settings_line_resume">സിനിമയ്ക്ക് സേവ് ചെയ്ത സ്ഥാനം ഉള്ളപ്പോൾ</string>
     <string name="settings_line_autoplay">അടുത്ത സീസണിലേക്കും</string>
     <string name="settings_line_tiles">ഓരോ ടൈലും മറ്റൊരു സ്ട്രീം</string>
-    <string name="settings_line_mini">വലുപ്പവും സ്ഥാനവും</string>
     <string name="settings_line_pip">ചെറിയ വിൻഡോയിൽ കാണുന്നത് തുടരുക</string>
     <string name="settings_line_rec_reserve">ഒരിക്കലും എല്ലാ കണക്ഷനിലും റെക്കോർഡ് ചെയ്യില്ല</string>
     <string name="settings_line_rec_watching">രണ്ടാമതൊരു സ്ട്രീം ഇല്ലാതെ</string>
@@ -1574,7 +1563,6 @@
     <string name="settings_help_preview_on_ok">ഒരു ചാനലിൽ OK അമർത്തിയാൽ ആദ്യം പ്രിവ്യൂവിൽ പ്ലേ ചെയ്യുകയും അതേ ചാനലിൽ വീണ്ടും OK അമർത്തിയാൽ ഫുൾ സ്ക്രീനിൽ തുറക്കുകയും ചെയ്യേണ്ടത് എവിടെയെന്ന് തിരഞ്ഞെടുക്കുക. ലൈവ് ടിവിയിൽ അപ്പോൾ ബ്രൗസ് ചെയ്യുമ്പോഴും പ്രിവ്യൂ ആ ചാനലിൽ തന്നെ തുടരും. ഇത് ഓഫായ ഇടങ്ങളിൽ OK ചാനൽ ഉടൻ ഫുൾ സ്ക്രീനിൽ തുറക്കും, പ്രിവ്യൂ തിരഞ്ഞെടുപ്പിനെ പിന്തുടരും.</string>
     <string name="settings_help_timeshift_window">ക്യാച്ച്-അപ്പ് ഇല്ലാത്ത ചാനലിൽ ലൈവ് ടിവി നിർത്തലും പിന്നോട്ടാക്കലും എത്ര പിന്നോട്ട് പോകാം. കൂടുതലാണെങ്കിൽ ചാനലിന്റെ കൂടുതൽ ഭാഗം ഈ ഉപകരണത്തിന്റെ സ്റ്റോറേജിൽ സൂക്ഷിക്കും.</string>
     <string name="settings_help_resume">സിനിമയ്ക്കോ എപ്പിസോഡിനോ സേവ് ചെയ്ത സ്ഥാനമുണ്ടെങ്കിൽ \'ചോദിക്കുക\' തുടരാനോ ആദ്യം മുതൽ തുടങ്ങാനോ അവസരം നൽകും. \'എപ്പോഴും തുടരുക\' നിർത്തിയിടത്ത് നിന്ന് തുടരും; \'ഒരിക്കലും തുടരരുത്\' ആദ്യം മുതൽ തുടങ്ങും.</string>
-    <string name="settings_help_mini">ബ്രൗസ് ചെയ്യുമ്പോൾ ഒരു മൂലയിൽ ചാനൽ തുടരുന്ന ചെറിയ പ്ലെയർ. അതിന്റെ വലുപ്പവും മൂലയും തിരഞ്ഞെടുക്കുക.</string>
     <string name="settings_help_pip">ഫുൾ സ്ക്രീനിലോ മിനി പ്ലെയറിലോ വീഡിയോ പ്ലേ ചെയ്യുമ്പോൾ ഹോം അമർത്തുകയോ മറ്റൊരു ആപ്പ് തുറക്കുകയോ ചെയ്താൽ, ടിവിയുടെ ബാക്കി ഭാഗത്തിന് മുകളിൽ ഒരു ചെറിയ വിൻഡോയിൽ അത് പ്ലേ ചെയ്യുന്നത് തുടരും. ഫുൾ സ്ക്രീനിലേക്ക് തിരികെ കൊണ്ടുവരാൻ Stubebox വീണ്ടും തുറക്കുക; പ്ലേബാക്ക് നിർത്താൻ വിൻഡോ അടയ്ക്കുക. മൾട്ടിവ്യൂ Stubebox-യിൽ മാത്രം.</string>
     <string name="settings_key_palette">പാലറ്റ്</string>
     <string name="settings_live_preview_note">നിര വിടും മുമ്പേ, നീങ്ങുമ്പോൾ തന്നെ മാറ്റങ്ങൾ ഇവിടെ കാണാം.</string>

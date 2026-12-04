@@ -39,7 +39,6 @@
     <string name="player_tool_speed">Vitesse</string>
     <string name="player_tool_aspect">Format</string>
     <string name="player_tool_quality">Qualité</string>
-    <string name="player_tool_mini">Mini</string>
     <string name="player_tool_audio_only">Audio seul</string>
     <string name="player_tool_engine">Lecteur</string>
     <string name="player_tool_info">Infos</string>

@@ -18,17 +18,17 @@
     <string name="player_zoom_force_4_3">Force 4:3</string>
     <!-- Translators: Zoom mode option. Forces a 20:9 aspect ratio, for wide films stored squeezed into a 16:9 frame. -->
     <string name="player_zoom_force_20_9">Force 20:9</string>
-    <!-- Translators: Mini-player docking position label in the mini-player position settings. -->
+    <!-- Translators: Docking position label in the position settings. -->
     <string name="player_mini_top_left">Top left</string>
-    <!-- Translators: Mini-player docking position label. -->
+    <!-- Translators: Docking position label. -->
     <string name="player_mini_top_center">Top center</string>
-    <!-- Translators: Mini-player docking position label. -->
+    <!-- Translators: Docking position label. -->
     <string name="player_mini_top_right">Top right</string>
-    <!-- Translators: Mini-player docking position label. -->
+    <!-- Translators: Docking position label. -->
     <string name="player_mini_bottom_left">Bottom left</string>
-    <!-- Translators: Mini-player docking position label. -->
+    <!-- Translators: Docking position label. -->
     <string name="player_mini_bottom_center">Bottom center</string>
-    <!-- Translators: Mini-player docking position label. -->
+    <!-- Translators: Docking position label. -->
     <string name="player_mini_bottom_right">Bottom right</string>
     <!-- Translators: Label above the typed channel digits in the direct-tune OSD on the player. All caps is intentional for this OSD element. -->
     <string name="player_channel_label">CHANNEL</string>
@@ -78,8 +78,6 @@
     <string name="player_tool_aspect">Aspect</string>
     <!-- Translators: Player tool bar button and menu title: pick the picture quality (resolution) of the stream. -->
     <string name="player_tool_quality">Quality</string>
-    <!-- Translators: Label under the mini-player button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
-    <string name="player_tool_mini">Mini</string>
     <!-- Translators: Label under the audio-only button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio_only">Audio only</string>
     <!-- Translators: Label under the playback-engine button on the player control bar, shown when it has focus. The engine name (MPV/EXO) is shown beside it as the value, so this is just the word for the player itself. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
@@ -559,7 +557,7 @@
     <string name="player_sleep_timer_screen_off_explanation">Used only to turn the screen off when the sleep timer ends, never at any other time.</string>
     <!-- Translators: Short message when the device has no way to give the app that permission (some TVs). -->
     <string name="player_sleep_timer_screen_off_unavailable">This device does not let apps turn the screen off.</string>
-    <!-- Translators: Action on the floating mini-player. Return to the full-screen player. -->
+    <!-- Translators: Action on the floating window. Return to the full-screen player. -->
     <string name="player_pip_expand">Expand</string>
     <!-- Translators: Player error shown when a Chromecast-style receiver refuses the stream. The receiver decodes the stream itself, so a format it does not support cannot be cast at all. -->
     <string name="player_error_cast_unsupported">The device you\'re casting to can\'t play this stream. Many live channels use a format it doesn\'t support \u2014 play it on your phone instead.</string>

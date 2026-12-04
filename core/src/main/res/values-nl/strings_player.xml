@@ -39,7 +39,6 @@
     <string name="player_tool_speed">Snelheid</string>
     <string name="player_tool_aspect">Formaat</string>
     <string name="player_tool_quality">Kwaliteit</string>
-    <string name="player_tool_mini">Mini</string>
     <string name="player_tool_audio_only">Alleen audio</string>
     <string name="player_tool_engine">Speler</string>
     <string name="player_tool_info">Info</string>

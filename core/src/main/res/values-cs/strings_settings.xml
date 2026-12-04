@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Hodnocení</string>
     <string name="settings_sort_date_added">Datum přidání</string>
-    <string name="settings_mini_player">Minipřehrávač</string>
-    <string name="settings_mini_player_description">Malý plovoucí přehrávač, který se zobrazí, když při procházení ukotvíte kanál v režimu PiP. Tato nastavení můžete změnit zde nebo za běhu pomocí tlačítek pro změnu velikosti a přesunutí přímo na minipřehrávači.</string>
     <string name="settings_size">Velikost</string>
-    <string name="settings_position">Umístění</string>
     <string name="settings_home_screen">Domovská obrazovka</string>
     <string name="settings_sections">Sekce</string>
     <string name="settings_hidden_sections">Skryté sekce zůstanou v seznamu, abyste je mohli znovu zapnout.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Pokračovat v posledním sledování</string>
     <string name="settings_remote_action_focus_now_playing">Zaměřit Právě se přehrává</string>
     <string name="settings_remote_action_expand_now_playing">Rozbalit Právě se přehrává</string>
-    <string name="settings_remote_action_mini_player">Přesunout do mini přehrávače</string>
     <string name="settings_remote_action_play_pause">Přehrát nebo pozastavit</string>
     <string name="settings_remote_action_page_first">Stránka k prvním položkám</string>
     <string name="settings_remote_action_page_last">Stránka k posledním položkám</string>
@@ -238,8 +234,6 @@
     <string name="settings_preview_audio_description">Přehrávat zvuk v živém náhledu</string>
     <string name="settings_preview_on_ok">OK nejdřív ukáže náhled</string>
     <string name="settings_preview_on_ok_description">OK přehraje kanál v náhledu, další OK ho otevře na celou obrazovku</string>
-    <string name="settings_mini_player_root">Minipřehrávač</string>
-    <string name="settings_mini_player_root_description">Velikost a umístění ukotveného minipřehrávače</string>
     <string name="settings_pip_on_leave">Obraz v obraze při opuštění aplikace</string>
     <string name="settings_pip_on_leave_description">Po stisknutí Domů hraje video dál v malém okně</string>
     <string name="settings_prefer_sdr_description">Když stream nabízí obraz SDR i HDR, přehraje se SDR: pro televizor, na kterém HDR vypadá vybledle nebo příliš tmavě. Stream jen s HDR zůstane v HDR. Pouze ExoPlayer.</string>
@@ -390,7 +384,6 @@
     <string name="settings_search_keywords_sound">zvuk živý náhled</string>
     <string name="settings_search_keywords_audio">hlasitost hlasitě potichu synchronizace rtů zpoždění zvuková stopa jazyk</string>
     <string name="settings_search_keywords_channel_numbers">kanál číslo přímé naladění zadat číslice klávesnice číselná přepnout lcn</string>
-    <string name="settings_search_keywords_mini">ukotvený pip minipřehrávač velikost umístění měřítko procenta roh přesunout</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr standardní dynamický rozsah vybledlý tmavý obraz</string>
     <string name="settings_search_keywords_afr">afr obnovovací frekvence hz trhání 24fps 25fps 50hz 60hz režim obrazovky přizpůsobit</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 přijímač zvuk</string>
@@ -1224,9 +1217,6 @@
     <string name="settings_gesture_sensitivity">Citlivost gest</string>
     <string name="settings_downloads_wifi_only">Stahovat jen přes Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Počkat na Wi-Fi místo použití mobilních dat</string>
-    <string name="settings_mini_player_style_description">Jak vás přehrávání provází při prohlížení</string>
-    <string name="settings_mini_player_style_floating">Plovoucí okno</string>
-    <string name="settings_mini_player_style_docked">Ukotvená lišta</string>
     <string name="settings_pip_size">Velikost okna</string>
     <string name="settings_pip_size_small">Malé</string>
     <string name="settings_pip_size_medium">Střední</string>
@@ -1584,7 +1574,6 @@
     <string name="settings_line_resume">Když má film uloženou pozici</string>
     <string name="settings_line_autoplay">A do další řady</string>
     <string name="settings_line_tiles">Každá dlaždice je další stream</string>
-    <string name="settings_line_mini">Velikost a poloha</string>
     <string name="settings_line_pip">Sledujte dál v malém okně</string>
     <string name="settings_line_rec_reserve">Nikdy nenahrávat na všech připojeních</string>
     <string name="settings_line_rec_watching">Bez druhého streamu</string>
@@ -1630,7 +1619,6 @@
     <string name="settings_help_preview_on_ok">Vyberte, kde OK na kanálu nejdřív přehraje kanál v náhledu a další OK na stejném kanálu ho otevře na celou obrazovku. V živé TV pak náhled při procházení zůstane na tom kanálu. Kde je to vypnuté, OK otevře kanál hned na celou obrazovku a náhled sleduje výběr.</string>
     <string name="settings_help_timeshift_window">Jak daleko zpět může Pozastavit a přetočit živou TV jít u kanálu bez archivu. Delší uchová víc z kanálu v úložišti zařízení.</string>
     <string name="settings_help_resume">Zeptat se nabídne Pokračovat nebo Začít znovu, když má film nebo díl uloženou pozici. Vždy pokračovat naváže tam, kde jste skončili; Nikdy nepokračovat začne od začátku.</string>
-    <string name="settings_help_mini">Malý přehrávač, který při procházení nechá kanál běžet v rohu. Zvolte jeho velikost a roh, ve kterém je.</string>
     <string name="settings_help_pip">Stiskněte Domů nebo otevřete jinou aplikaci, když video hraje na celou obrazovku nebo v minipřehrávači, a bude hrát dál v malém okně nad zbytkem televize. Znovu otevřete Stubebox a video se vrátí na celou obrazovku; zavřením okna přehrávání zastavíte. Multiview zůstává v Stubebox.</string>
     <string name="settings_key_palette">Paleta</string>
     <string name="settings_live_preview_note">Změny se tu ukazují hned, ještě než řádek opustíte.</string>

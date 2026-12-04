@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Classificação</string>
     <string name="settings_sort_date_added">Data de adição</string>
-    <string name="settings_mini_player">Minirreprodutor</string>
-    <string name="settings_mini_player_description">O pequeno reprodutor flutuante exibido quando você encaixa um canal (PiP) enquanto navega. Altere estas opções aqui ou, a qualquer momento, usando os botões de redimensionar/mover no próprio minirreprodutor.</string>
     <string name="settings_size">Tamanho</string>
-    <string name="settings_position">Posição</string>
     <string name="settings_home_screen">Tela inicial</string>
     <string name="settings_sections">Seções</string>
     <string name="settings_hidden_sections">As seções ocultas continuam listadas para que você possa reativá-las.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Continuar o último assistido</string>
     <string name="settings_remote_action_focus_now_playing">Focar Em reprodução</string>
     <string name="settings_remote_action_expand_now_playing">Expandir Em reprodução</string>
-    <string name="settings_remote_action_mini_player">Mover para o miniplayer</string>
     <string name="settings_remote_action_play_pause">Reproduzir ou pausar</string>
     <string name="settings_remote_action_page_first">Página para os primeiros itens</string>
     <string name="settings_remote_action_page_last">Página para os últimos itens</string>
@@ -237,8 +233,6 @@
     <string name="settings_preview_audio_description">Reproduza som na prévia ao vivo</string>
     <string name="settings_preview_on_ok">OK mostra a prévia primeiro</string>
     <string name="settings_preview_on_ok_description">OK toca o canal na prévia e outro OK abre em tela cheia</string>
-    <string name="settings_mini_player_root">Minirreprodutor</string>
-    <string name="settings_mini_player_root_description">Tamanho e posição do minirreprodutor encaixado</string>
     <string name="settings_pip_on_leave">Picture-in-picture ao sair do app</string>
     <string name="settings_pip_on_leave_description">O vídeo continua em uma janela pequena quando você pressiona Início</string>
     <string name="settings_prefer_sdr_description">Quando um stream oferece imagem SDR e HDR, a SDR é reproduzida: para TVs em que o HDR parece desbotado ou escuro demais. Um stream só com HDR continua em HDR. Só ExoPlayer.</string>
@@ -388,7 +382,6 @@
     <string name="settings_search_keywords_sound">som ao vivo prévia</string>
     <string name="settings_search_keywords_audio">volume alto baixo sincronia labial atraso faixa de áudio idioma</string>
     <string name="settings_search_keywords_channel_numbers">canal número sintonia direta digitar dígitos teclado numérico zap lcn</string>
-    <string name="settings_search_keywords_mini">encaixado pip minirreprodutor tamanho posição escala porcentagem canto mover</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr faixa dinâmica padrão imagem desbotada escura</string>
     <string name="settings_search_keywords_afr">afr taxa de atualização hz trepidação 24fps 25fps 50hz 60hz modo de exibição ajustar</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 receiver áudio</string>
@@ -1203,9 +1196,6 @@
     <string name="settings_gesture_sensitivity">Sensibilidade dos gestos</string>
     <string name="settings_downloads_wifi_only">Baixar somente no Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Esperar o Wi-Fi em vez de usar dados móveis</string>
-    <string name="settings_mini_player_style_description">Como a reprodução te acompanha enquanto você navega</string>
-    <string name="settings_mini_player_style_floating">Janela flutuante</string>
-    <string name="settings_mini_player_style_docked">Barra fixa</string>
     <string name="settings_pip_size">Tamanho da janela</string>
     <string name="settings_pip_size_small">Pequena</string>
     <string name="settings_pip_size_medium">Média</string>
@@ -1556,7 +1546,6 @@
     <string name="settings_line_resume">Quando um filme tem uma posição salva</string>
     <string name="settings_line_autoplay">E também para a próxima temporada</string>
     <string name="settings_line_tiles">Cada bloco é outro stream</string>
-    <string name="settings_line_mini">Tamanho e posição</string>
     <string name="settings_line_pip">Continue assistindo em uma janela pequena</string>
     <string name="settings_line_rec_reserve">Nunca gravar em todas as conexões</string>
     <string name="settings_line_rec_watching">Sem um segundo stream</string>
@@ -1602,7 +1591,6 @@
     <string name="settings_help_preview_on_ok">Escolha onde OK em um canal primeiro o toca na prévia e outro OK no mesmo canal o abre em tela cheia. Na TV ao vivo, a prévia fica nesse canal enquanto você navega. Onde estiver desativado, OK abre o canal em tela cheia na hora e a prévia acompanha a seleção.</string>
     <string name="settings_help_timeshift_window">Até onde Pausar e voltar a TV ao vivo pode ir em um canal sem catch-up. Mais tempo guarda mais do canal no armazenamento deste aparelho.</string>
     <string name="settings_help_resume">Perguntar oferece Retomar ou Começar de novo quando um filme ou episódio tem uma posição salva. Sempre retomar continua de onde você parou; Nunca retomar começa do início.</string>
-    <string name="settings_help_mini">O player pequeno que mantém um canal num canto enquanto você navega. Escolha o tamanho e o canto.</string>
     <string name="settings_help_pip">Pressione Início ou abra outro app enquanto um vídeo é reproduzido em tela cheia ou no minirreprodutor, e ele continua em uma janela pequena sobre o resto da TV. Abra o Stubebox de novo para voltar à tela cheia; feche a janela para parar a reprodução. A Multivisão fica no Stubebox.</string>
     <string name="settings_key_palette">Paleta</string>
     <string name="settings_live_preview_note">As mudanças aparecem aqui enquanto você se move, antes de sair da linha.</string>

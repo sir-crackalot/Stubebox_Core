@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">А–Я</string>
     <string name="settings_sort_rating">Рейтинг</string>
     <string name="settings_sort_date_added">Дата добавления</string>
-    <string name="settings_mini_player">Мини-плеер</string>
-    <string name="settings_mini_player_description">Небольшой плавающий плеер, который появляется, когда вы закрепляете канал в режиме PiP во время просмотра каталога. Измените эти параметры здесь или прямо во время просмотра с помощью кнопок изменения размера и перемещения на самом мини-плеере.</string>
     <string name="settings_size">Размер</string>
-    <string name="settings_position">Положение</string>
     <string name="settings_home_screen">Главный экран</string>
     <string name="settings_sections">Разделы</string>
     <string name="settings_hidden_sections">Скрытые разделы остаются в списке, чтобы их можно было снова включить.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Продолжить последнее</string>
     <string name="settings_remote_action_focus_now_playing">Фокус на «Сейчас воспроизводится»</string>
     <string name="settings_remote_action_expand_now_playing">Развернуть «Сейчас воспроизводится»</string>
-    <string name="settings_remote_action_mini_player">Переместить в мини-плеер</string>
     <string name="settings_remote_action_play_pause">Воспроизвести или приостановить</string>
     <string name="settings_remote_action_page_first">Листать к началу</string>
     <string name="settings_remote_action_page_last">Листать к концу</string>
@@ -238,8 +234,6 @@
     <string name="settings_preview_audio_description">Воспроизводить звук при предпросмотре эфира</string>
     <string name="settings_preview_on_ok">OK сначала включает превью</string>
     <string name="settings_preview_on_ok_description">OK включает канал в превью, повторное OK открывает его на весь экран</string>
-    <string name="settings_mini_player_root">Мини-плеер</string>
-    <string name="settings_mini_player_root_description">Размер и положение закреплённого мини-плеера</string>
     <string name="settings_pip_on_leave">Картинка в картинке при выходе из приложения</string>
     <string name="settings_pip_on_leave_description">Видео продолжает играть в маленьком окне, когда вы нажимаете «Главная»</string>
     <string name="settings_prefer_sdr_description">Если поток предлагает и SDR, и HDR изображение, воспроизводится SDR: для телевизора, на котором HDR выглядит блёклым или слишком тёмным. Поток только с HDR остаётся в HDR. Только ExoPlayer.</string>
@@ -390,7 +384,6 @@
     <string name="settings_search_keywords_sound">звук прямой эфир предпросмотр</string>
     <string name="settings_search_keywords_audio">громкость громко тихо синхронизация губ задержка звуковая дорожка язык</string>
     <string name="settings_search_keywords_channel_numbers">канал номер прямой переход ввод цифры клавиатура числовой переключение lcn</string>
-    <string name="settings_search_keywords_mini">закреплённый PiP мини-плеер размер положение масштаб проценты угол перемещение</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr стандартный динамический диапазон блёклое тёмное изображение</string>
     <string name="settings_search_keywords_afr">AFR частота обновления Гц рывки 24кадр/с 25кадр/с 50Гц 60Гц режим экрана согласование</string>
     <string name="settings_search_keywords_surround">dolby DTS 5.1 7.1 ресивер звук</string>
@@ -1224,9 +1217,6 @@
     <string name="settings_gesture_sensitivity">Чувствительность жестов</string>
     <string name="settings_downloads_wifi_only">Загружать только по Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Дождаться Wi-Fi вместо мобильного интернета</string>
-    <string name="settings_mini_player_style_description">Как воспроизведение следует за вами при просмотре списков</string>
-    <string name="settings_mini_player_style_floating">Плавающее окно</string>
-    <string name="settings_mini_player_style_docked">Закреплённая панель</string>
     <string name="settings_pip_size">Размер окна</string>
     <string name="settings_pip_size_small">Маленькое</string>
     <string name="settings_pip_size_medium">Среднее</string>
@@ -1584,7 +1574,6 @@
     <string name="settings_line_resume">Если у фильма есть сохранённая позиция</string>
     <string name="settings_line_autoplay">И дальше в следующий сезон</string>
     <string name="settings_line_tiles">Каждая плитка — отдельный поток</string>
-    <string name="settings_line_mini">Размер и положение</string>
     <string name="settings_line_pip">Смотреть дальше в маленьком окне</string>
     <string name="settings_line_rec_reserve">Не записывать на всех подключениях</string>
     <string name="settings_line_rec_watching">Без второго потока</string>
@@ -1630,7 +1619,6 @@
     <string name="settings_help_preview_on_ok">Выберите, где OK на канале сначала включает его в превью, а повторное OK на том же канале открывает его на весь экран. В прямом эфире превью тогда остаётся на этом канале, пока вы листаете. Там, где это выключено, OK сразу открывает канал на весь экран, а превью следует за выделением.</string>
     <string name="settings_help_timeshift_window">Насколько далеко назад можно отмотать паузой и перемоткой эфира на канале без архива. Чем больше, тем больше канала хранится на этом устройстве.</string>
     <string name="settings_help_resume">«Спрашивать» предлагает «Продолжить» или «Сначала», если у фильма или серии есть сохранённая позиция. «Всегда продолжать» продолжает с места остановки; «Никогда не продолжать» начинает сначала.</string>
-    <string name="settings_help_mini">Маленький плеер, который продолжает показывать канал в углу, пока вы листаете. Выберите размер и угол.</string>
     <string name="settings_help_pip">Нажмите «Главная» или откройте другое приложение, пока видео идёт на весь экран или в мини-плеере, и оно продолжит играть в маленьком окне поверх остального экрана телевизора. Откройте Stubebox снова, чтобы вернуть его на весь экран; закройте окно, чтобы остановить воспроизведение. Мультиэкран остаётся в Stubebox.</string>
     <string name="settings_key_palette">Палитра</string>
     <string name="settings_live_preview_note">Изменения видны здесь сразу, ещё до того, как вы уйдёте со строки.</string>

@@ -39,7 +39,6 @@
     <string name="player_tool_speed">गति</string>
     <string name="player_tool_aspect">अनुपात</string>
     <string name="player_tool_quality">गुणवत्ता</string>
-    <string name="player_tool_mini">मिनी</string>
     <string name="player_tool_audio_only">केवल ऑडियो</string>
     <string name="player_tool_engine">प्लेयर</string>
     <string name="player_tool_info">जानकारी</string>

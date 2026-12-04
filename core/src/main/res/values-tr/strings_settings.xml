@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Puan</string>
     <string name="settings_sort_date_added">Eklenme tarihi</string>
-    <string name="settings_mini_player">Mini oynatıcı</string>
-    <string name="settings_mini_player_description">Gezinirken bir kanalı sabitlediğinizde (PiP) görünen küçük yüzer oynatıcıdır. Bu ayarları buradan veya mini oynatıcının üzerindeki yeniden boyutlandırma / taşıma düğmeleriyle anında değiştirebilirsiniz.</string>
     <string name="settings_size">Boyut</string>
-    <string name="settings_position">Konum</string>
     <string name="settings_home_screen">Ana ekran</string>
     <string name="settings_sections">Bölümler</string>
     <string name="settings_hidden_sections">Gizlenen bölümler, tekrar açabilmeniz için listede kalır.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Son izlenene devam et</string>
     <string name="settings_remote_action_focus_now_playing">Şimdi Oynatılıyor’a odaklan</string>
     <string name="settings_remote_action_expand_now_playing">Şimdi Oynatılıyor’u genişlet</string>
-    <string name="settings_remote_action_mini_player">Mini oynatıcıya taşı</string>
     <string name="settings_remote_action_play_pause">Oynat veya duraklat</string>
     <string name="settings_remote_action_page_first">İlk öğelere doğru sayfala</string>
     <string name="settings_remote_action_page_last">Son öğelere doğru sayfala</string>
@@ -236,8 +232,6 @@
     <string name="settings_preview_audio_description">Canlı önizlemede ses çalın</string>
     <string name="settings_preview_on_ok">OK önce önizleme gösterir</string>
     <string name="settings_preview_on_ok_description">OK kanalı önizlemede oynatır, ikinci OK tam ekranda açar</string>
-    <string name="settings_mini_player_root">Mini oynatıcı</string>
-    <string name="settings_mini_player_root_description">Sabitlenmiş mini oynatıcının boyutu ve konumu</string>
     <string name="settings_pip_on_leave">Uygulamadan çıkınca pencere içinde pencere</string>
     <string name="settings_pip_on_leave_description">Ana Ekran’a bastığınızda video küçük bir pencerede oynamaya devam eder</string>
     <string name="settings_prefer_sdr_description">Bir yayın hem SDR hem HDR görüntü sunuyorsa SDR oynatılır: HDR görüntünün soluk veya çok karanlık göründüğü TV’ler için. Yalnızca HDR olan yayın HDR kalır. Yalnızca ExoPlayer.</string>
@@ -386,7 +380,6 @@
     <string name="settings_search_keywords_sound">ses canlı önizleme</string>
     <string name="settings_search_keywords_audio">ses düzeyi yüksek alçak dudak senkronu gecikme ses parçası dil</string>
     <string name="settings_search_keywords_channel_numbers">kanal numara doğrudan ayarla yaz rakamlar tuş takımı sayısal geçiş lcn</string>
-    <string name="settings_search_keywords_mini">sabitlenmiş pip mini oynatıcı boyut konum ölçek yüzde köşe taşı</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr standart dinamik aralık soluk karanlık görüntü</string>
     <string name="settings_search_keywords_afr">afr yenileme hızı hz titreme 24fps 25fps 50hz 60hz ekran modu eşleştirme</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 alıcı ses</string>
@@ -1182,9 +1175,6 @@
     <string name="settings_gesture_sensitivity">Hareket hassasiyeti</string>
     <string name="settings_downloads_wifi_only">Yalnızca Wi-Fi ile indir</string>
     <string name="settings_downloads_wifi_only_description">Mobil veri kullanmak yerine Wi-Fi bekle</string>
-    <string name="settings_mini_player_style_description">Gezinirken oynatmanın sizi nasıl izlediği</string>
-    <string name="settings_mini_player_style_floating">Yüzen pencere</string>
-    <string name="settings_mini_player_style_docked">Sabit çubuk</string>
     <string name="settings_pip_size">Pencere boyutu</string>
     <string name="settings_pip_size_small">Küçük</string>
     <string name="settings_pip_size_medium">Orta</string>
@@ -1528,7 +1518,6 @@
     <string name="settings_line_resume">Bir filmin kaydedilmiş konumu olduğunda</string>
     <string name="settings_line_autoplay">Ve sonraki sezona da</string>
     <string name="settings_line_tiles">Her döşeme başka bir yayındır</string>
-    <string name="settings_line_mini">Boyut ve konum</string>
     <string name="settings_line_pip">Küçük bir pencerede izlemeye devam edin</string>
     <string name="settings_line_rec_reserve">Asla tüm bağlantılarda kayıt yapma</string>
     <string name="settings_line_rec_watching">İkinci bir yayın olmadan</string>
@@ -1574,7 +1563,6 @@
     <string name="settings_help_preview_on_ok">Bir kanalda OK’nin onu önce önizlemede oynatacağı, aynı kanalda ikinci OK’nin ise tam ekranda açacağı yerleri seçin. Canlı TV’de önizleme siz gezinirken o kanalda kalır. Kapalı olduğu yerlerde OK kanalı hemen tam ekranda açar ve önizleme seçimi izler.</string>
     <string name="settings_help_timeshift_window">Canlı TV’yi duraklat ve geri sar özelliğinin geriye dönük izlemesi olmayan bir kanalda ne kadar geri gidebileceği. Daha uzun süre, kanalın daha fazlasını cihaz depolamasında tutar.</string>
     <string name="settings_help_resume">Sor seçeneği, film veya bölümün kaydedilmiş konumu varsa Devam et ya da Baştan başlat sunar. Her zaman devam et kaldığınız yerden sürdürür; Asla devam etme baştan başlatır.</string>
-    <string name="settings_help_mini">Gezinirken bir köşede kanalı oynatmaya devam eden küçük oynatıcı. Boyutunu ve köşesini seçin.</string>
     <string name="settings_help_pip">Bir video tam ekranda veya mini oynatıcıda oynarken Ana Ekran’a basın ya da başka bir uygulama açın; video, TV’nin geri kalanının üzerinde küçük bir pencerede oynamaya devam eder. Tam ekrana döndürmek için Stubebox’yi yeniden açın; oynatmayı durdurmak için pencereyi kapatın. Çoklu görünüm Stubebox’de kalır.</string>
     <string name="settings_key_palette">Palet</string>
     <string name="settings_live_preview_note">Değişiklikler, satırdan ayrılmadan önce siz ilerlerken burada görünür.</string>

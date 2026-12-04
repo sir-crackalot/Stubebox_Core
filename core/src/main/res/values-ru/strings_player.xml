@@ -39,7 +39,6 @@
     <string name="player_tool_speed">Скорость</string>
     <string name="player_tool_aspect">Формат</string>
     <string name="player_tool_quality">Качество</string>
-    <string name="player_tool_mini">Мини</string>
     <string name="player_tool_audio_only">Только звук</string>
     <string name="player_tool_engine">Плеер</string>
     <string name="player_tool_info">Сведения</string>

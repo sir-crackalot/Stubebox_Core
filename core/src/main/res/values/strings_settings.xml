@@ -9,14 +9,8 @@
     <string name="settings_sort_rating">Rating</string>
     <!-- Translators: Sort option to sort by date added. -->
     <string name="settings_sort_date_added">Date added</string>
-    <!-- Translators: Section header for mini-player settings. -->
-    <string name="settings_mini_player">Mini-player</string>
-    <!-- Translators: Description of the mini-player feature in Settings. -->
-    <string name="settings_mini_player_description">The small floating player you get when you dock (PiP) a channel while browsing. Change these here, or on the fly with the resize / move buttons on the mini-player itself.</string>
-    <!-- Translators: Label for the size setting in the mini-player section. -->
+    <!-- Translators: Label for the size setting. -->
     <string name="settings_size">Size</string>
-    <!-- Translators: Label for the position setting in the mini-player section. -->
-    <string name="settings_position">Position</string>
     <!-- Translators: Section header for Home screen customization. -->
     <string name="settings_home_screen">Home screen</string>
     <!-- Translators: Section header for the Home row visibility toggles. -->
@@ -160,7 +154,7 @@
     <!-- Translators: One-line description under the "Swap channel up/down" setting. -->
     <string name="settings_player_swap_channel_keys_description">CH+ and Up go to the previous channel</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while "Swap channel up/down" has focus. -->
-    <string name="settings_help_player_swap_channel_keys">Normally CH+ and D-pad Up go to the next channel and CH− and Down to the previous one. Turn this on to swap them while you watch, in full screen and in the mini player. Browsing lists are not affected.</string>
+    <string name="settings_help_player_swap_channel_keys">Normally CH+ and D-pad Up go to the next channel and CH− and Down to the previous one. Turn this on to swap them while you watch, in full screen. Browsing lists are not affected.</string>
     <!-- Translators: Setting label: a switch that lets the remote's number buttons type a channel number in the player. -->
     <string name="settings_player_number_keys_tune">Number keys tune channels</string>
     <!-- Translators: One-line description under the "Number keys tune channels" setting. -->
@@ -211,12 +205,10 @@
     <string name="settings_remote_button_blue">Blue button</string>
     <!-- Translators: Shortcut action that resumes the most recently watched item. -->
     <string name="settings_remote_action_continue">Continue last watched</string>
-    <!-- Translators: Shortcut action that moves focus into the mini player or audio-player bar. -->
+    <!-- Translators: Shortcut action that moves focus into the preview or audio-player bar. -->
     <string name="settings_remote_action_focus_now_playing">Focus Now Playing</string>
-    <!-- Translators: Shortcut action that expands the mini/audio player to fullscreen. -->
+    <!-- Translators: Shortcut action that expands the preview/audio player to fullscreen. -->
     <string name="settings_remote_action_expand_now_playing">Expand Now Playing</string>
-    <!-- Translators: Shortcut action that docks fullscreen playback in the mini player. -->
-    <string name="settings_remote_action_mini_player">Move to mini player</string>
     <!-- Translators: Shortcut action that toggles playback between playing and paused. -->
     <string name="settings_remote_action_play_pause">Play or pause</string>
     <!-- Translators: Shortcut action that moves backward through a focused browsing list by the configured skip count. -->
@@ -528,10 +520,6 @@
     <string name="settings_preview_on_ok">OK previews first</string>
     <!-- Translators: Description of the OK previews first setting; also the body of its popup with one switch per screen. -->
     <string name="settings_preview_on_ok_description">OK plays the channel in the preview, OK again opens it full screen</string>
-    <!-- Translators: Settings navigation label for Mini-player settings. -->
-    <string name="settings_mini_player_root">Mini-player</string>
-    <!-- Translators: Description of the Mini-player settings group. -->
-    <string name="settings_mini_player_root_description">Size and position of the docked mini-player</string>
     <!-- Translators: Description of the Prefer SDR setting. 'ExoPlayer' is an engine brand name. -->
     <string name="settings_prefer_sdr_description">When a stream offers both an SDR and an HDR picture, play the SDR one: for a TV whose HDR looks washed out or too dark. A stream with HDR only stays HDR. ExoPlayer only.</string>
     <!-- Translators: Name of the Video player setting that keeps a playing video in a small floating window (Android picture-in-picture) when the user leaves the app with Home. -->
@@ -781,8 +769,8 @@
     <string name="settings_vp_cat_streaming">Streaming</string>
     <!-- Translators: Settings › Live TV: sub-heading above live latency, pre-buffer and how long a channel may take to start. -->
     <string name="settings_vp_cat_live_tuning">Live tuning</string>
-    <!-- Translators: Settings › Watching & recording: sub-heading above Multiview and the small floating player. -->
-    <string name="settings_vp_cat_multiview">Multiview &amp; mini-player</string>
+    <!-- Translators: Settings › Watching & recording: sub-heading above Multiview. -->
+    <string name="settings_vp_cat_multiview">Multiview</string>
     <!-- Translators: Phone: the line under the Multiview switch in Settings › Watching & recording. Names Multiview only. -->
     <string name="settings_vp_cat_multiview_summary_mobile">Several live channels at once</string>
     <!-- Translators: Settings › Sound & subtitles: sub-heading above the preferred audio and subtitle languages and the subtitle style. -->
@@ -795,7 +783,7 @@
     <string name="settings_group_summary_quick">The toggles you reach for most</string>
     <!-- Translators: Settings group name: volume, surround, audio and subtitle languages, subtitle style. -->
     <string name="settings_group_sound_subtitles">Sound &amp; subtitles</string>
-    <!-- Translators: Settings group name: skip steps, resume, multiview, mini-player and recording. -->
+    <!-- Translators: Settings group name: skip steps, resume, multiview and recording. -->
     <string name="settings_group_watching_recording">Watching &amp; recording</string>
     <!-- Translators: Settings search result label for the Guide channel logos setting. -->
     <string name="settings_search_guide_logos">Guide channel logos</string>
@@ -839,8 +827,6 @@
     <string name="settings_search_keywords_audio">volume loud quiet lip sync delay audio track language</string>
     <!-- Translators: Hidden keyword bag for the Channel numbers settings. 'lcn' is Logical Channel Number. Translate as individual search terms. -->
     <string name="settings_search_keywords_channel_numbers">channel number direct tune type digits keypad numeric zap lcn</string>
-    <!-- Translators: Hidden keyword bag for the Mini-player settings. 'pip' is Picture-in-Picture. Translate as individual search terms. -->
-    <string name="settings_search_keywords_mini">docked pip miniplayer size position scale percent corner move</string>
     <!-- Translators: Hidden keyword bag for the Prefer SDR setting. Translate as individual search terms. -->
     <string name="settings_search_keywords_prefer_sdr">hdr sdr standard dynamic range washed out dark picture</string>
     <!-- Translators: Hidden keyword bag for the Auto frame rate settings. 'afr' is Auto Frame Rate. Translate as individual search terms. -->
@@ -2227,12 +2213,8 @@
     <!-- Translators: Settings row. Hold downloads until the phone is on Wi-Fi. -->
     <string name="settings_downloads_wifi_only">Download over Wi-Fi only</string>
     <string name="settings_downloads_wifi_only_description">Wait for Wi-Fi instead of using mobile data</string>
-    <!-- Translators: Phone settings, under the Mini-player row. What keeps playing while the user browses: a window they can drag, or a bar docked above the tabs. -->
-    <string name="settings_mini_player_style_description">How playback follows you while you browse</string>
     <!-- Translators: Option for the row above. A small video window the user drags around the screen. -->
-    <string name="settings_mini_player_style_floating">Floating window</string>
     <!-- Translators: Option for the row above. A fixed bar just above the navigation tabs. -->
-    <string name="settings_mini_player_style_docked">Docked bar</string>
     <!-- Translators: Settings row. The starting size of the floating video window. -->
     <string name="settings_pip_size">Window size</string>
     <!-- Translators: Three size options for the row above. -->
@@ -2898,8 +2880,6 @@
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_tiles">Each tile is another stream</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
-    <string name="settings_line_mini">Size and position</string>
-    <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_pip">Keep watching in a small window</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_rec_reserve">Never record on every connection</string>
@@ -2990,9 +2970,8 @@
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
     <string name="settings_help_resume">Ask to resume offers Resume or Start over when a film or episode has a saved position. Always resume carries on where you stopped; Never resume starts from the beginning.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
-    <string name="settings_help_mini">The small player that keeps a channel going in a corner while you browse. Choose its size and the corner it sits in.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
-    <string name="settings_help_pip">Press Home or open another app while a video plays full screen or in the mini-player, and it keeps playing in a small window over the rest of the TV. Open Stubebox again to bring it back full screen; close the window to stop playback. Multiview stays in Stubebox.</string>
+    <string name="settings_help_pip">Press Home or open another app while a video plays full screen and it keeps playing in a small window over the rest of the TV. Open Stubebox again to bring it back full screen; close the window to stop playback. Multiview stays in Stubebox.</string>
     <!-- Translators: Remote-key hint in the Settings explanation panel. OK opens the color palette. -->
     <string name="settings_key_palette">Palette</string>
     <!-- Translators: Note under the live preview in Settings › Appearance. -->
@@ -3246,7 +3225,7 @@
     <!-- Translators: Phone version of settings_card_layout: what the Layout group holds on a phone (no panels there). -->
     <string name="settings_card_layout_mobile">Navigation, Home, lists, menus</string>
     <!-- Translators: Phone version of settings_card_watching: what the Watching & recording group holds on a phone. -->
-    <string name="settings_card_watching_mobile">Skip, resume, mini-player, recording</string>
+    <string name="settings_card_watching_mobile">Skip, resume, recording</string>
     <!-- Translators: Phone version of settings_line_live_preview: line under the Live preview setting. The preview sits at the top of the Live TV list. -->
     <string name="settings_line_live_preview_mobile">Play the chosen channel at the top of Live TV</string>
     <!-- Translators: Phone version of settings_line_hw: line under Hardware decoding. -->

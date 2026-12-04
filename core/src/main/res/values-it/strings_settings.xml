@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Valutazione</string>
     <string name="settings_sort_date_added">Data di aggiunta</string>
-    <string name="settings_mini_player">Mini player</string>
-    <string name="settings_mini_player_description">Il piccolo player mobile che compare quando agganci (PiP) un canale mentre navighi. Modifica queste opzioni qui oppure al volo con i pulsanti Ridimensiona/Sposta sul mini player stesso.</string>
     <string name="settings_size">Dimensione</string>
-    <string name="settings_position">Posizione</string>
     <string name="settings_home_screen">Schermata Home</string>
     <string name="settings_sections">Sezioni</string>
     <string name="settings_hidden_sections">Le sezioni nascoste restano nell\'elenco, così puoi riattivarle.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Continua l’ultimo contenuto</string>
     <string name="settings_remote_action_focus_now_playing">Seleziona In riproduzione</string>
     <string name="settings_remote_action_expand_now_playing">Espandi In riproduzione</string>
-    <string name="settings_remote_action_mini_player">Sposta nel mini player</string>
     <string name="settings_remote_action_play_pause">Riproduci o pausa</string>
     <string name="settings_remote_action_page_first">Pagina verso i primi elementi</string>
     <string name="settings_remote_action_page_last">Pagina verso gli ultimi elementi</string>
@@ -237,8 +233,6 @@
     <string name="settings_preview_audio_description">Riproduci l\'audio nell\'anteprima in diretta</string>
     <string name="settings_preview_on_ok">OK mostra prima l’anteprima</string>
     <string name="settings_preview_on_ok_description">OK riproduce il canale nell’anteprima, un altro OK lo apre a schermo intero</string>
-    <string name="settings_mini_player_root">Mini player</string>
-    <string name="settings_mini_player_root_description">Dimensione e posizione del mini player agganciato</string>
     <string name="settings_pip_on_leave">Picture-in-picture quando esci dall’app</string>
     <string name="settings_pip_on_leave_description">Il video continua in una piccola finestra quando premi Home</string>
     <string name="settings_prefer_sdr_description">Se un flusso offre sia un’immagine SDR sia una HDR, viene riprodotta quella SDR: per i televisori in cui l’HDR appare slavato o troppo scuro. Un flusso solo HDR resta in HDR. Solo ExoPlayer.</string>
@@ -388,7 +382,6 @@
     <string name="settings_search_keywords_sound">audio diretta anteprima</string>
     <string name="settings_search_keywords_audio">volume alto basso sincronizzazione labiale ritardo traccia audio lingua</string>
     <string name="settings_search_keywords_channel_numbers">canale numero sintonizzazione diretta digita cifre tastierino numerico zap lcn</string>
-    <string name="settings_search_keywords_mini">agganciato PiP mini player dimensione posizione scala percentuale angolo sposta</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr gamma dinamica standard immagine slavata scura</string>
     <string name="settings_search_keywords_afr">AFR frequenza aggiornamento Hz scatti 24fps 25fps 50Hz 60Hz modalità schermo corrispondenza</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 ricevitore audio</string>
@@ -1203,9 +1196,6 @@
     <string name="settings_gesture_sensitivity">Sensibilità dei gesti</string>
     <string name="settings_downloads_wifi_only">Scarica solo con Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Attendi il Wi-Fi invece di usare la rete mobile</string>
-    <string name="settings_mini_player_style_description">Come la riproduzione ti segue mentre esplori</string>
-    <string name="settings_mini_player_style_floating">Finestra mobile</string>
-    <string name="settings_mini_player_style_docked">Barra fissa</string>
     <string name="settings_pip_size">Dimensione della finestra</string>
     <string name="settings_pip_size_small">Piccola</string>
     <string name="settings_pip_size_medium">Media</string>
@@ -1556,7 +1546,6 @@
     <string name="settings_line_resume">Quando un film ha una posizione salvata</string>
     <string name="settings_line_autoplay">E anche nella stagione successiva</string>
     <string name="settings_line_tiles">Ogni riquadro è un altro flusso</string>
-    <string name="settings_line_mini">Dimensione e posizione</string>
     <string name="settings_line_pip">Continua a guardare in una piccola finestra</string>
     <string name="settings_line_rec_reserve">Mai registrare su tutte le connessioni</string>
     <string name="settings_line_rec_watching">Non un secondo flusso</string>
@@ -1602,7 +1591,6 @@
     <string name="settings_help_preview_on_ok">Scegli dove OK su un canale lo riproduce prima nell’anteprima e un altro OK sullo stesso canale lo apre a schermo intero. In TV in diretta l’anteprima resta poi su quel canale mentre scorri l’elenco. Dove è disattivato, OK apre subito il canale a schermo intero e l’anteprima segue la selezione.</string>
     <string name="settings_help_timeshift_window">Fin dove può tornare indietro Metti in pausa e riavvolgi la TV in diretta su un canale senza catch-up. Più lungo conserva più del canale nella memoria del dispositivo.</string>
     <string name="settings_help_resume">Chiedi propone Riprendi o Ricomincia quando un film o episodio ha una posizione salvata. Riprendi sempre continua da dove eri rimasto; Non riprendere mai riparte dall’inizio.</string>
-    <string name="settings_help_mini">Il lettore piccolo che tiene un canale in un angolo mentre navighi. Scegli la sua dimensione e l’angolo.</string>
     <string name="settings_help_pip">Premi Home o apri un’altra app mentre un video è a schermo intero o nel mini player e continuerà in una piccola finestra sopra il resto della TV. Riapri Stubebox per tornare a schermo intero; chiudi la finestra per interrompere la riproduzione. Multivista resta in Stubebox.</string>
     <string name="settings_key_palette">Tavolozza</string>
     <string name="settings_live_preview_note">Le modifiche si vedono qui mentre ti sposti, prima di lasciare la riga.</string>

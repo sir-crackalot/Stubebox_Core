@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Calificación</string>
     <string name="settings_sort_date_added">Fecha de adición</string>
-    <string name="settings_mini_player">Minirreproductor</string>
-    <string name="settings_mini_player_description">El pequeño reproductor flotante que aparece cuando acoplas un canal en imagen en imagen (PiP) mientras navegas. Cambia estas opciones aquí o sobre la marcha con los botones para redimensionar o mover del propio minirreproductor.</string>
     <string name="settings_size">Tamaño</string>
-    <string name="settings_position">Posición</string>
     <string name="settings_home_screen">Pantalla de inicio</string>
     <string name="settings_sections">Secciones</string>
     <string name="settings_hidden_sections">Las secciones ocultas permanecen en la lista para que puedas volver a activarlas.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Continuar lo último visto</string>
     <string name="settings_remote_action_focus_now_playing">Enfocar Reproduciendo</string>
     <string name="settings_remote_action_expand_now_playing">Ampliar Reproduciendo</string>
-    <string name="settings_remote_action_mini_player">Mover al minirreproductor</string>
     <string name="settings_remote_action_play_pause">Reproducir o pausar</string>
     <string name="settings_remote_action_page_first">Página hacia los primeros</string>
     <string name="settings_remote_action_page_last">Página hacia los últimos</string>
@@ -237,8 +233,6 @@
     <string name="settings_preview_audio_description">Reproduce sonido en la vista previa en vivo</string>
     <string name="settings_preview_on_ok">OK muestra primero la vista previa</string>
     <string name="settings_preview_on_ok_description">OK reproduce el canal en la vista previa y otro OK lo abre en pantalla completa</string>
-    <string name="settings_mini_player_root">Minirreproductor</string>
-    <string name="settings_mini_player_root_description">Tamaño y posición del minirreproductor acoplado</string>
     <string name="settings_pip_on_leave">Imagen en imagen al salir de la app</string>
     <string name="settings_pip_on_leave_description">El video sigue en una ventana pequeña al presionar Inicio</string>
     <string name="settings_prefer_sdr_description">Si una transmisión ofrece imagen SDR y HDR, se reproduce la SDR: para televisores en los que el HDR se ve deslavado o demasiado oscuro. Una transmisión solo en HDR sigue en HDR. Solo ExoPlayer.</string>
@@ -388,7 +382,6 @@
     <string name="settings_search_keywords_sound">sonido vista previa en vivo</string>
     <string name="settings_search_keywords_audio">volumen alto bajo sincronización labial retraso pista de audio idioma</string>
     <string name="settings_search_keywords_channel_numbers">canal número sintonización directa escribir dígitos teclado numérico cambio lcn</string>
-    <string name="settings_search_keywords_mini">acoplado imagen en imagen PiP minirreproductor tamaño posición escala porcentaje esquina mover</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr rango dinámico estándar imagen deslavada oscura</string>
     <string name="settings_search_keywords_afr">afr frecuencia actualización hz tirones 24fps 25fps 50hz 60hz modo pantalla ajustar</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 receptor audio</string>
@@ -1203,9 +1196,6 @@
     <string name="settings_gesture_sensitivity">Sensibilidad de los gestos</string>
     <string name="settings_downloads_wifi_only">Descargar solo con Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Esperar al Wi-Fi en vez de usar datos celulares</string>
-    <string name="settings_mini_player_style_description">Cómo te sigue la reproducción mientras navegas</string>
-    <string name="settings_mini_player_style_floating">Ventana flotante</string>
-    <string name="settings_mini_player_style_docked">Barra fija</string>
     <string name="settings_pip_size">Tamaño de la ventana</string>
     <string name="settings_pip_size_small">Pequeña</string>
     <string name="settings_pip_size_medium">Mediana</string>
@@ -1556,7 +1546,6 @@
     <string name="settings_line_resume">Cuando una película tiene una posición guardada</string>
     <string name="settings_line_autoplay">Y también a la siguiente temporada</string>
     <string name="settings_line_tiles">Cada recuadro es otra transmisión</string>
-    <string name="settings_line_mini">Tamaño y posición</string>
     <string name="settings_line_pip">Sigue viendo en una ventana pequeña</string>
     <string name="settings_line_rec_reserve">Nunca grabar en todas las conexiones</string>
     <string name="settings_line_rec_watching">Sin una segunda transmisión</string>
@@ -1602,7 +1591,6 @@
     <string name="settings_help_preview_on_ok">Elige dónde OK en un canal lo reproduce primero en la vista previa y otro OK en el mismo canal lo abre en pantalla completa. En TV en vivo, la vista previa se queda en ese canal mientras navegas. Donde está desactivado, OK abre el canal en pantalla completa de inmediato y la vista previa sigue a la selección.</string>
     <string name="settings_help_timeshift_window">Hasta dónde puede retroceder Pausar y rebobinar la TV en vivo en un canal sin catch-up. Más tiempo guarda más del canal en el almacenamiento del dispositivo.</string>
     <string name="settings_help_resume">Preguntar ofrece Reanudar o Empezar de nuevo cuando una película o episodio tiene una posición guardada. Reanudar siempre continúa donde lo dejaste; No reanudar nunca empieza desde el principio.</string>
-    <string name="settings_help_mini">El reproductor pequeño que mantiene un canal en una esquina mientras navegas. Elige su tamaño y la esquina donde va.</string>
     <string name="settings_help_pip">Presiona Inicio o abre otra app mientras un video se reproduce en pantalla completa o en el minirreproductor y seguirá en una ventana pequeña sobre el resto de la TV. Abre Stubebox de nuevo para volver a pantalla completa; cierra la ventana para detener la reproducción. Multivista se queda en Stubebox.</string>
     <string name="settings_key_palette">Paleta</string>
     <string name="settings_live_preview_note">Los cambios se ven aquí mientras te mueves, antes de salir de la fila.</string>

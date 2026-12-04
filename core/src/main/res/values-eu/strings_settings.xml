@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Balorazioa</string>
     <string name="settings_sort_date_added">Gehitze-data</string>
-    <string name="settings_mini_player">Mini erreproduzigailua</string>
-    <string name="settings_mini_player_description">Nabigatzen ari zarela kanal bat ainguratzen (PiP) duzunean ateratzen den erreproduzigailu flotatzaile txikia. Aldatu hemen, edo une berean mini erreproduzigailuaren tamaina aldatzeko / mugitzeko botoiekin.</string>
     <string name="settings_size">Tamaina</string>
-    <string name="settings_position">Kokalekua</string>
     <string name="settings_home_screen">Hasierako pantaila</string>
     <string name="settings_sections">Atalak</string>
     <string name="settings_hidden_sections">Ezkutatutako atalak zerrendan geratzen dira berriro aktibatu ahal izateko.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Jarraitu azkenekoz ikusitakoarekin</string>
     <string name="settings_remote_action_focus_now_playing">Fokuratu Orain erreproduzitzen</string>
     <string name="settings_remote_action_expand_now_playing">Zabaldu Orain erreproduzitzen</string>
-    <string name="settings_remote_action_mini_player">Mugitu mini erreproduzigailura</string>
     <string name="settings_remote_action_play_pause">Erreproduzitu edo pausatu</string>
     <string name="settings_remote_action_page_first">Orrikatu lehen elementuetarantz</string>
     <string name="settings_remote_action_page_last">Orrikatu azken elementuetarantz</string>
@@ -304,8 +300,6 @@
     <string name="settings_preview_audio_description">Erreproduzitu soinua Zuzeneko aurrebistan</string>
     <string name="settings_preview_on_ok">OK sakatzean, lehenik aurrebista</string>
     <string name="settings_preview_on_ok_description">OK sakatzean kanala aurrebistan erreproduzitzen da, eta berriro OK sakatzean pantaila osoan irekitzen da</string>
-    <string name="settings_mini_player_root">Mini erreproduzigailua</string>
-    <string name="settings_mini_player_root_description">Ainguratutako mini erreproduzigailuaren tamaina eta kokalekua</string>
     <string name="settings_pip_on_leave">Irudi-barruko irudia aplikaziotik irtetean</string>
     <string name="settings_pip_on_leave_description">Bideoak leiho txiki batean jarraitzen du Hasiera sakatzean</string>
     <string name="settings_prefer_sdr_description">Jario batek SDR eta HDR irudiak eskaintzen dituenean, SDR irudia erreproduzitzen da: HDRa margul edo ilunegi ikusten den telebistetarako. HDR soilik duen jarioa HDR geratzen da. ExoPlayer soilik.</string>
@@ -461,7 +455,6 @@
     <string name="settings_search_keywords_sound">soinua zuzeneko aurrebista sound live preview</string>
     <string name="settings_search_keywords_audio">bolumena ozena isila ezpainen sinkronizazioa atzerapena audio-pista hizkuntza volume loud quiet lip sync delay audio track language</string>
     <string name="settings_search_keywords_channel_numbers">kanal-zenbakia sintonizazio zuzena idatzi digituak teklatua zenbakizkoa zap lcn channel number direct tune type digits keypad numeric</string>
-    <string name="settings_search_keywords_mini">ainguratua pip miniplayer tamaina kokalekua eskala ehunekoa izkina mugitu docked size position scale percent corner move</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr barruti dinamiko estandarra irudi margula iluna</string>
     <string name="settings_search_keywords_afr">afr freskatze-maiztasuna hz dardara 24fps 25fps 50hz 60hz pantaila modua parekatu refresh rate judder display mode match</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 hartzailea audioa receiver audio</string>
@@ -603,7 +596,6 @@
     <string name="settings_line_resume">Film batek gordetako posizioa duenean</string>
     <string name="settings_line_autoplay">Eta hurrengo denboraldira</string>
     <string name="settings_line_tiles">Lauki bakoitza beste jario bat da</string>
-    <string name="settings_line_mini">Tamaina eta kokalekua</string>
     <string name="settings_line_pip">Jarraitu ikusten leiho txiki batean</string>
     <string name="settings_line_rec_reserve">Ez grabatu inoiz konexio guztietan</string>
     <string name="settings_line_rec_watching">Ez bigarren jario bat</string>
@@ -1242,9 +1234,6 @@
     <string name="settings_gesture_sensitivity">Keinuen sentikortasuna</string>
     <string name="settings_downloads_wifi_only">Deskargatu Wi-Fi bidez soilik</string>
     <string name="settings_downloads_wifi_only_description">Itxaron Wi-Fi sarera datu mugikorrak erabili beharrean</string>
-    <string name="settings_mini_player_style_description">Erreprodukzioak arakatzen zaren bitartean nola jarraitzen zaituen</string>
-    <string name="settings_mini_player_style_floating">Leiho flotatzailea</string>
-    <string name="settings_mini_player_style_docked">Barra ainguratua</string>
     <string name="settings_pip_size">Leihoaren tamaina</string>
     <string name="settings_pip_size_small">Txikia</string>
     <string name="settings_pip_size_medium">Ertaina</string>
@@ -1672,7 +1661,6 @@
     <string name="settings_help_preview_on_ok">Aukeratu non erreproduzitzen den kanal bat lehenik aurrebistan OK sakatzean, eta kanal berean berriro OK sakatzean pantaila osoan irekitzen den. Zuzeneko telebistan, aurrebista kanal horretan geratzen da nabigatzen duzun bitartean. Desaktibatuta dagoen tokietan, OK sakatzean kanala berehala irekitzen da pantaila osoan, eta aurrebistak hautapenari jarraitzen dio.</string>
     <string name="settings_help_timeshift_window">Berrikusterik gabeko kanal batean Pausatu eta atzeratu zuzeneko telebistak zenbat atzera egin dezakeen. Luzeagoak kanalaren zati handiago bat mantentzen du gailu honen biltegiratzean.</string>
     <string name="settings_help_resume">Galdetu jarraitzeko aukerak Jarraitu edo Hasi berriro eskaintzen du film edo atal batek gordetako posizioa duenean. Jarraitu beti gelditu zinen tokian jarraitzen du; Ez jarraitu inoiz hasieratik hasten da.</string>
-    <string name="settings_help_mini">Arakatzen ari zaren bitartean kanal bat izkina batean martxan mantentzen duen erreproduzigailu txikia. Aukeratu bere tamaina eta kokatzen den izkina.</string>
     <string name="settings_help_pip">Sakatu Hasiera edo ireki beste aplikazio bat bideo bat pantaila osoan edo mini erreproduzigailuan erreproduzitzen ari den bitartean, eta leiho txiki batean jarraituko du telebistaren gainerakoaren gainean. Ireki berriro Stubebox pantaila osora itzultzeko; itxi leihoa erreprodukzioa gelditzeko. Multiview Stubebox barruan geratzen da.</string>
     <string name="settings_key_palette">Paleta</string>
     <string name="settings_live_preview_note">Aldaketak hemen erakusten dira mugitzen zarenean, errenkada utzi aurretik.</string>

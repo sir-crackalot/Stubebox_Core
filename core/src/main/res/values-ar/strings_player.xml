@@ -39,7 +39,6 @@
     <string name="player_tool_speed">السرعة</string>
     <string name="player_tool_aspect">التكبير</string>
     <string name="player_tool_quality">الجودة</string>
-    <string name="player_tool_mini">مصغّر</string>
     <string name="player_tool_audio_only">الصوت فقط</string>
     <string name="player_tool_engine">المشغل</string>
     <string name="player_tool_info">معلومات</string>

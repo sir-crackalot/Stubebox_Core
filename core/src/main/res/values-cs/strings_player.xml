@@ -39,7 +39,6 @@
     <string name="player_tool_speed">Rychlost</string>
     <string name="player_tool_aspect">Poměr</string>
     <string name="player_tool_quality">Kvalita</string>
-    <string name="player_tool_mini">Mini</string>
     <string name="player_tool_audio_only">Pouze zvuk</string>
     <string name="player_tool_engine">Přehrávač</string>
     <string name="player_tool_info">Info</string>

@@ -39,7 +39,6 @@
     <string name="player_tool_speed">Hız</string>
     <string name="player_tool_aspect">Oran</string>
     <string name="player_tool_quality">Kalite</string>
-    <string name="player_tool_mini">Mini</string>
     <string name="player_tool_audio_only">Yalnızca ses</string>
     <string name="player_tool_engine">Oynatıcı</string>
     <string name="player_tool_info">Bilgi</string>

@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">هەڵسەنگاندن</string>
     <string name="settings_sort_date_added">بەرواری زیادکردن</string>
-    <string name="settings_mini_player">مینی-لێدەر</string>
-    <string name="settings_mini_player_description">ئەو لێدەرە بچووکە سەرشاشەییەی کە کاتێک لە کاتی گەڕاندا کەناڵێک دادەنێیت (PiP) دەردەکەوێت. لێرە بیگۆڕە، یان بە دوگمەکانی گەورەکردن / گواستنەوە لەسەر خودی مینی-لێدەرەکە.</string>
     <string name="settings_size">قەبارە</string>
-    <string name="settings_position">شوێن</string>
     <string name="settings_home_screen">شاشەی سەرەکی</string>
     <string name="settings_sections">بەشەکان</string>
     <string name="settings_hidden_sections">بەشە شاراوەکان لە لیستەکەدا دەمێننەوە بۆ ئەوەی دووبارە بیانکەیتەوە.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">بەردەوامبوون لە دوایین سەیرکراو</string>
     <string name="settings_remote_action_focus_now_playing">فۆکەس لەسەر Now Playing</string>
     <string name="settings_remote_action_expand_now_playing">گەورەکردنی Now Playing</string>
-    <string name="settings_remote_action_mini_player">گواستنەوە بۆ مینی-لێدەر</string>
     <string name="settings_remote_action_play_pause">پەخشکردن یان ڕاگرتن</string>
     <string name="settings_remote_action_page_first">لاپەڕە بەرەو یەکەم ئایتمەکان</string>
     <string name="settings_remote_action_page_last">لاپەڕە بەرەو کۆتا ئایتمەکان</string>
@@ -281,8 +277,6 @@
     <string name="settings_preview_audio_description">دەنگ لە پێشبینینی ڕاستەوخۆدا پەخش بکە</string>
     <string name="settings_preview_on_ok">OK سەرەتا پێشبینین دەکات</string>
     <string name="settings_preview_on_ok_description">OK کەناڵەکە لە پێشبینیندا پەخش دەکات، دووبارە OK بە شاشەی تەواو دەیکاتەوە</string>
-    <string name="settings_mini_player_root">مینی-لێدەر</string>
-    <string name="settings_mini_player_root_description">قەبارە و شوێنی مینی-لێدەری چەسپاو</string>
     <string name="settings_prefer_sdr_description">کاتێک پەخشێک هەم وێنەی SDR و هەم HDR دابین دەکات، SDR پەخش بکە: بۆ ئەو تیڤییەی HDRـەکەی ڕەنگ پەڕیو یان زۆر تاریک دەردەکەوێت. پەخشێکی تەنها-HDR هەر HDR دەمێنێتەوە. تەنها ExoPlayer.</string>
     <string name="settings_pip_on_leave">وێنە-لە-وێنە (Picture-in-picture) لە کاتی جێهێشتنی ئەپ</string>
     <string name="settings_pip_on_leave_description">کاتێک Home دادەگریت ڤیدیۆکە لە پەنجەرەیەکی بچووکدا بەردەوام بێت</string>
@@ -438,7 +432,6 @@
     <string name="settings_search_keywords_sound">دەنگ پێشبینینی ڕاستەوخۆ sound live preview</string>
     <string name="settings_search_keywords_audio">دەنگ بەرز کز ڕاستکردنەوەی لیپ دواکەوتن زمان volume loud quiet lip sync delay audio track language</string>
     <string name="settings_search_keywords_channel_numbers">ژمارەی کەناڵ بازدانی ڕاستەوخۆ ژمارە channel number direct tune type digits keypad numeric zap lcn</string>
-    <string name="settings_search_keywords_mini">مینی-لێدەر pip قەبارە شوێن گوشە جووڵاندن docked miniplayer size position scale percent corner move</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr وێنەی تاریک ڕەنگ پەڕیو standard dynamic range washed out dark picture</string>
     <string name="settings_search_keywords_afr">afr ڕێژەی نوێبوونەوە hz فرەیم دۆخی پیشاندان refresh rate judder 24fps 25fps 50hz 60hz display mode match</string>
     <string name="settings_search_keywords_surround">دەنگی دەورەبەر ڕیسیڤەر dolby dts 5.1 7.1 receiver audio</string>
@@ -1182,9 +1175,6 @@
     <string name="settings_gesture_sensitivity">Gesture sensitivity</string>
     <string name="settings_downloads_wifi_only">Download over Wi-Fi only</string>
     <string name="settings_downloads_wifi_only_description">Wait for Wi-Fi instead of using mobile data</string>
-    <string name="settings_mini_player_style_description">How playback follows you while you browse</string>
-    <string name="settings_mini_player_style_floating">Floating window</string>
-    <string name="settings_mini_player_style_docked">Docked bar</string>
     <string name="settings_pip_size">Window size</string>
     <string name="settings_pip_size_small">Small</string>
     <string name="settings_pip_size_medium">Medium</string>
@@ -1528,7 +1518,6 @@
     <string name="settings_line_resume">When a film has a saved position</string>
     <string name="settings_line_autoplay">And into the next season</string>
     <string name="settings_line_tiles">Each tile is another stream</string>
-    <string name="settings_line_mini">Size and position</string>
     <string name="settings_line_pip">Keep watching in a small window</string>
     <string name="settings_line_rec_reserve">Never record on every connection</string>
     <string name="settings_line_rec_watching">Not a second stream</string>
@@ -1574,8 +1563,7 @@
     <string name="settings_help_preview_on_ok">Pick where OK on a channel first plays it in the preview, and OK on the same channel again opens it full screen. In Live TV the preview then stays on that channel while you browse. Where it is off, OK opens the channel full screen at once and the preview follows the highlight.</string>
     <string name="settings_help_timeshift_window">How far back Pause and rewind live TV can go on a channel without catch-up. Longer keeps more of the channel in this device’s storage.</string>
     <string name="settings_help_resume">Ask to resume offers Resume or Start over when a film or episode has a saved position. Always resume carries on where you stopped; Never resume starts from the beginning.</string>
-    <string name="settings_help_mini">The small player that keeps a channel going in a corner while you browse. Choose its size and the corner it sits in.</string>
-    <string name="settings_help_pip">Press Home or open another app while a video plays full screen or in the mini-player, and it keeps playing in a small window over the rest of the TV. Open Stubebox again to bring it back full screen; close the window to stop playback. Multiview stays in Stubebox.</string>
+    <string name="settings_help_pip">Press Home or open another app while a video plays full screen and it keeps playing in a small window over the rest of the TV. Open Stubebox again to bring it back full screen; close the window to stop playback. Multiview stays in Stubebox.</string>
     <string name="settings_key_palette">Palette</string>
     <string name="settings_live_preview_note">Changes show here as you move, before you leave the row.</string>
     <string name="settings_synced_at">Synced <xliff:g id="when">%1$s</xliff:g></string>
@@ -1711,7 +1699,7 @@
     <string name="settings_bg_preview_note">Live TV with this background. Changes show as you move.</string>
     <string name="settings_root_hint_mobile">Hold a row to pin it to Quick</string>
     <string name="settings_card_layout_mobile">Navigation, Home, lists, menus</string>
-    <string name="settings_card_watching_mobile">Skip, resume, mini-player, recording</string>
+    <string name="settings_card_watching_mobile">Skip, resume, recording</string>
     <string name="settings_line_live_preview_mobile">Play the chosen channel at the top of Live TV</string>
     <string name="settings_line_hw_mobile">Use the phone’s own decoder</string>
     <string name="settings_line_surround_mobile">5.1 and 7.1 as the phone gets them</string>

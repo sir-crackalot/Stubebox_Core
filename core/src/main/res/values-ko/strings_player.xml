@@ -39,7 +39,6 @@
     <string name="player_tool_speed">속도</string>
     <string name="player_tool_aspect">화면비</string>
     <string name="player_tool_quality">화질</string>
-    <string name="player_tool_mini">미니</string>
     <string name="player_tool_audio_only">오디오만</string>
     <string name="player_tool_engine">플레이어</string>
     <string name="player_tool_info">정보</string>

@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">A–Z</string>
     <string name="settings_sort_rating">Betyg</string>
     <string name="settings_sort_date_added">Datum tillagt</string>
-    <string name="settings_mini_player">Minispelare</string>
-    <string name="settings_mini_player_description">Den lilla flytande spelaren som visas när du dockar en kanal (PiP) medan du bläddrar. Ändra inställningarna här eller direkt med knapparna för storleksändring och flyttning på själva minispelaren.</string>
     <string name="settings_size">Storlek</string>
-    <string name="settings_position">Position</string>
     <string name="settings_home_screen">Startskärm</string>
     <string name="settings_sections">Avsnitt</string>
     <string name="settings_hidden_sections">Dolda avsnitt finns kvar i listan så att du kan visa dem igen.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">Fortsätt senast visade</string>
     <string name="settings_remote_action_focus_now_playing">Fokusera Spelas nu</string>
     <string name="settings_remote_action_expand_now_playing">Expandera Spelas nu</string>
-    <string name="settings_remote_action_mini_player">Flytta till minispelaren</string>
     <string name="settings_remote_action_play_pause">Spela eller pausa</string>
     <string name="settings_remote_action_page_first">Bläddra mot första objekten</string>
     <string name="settings_remote_action_page_last">Bläddra mot sista objekten</string>
@@ -236,8 +232,6 @@
     <string name="settings_preview_audio_description">Spela upp ljud i liveförhandsvisningen</string>
     <string name="settings_preview_on_ok">OK visar förhandsvisning först</string>
     <string name="settings_preview_on_ok_description">OK spelar upp kanalen i förhandsvisningen, ett OK till öppnar den i helskärm</string>
-    <string name="settings_mini_player_root">Minispelare</string>
-    <string name="settings_mini_player_root_description">Den dockade minispelarens storlek och position</string>
     <string name="settings_pip_on_leave">Bild-i-bild när du lämnar appen</string>
     <string name="settings_pip_on_leave_description">Videon fortsätter i ett litet fönster när du trycker på Hem</string>
     <string name="settings_prefer_sdr_description">När en ström har både en SDR- och en HDR-bild spelas SDR upp: för en tv där HDR ser blekt eller för mörkt ut. En ström med bara HDR förblir HDR. Endast ExoPlayer.</string>
@@ -386,7 +380,6 @@
     <string name="settings_search_keywords_sound">ljud live förhandsvisning</string>
     <string name="settings_search_keywords_audio">volym högt lågt läppsynk fördröjning ljudspår språk</string>
     <string name="settings_search_keywords_channel_numbers">kanal nummer direktinställning skriv siffror knappsats numerisk zappa lcn</string>
-    <string name="settings_search_keywords_mini">dockad pip minispelare storlek position skala procent hörn flytta</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr standard dynamiskt omfång blek mörk bild</string>
     <string name="settings_search_keywords_afr">afr uppdateringsfrekvens hz bildryck 24fps 25fps 50hz 60hz visningsläge matcha</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 mottagare ljud</string>
@@ -1182,9 +1175,6 @@
     <string name="settings_gesture_sensitivity">Känslighet för gester</string>
     <string name="settings_downloads_wifi_only">Ladda ner endast via Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Vänta på Wi-Fi i stället för att använda mobildata</string>
-    <string name="settings_mini_player_style_description">Hur uppspelningen följer med när du bläddrar</string>
-    <string name="settings_mini_player_style_floating">Flytande fönster</string>
-    <string name="settings_mini_player_style_docked">Fast list</string>
     <string name="settings_pip_size">Fönsterstorlek</string>
     <string name="settings_pip_size_small">Litet</string>
     <string name="settings_pip_size_medium">Mellan</string>
@@ -1528,7 +1518,6 @@
     <string name="settings_line_resume">När en film har en sparad position</string>
     <string name="settings_line_autoplay">Och vidare till nästa säsong</string>
     <string name="settings_line_tiles">Varje ruta är en ström till</string>
-    <string name="settings_line_mini">Storlek och position</string>
     <string name="settings_line_pip">Fortsätt titta i ett litet fönster</string>
     <string name="settings_line_rec_reserve">Spela aldrig in på alla anslutningar</string>
     <string name="settings_line_rec_watching">Inte en andra ström</string>
@@ -1574,7 +1563,6 @@
     <string name="settings_help_preview_on_ok">Välj var OK på en kanal först spelar upp den i förhandsvisningen och ett OK till på samma kanal öppnar den i helskärm. I Live-tv stannar förhandsvisningen då på den kanalen medan du bläddrar. Där det är av öppnar OK kanalen i helskärm direkt och förhandsvisningen följer markeringen.</string>
     <string name="settings_help_timeshift_window">Hur långt bakåt Pausa och spola tillbaka live-tv kan gå på en kanal utan catch-up. Längre sparar mer av kanalen på enhetens lagring.</string>
     <string name="settings_help_resume">Fråga erbjuder Fortsätt eller Börja om när en film eller ett avsnitt har en sparad position. Fortsätt alltid fortsätter där du slutade; Fortsätt aldrig börjar från början.</string>
-    <string name="settings_help_mini">Den lilla spelaren som håller en kanal igång i ett hörn medan du bläddrar. Välj storlek och hörn.</string>
     <string name="settings_help_pip">Tryck på Hem eller öppna en annan app medan en video spelas i helskärm eller i minispelaren, så fortsätter den i ett litet fönster ovanpå resten av tv:n. Öppna Stubebox igen för att få tillbaka den i helskärm; stäng fönstret för att stoppa uppspelningen. Multivy stannar i Stubebox.</string>
     <string name="settings_key_palette">Palett</string>
     <string name="settings_live_preview_note">Ändringar syns här medan du flyttar dig, innan du lämnar raden.</string>

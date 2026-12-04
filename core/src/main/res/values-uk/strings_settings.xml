@@ -8,10 +8,7 @@
     <string name="settings_sort_alpha">А–Я</string>
     <string name="settings_sort_rating">Рейтинг</string>
     <string name="settings_sort_date_added">Дата додавання</string>
-    <string name="settings_mini_player">Мініплеєр</string>
-    <string name="settings_mini_player_description">Невеликий плаваючий плеєр, який з’являється, коли ви закріплюєте канал (PiP) під час перегляду списків. Змінюйте ці параметри тут або на льоту кнопками зміни розміру й переміщення на самому мініплеєрі.</string>
     <string name="settings_size">Розмір</string>
-    <string name="settings_position">Позиція</string>
     <string name="settings_home_screen">Головний екран</string>
     <string name="settings_sections">Розділи</string>
     <string name="settings_hidden_sections">Приховані розділи залишаються в списку, тож їх можна ввімкнути знову.</string>
@@ -111,7 +108,6 @@
     <string name="settings_remote_action_continue">Продовжити останнє переглянуте</string>
     <string name="settings_remote_action_focus_now_playing">Фокус на «Зараз відтворюється»</string>
     <string name="settings_remote_action_expand_now_playing">Розгорнути «Зараз відтворюється»</string>
-    <string name="settings_remote_action_mini_player">Перемістити в мініплеєр</string>
     <string name="settings_remote_action_play_pause">Відтворити або призупинити</string>
     <string name="settings_remote_action_page_first">Сторінка до перших елементів</string>
     <string name="settings_remote_action_page_last">Сторінка до останніх елементів</string>
@@ -291,8 +287,6 @@
     <string name="settings_preview_audio_description">Відтворювати звук у перегляді наживо</string>
     <string name="settings_preview_on_ok">Спершу OK відтворює у перегляді</string>
     <string name="settings_preview_on_ok_description">OK відтворює канал у перегляді, повторне OK відкриває його на весь екран</string>
-    <string name="settings_mini_player_root">Мініплеєр</string>
-    <string name="settings_mini_player_root_description">Розмір і позиція закріпленого мініплеєра</string>
     <string name="settings_prefer_sdr_description">Коли потік пропонує і SDR, і HDR, відтворювати SDR: для телевізора, де HDR виглядає вицвілим або надто темним. Потік лише з HDR залишається HDR. Лише ExoPlayer.</string>
     <string name="settings_pip_on_leave">Картинка в картинці при виході із застосунку</string>
     <string name="settings_pip_on_leave_description">Продовжувати відео в невеликому вікні, коли ви натискаєте «Додому»</string>
@@ -449,7 +443,6 @@
     <string name="settings_search_keywords_sound">звук перегляд наживо</string>
     <string name="settings_search_keywords_audio">гучність гучно тихо синхронізація губ затримка звукова доріжка мова</string>
     <string name="settings_search_keywords_channel_numbers">номер каналу пряме налаштування ввід цифр клавіатура цифрова lcn</string>
-    <string name="settings_search_keywords_mini">закріплений pip мініплеєр розмір позиція масштаб відсоток кут перемістити</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr стандартний динамічний діапазон вицвіле темне зображення</string>
     <string name="settings_search_keywords_afr">afr частота оновлення гц тремтіння 24fps 25fps 50hz 60hz режим екрана підлаштування</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 ресивер аудіо об’ємний звук</string>
@@ -1225,9 +1218,6 @@
     <string name="settings_gesture_sensitivity">Чутливість жестів</string>
     <string name="settings_downloads_wifi_only">Завантажувати лише через Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Чекати на Wi-Fi замість використання мобільного інтернету</string>
-    <string name="settings_mini_player_style_description">Як відтворення слідує за вами під час перегляду</string>
-    <string name="settings_mini_player_style_floating">Плаваюче вікно</string>
-    <string name="settings_mini_player_style_docked">Закріплена панель</string>
     <string name="settings_pip_size">Розмір вікна</string>
     <string name="settings_pip_size_small">Малий</string>
     <string name="settings_pip_size_medium">Середній</string>
@@ -1584,7 +1574,6 @@
     <string name="settings_line_resume">Коли для фільму є збережена позиція</string>
     <string name="settings_line_autoplay">І до наступного сезону</string>
     <string name="settings_line_tiles">Кожна плитка — окремий потік</string>
-    <string name="settings_line_mini">Розмір і позиція</string>
     <string name="settings_line_pip">Продовжувати дивитися в невеликому вікні</string>
     <string name="settings_line_rec_reserve">Ніколи не записувати на всіх підключеннях</string>
     <string name="settings_line_rec_watching">Не другий потік</string>
@@ -1630,7 +1619,6 @@
     <string name="settings_help_preview_on_ok">Виберіть, де OK на каналі спершу відтворює його в перегляді, а повторне OK на тому ж каналі відкриває його на весь екран. У ТБ наживо перегляд тоді залишається на цьому каналі під час перегляду списку. Де вимкнено, OK одразу відкриває канал на весь екран, а перегляд слідує за виділенням.</string>
     <string name="settings_help_timeshift_window">Як далеко назад може перемотати «Пауза й перемотка ТБ наживо» на каналі без архіву. Довше зберігає більше каналу в пам’яті цього пристрою.</string>
     <string name="settings_help_resume">«Питати про продовження» пропонує «Продовжити» або «Почати спочатку», коли для фільму чи епізоду є збережена позиція. «Завжди продовжувати» продовжує з місця зупинки; «Ніколи не продовжувати» починає спочатку.</string>
-    <string name="settings_help_mini">Невеликий плеєр, що тримає канал у куті під час перегляду. Виберіть його розмір і кут, у якому він розташований.</string>
     <string name="settings_help_pip">Натисніть «Додому» або відкрийте інший застосунок, поки відео відтворюється на весь екран чи в мініплеєрі, і воно продовжить відтворюватися в невеликому вікні над рештою телевізора. Відкрийте Stubebox знову, щоб повернути його на весь екран; закрийте вікно, щоб зупинити відтворення. Мультиперегляд залишається в Stubebox.</string>
     <string name="settings_key_palette">Палітра</string>
     <string name="settings_live_preview_note">Зміни показуються тут, поки ви рухаєтеся, ще до виходу з рядка.</string>

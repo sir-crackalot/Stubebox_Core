@@ -4,10 +4,7 @@
     <string name="settings_sort_alpha">أ–ي</string>
     <string name="settings_sort_rating">التقييم</string>
     <string name="settings_sort_date_added">تاريخ الإضافة</string>
-    <string name="settings_mini_player">المشغّل المصغّر</string>
-    <string name="settings_mini_player_description">المشغّل العائم الصغير الذي يظهر عند إرساء قناة بوضع (PiP) أثناء التصفح. غيّر هذه الخيارات هنا، أو أثناء الاستخدام عبر زري تغيير الحجم / النقل في المشغّل المصغّر نفسه.</string>
     <string name="settings_size">الحجم</string>
-    <string name="settings_position">الموضع</string>
     <string name="settings_home_screen">الشاشة الرئيسية</string>
     <string name="settings_sections">الأقسام</string>
     <string name="settings_hidden_sections">تظل الأقسام المخفية مدرجة لتتمكن من إظهارها مجددًا.</string>
@@ -107,7 +104,6 @@
     <string name="settings_remote_action_continue">متابعة آخر مشاهدة</string>
     <string name="settings_remote_action_focus_now_playing">التركيز على قيد التشغيل</string>
     <string name="settings_remote_action_expand_now_playing">توسيع قيد التشغيل</string>
-    <string name="settings_remote_action_mini_player">النقل إلى المشغّل المصغّر</string>
     <string name="settings_remote_action_play_pause">تشغيل أو إيقاف مؤقت</string>
     <string name="settings_remote_action_page_first">التنقل نحو العناصر الأولى</string>
     <string name="settings_remote_action_page_last">التنقل نحو العناصر الأخيرة</string>
@@ -240,8 +236,6 @@
     <string name="settings_preview_audio_description">تشغيل الصوت في المعاينة المباشرة</string>
     <string name="settings_preview_on_ok">زر OK يعرض المعاينة أولًا</string>
     <string name="settings_preview_on_ok_description">يشغّل OK القناة في المعاينة، وOK مرة أخرى يفتحها بملء الشاشة</string>
-    <string name="settings_mini_player_root">المشغّل المصغّر</string>
-    <string name="settings_mini_player_root_description">حجم المشغّل المصغّر المُرسى وموضعه</string>
     <string name="settings_pip_on_leave">صورة داخل صورة عند مغادرة التطبيق</string>
     <string name="settings_pip_on_leave_description">يستمر تشغيل الفيديو في نافذة صغيرة عند الضغط على الرئيسية</string>
     <string name="settings_prefer_sdr_description">عندما يوفّر البث صورة SDR وصورة HDR معًا، تُشغَّل صورة SDR: للتلفاز الذي تبدو فيه صورة HDR باهتة أو داكنة جدًا. البث الذي يوفّر HDR فقط يبقى HDR. مع ExoPlayer فقط.</string>
@@ -394,7 +388,6 @@
     <string name="settings_search_keywords_sound">صوت مباشر معاينة</string>
     <string name="settings_search_keywords_audio">مستوى الصوت عالٍ منخفض مزامنة الشفاه تأخير مسار الصوت اللغة</string>
     <string name="settings_search_keywords_channel_numbers">قناة رقم ضبط مباشر كتابة أرقام لوحة أرقام رقمي تبديل lcn</string>
-    <string name="settings_search_keywords_mini">إرساء pip مشغّل مصغّر حجم موضع مقياس نسبة زاوية نقل</string>
     <string name="settings_search_keywords_prefer_sdr">hdr sdr نطاق ديناميكي قياسي صورة باهتة داكنة</string>
     <string name="settings_search_keywords_afr">afr تحديث معدل هرتز تقطع 24fps 25fps 50hz 60hz وضع عرض مطابقة</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 جهاز استقبال صوت</string>
@@ -1266,9 +1259,6 @@
     <string name="settings_gesture_sensitivity">حساسية الإيماءات</string>
     <string name="settings_downloads_wifi_only">التنزيل عبر Wi-Fi فقط</string>
     <string name="settings_downloads_wifi_only_description">انتظار Wi-Fi بدلاً من استخدام بيانات الهاتف</string>
-    <string name="settings_mini_player_style_description">كيف يتابعك التشغيل أثناء التنقل</string>
-    <string name="settings_mini_player_style_floating">نافذة عائمة</string>
-    <string name="settings_mini_player_style_docked">شريط مثبّت</string>
     <string name="settings_pip_size">حجم النافذة</string>
     <string name="settings_pip_size_small">صغير</string>
     <string name="settings_pip_size_medium">متوسط</string>
@@ -1640,7 +1630,6 @@
     <string name="settings_line_resume">عندما يكون للفيلم موضع محفوظ</string>
     <string name="settings_line_autoplay">وإلى الموسم التالي</string>
     <string name="settings_line_tiles">كل خانة بث إضافي</string>
-    <string name="settings_line_mini">الحجم والموضع</string>
     <string name="settings_line_pip">تابع المشاهدة في نافذة صغيرة</string>
     <string name="settings_line_rec_reserve">عدم التسجيل على كل الاتصالات</string>
     <string name="settings_line_rec_watching">ليس بثًا ثانيًا</string>
@@ -1686,7 +1675,6 @@
     <string name="settings_help_preview_on_ok">اختر أين يشغّل OK القناة في المعاينة أولًا، ثم يفتحها OK آخر على القناة نفسها بملء الشاشة. في البث المباشر تبقى المعاينة حينها على تلك القناة أثناء التصفح. حيث يكون معطّلًا، يفتح OK القناة بملء الشاشة فورًا وتتبع المعاينة التحديد.</string>
     <string name="settings_help_timeshift_window">إلى أي مدى يمكن لميزة الإيقاف المؤقت والترجيع الرجوع في قناة بلا مشاهدة استدراكية. المدة الأطول تحفظ جزءًا أكبر من القناة في تخزين هذا الجهاز.</string>
     <string name="settings_help_resume">يعرض السؤال عن الاستئناف خيارَي استئناف أو البدء من جديد عندما يكون للفيلم أو الحلقة موضع محفوظ. الاستئناف دائمًا يكمل من حيث توقفت، وعدم الاستئناف يبدأ من البداية.</string>
-    <string name="settings_help_mini">المشغّل الصغير الذي يُبقي القناة تعمل في زاوية أثناء التصفح. اختر حجمه والزاوية التي يظهر فيها.</string>
     <string name="settings_help_pip">اضغط على الرئيسية أو افتح تطبيقًا آخر أثناء تشغيل فيديو بملء الشاشة أو في المشغّل المصغّر، فيستمر تشغيله في نافذة صغيرة فوق باقي شاشة التلفزيون. افتح Stubebox مجددًا لإعادته إلى ملء الشاشة، وأغلق النافذة لإيقاف التشغيل. يبقى العرض المتعدد داخل Stubebox.</string>
     <string name="settings_key_palette">لوحة الألوان</string>
     <string name="settings_live_preview_note">تظهر التغييرات هنا أثناء التنقل، قبل أن تغادر الصف.</string>
