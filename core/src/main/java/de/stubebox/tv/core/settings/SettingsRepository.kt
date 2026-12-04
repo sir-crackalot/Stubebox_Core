@@ -392,9 +392,6 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         // Whether the expanded Home hero plays its video. Unset means "device default" — see
         // heroPreviewEnabled.
         val HERO_PREVIEW = booleanPreferencesKey("hero_preview")
-        // Docked mini-player: size (% of screen width) and screen corner/edge.
-        val MINI_PLAYER_SIZE_PCT = intPreferencesKey("mini_player_size_pct")
-        val MINI_PLAYER_POSITION = stringPreferencesKey("mini_player_position")
         // Live TV latency: preset name + the custom seconds used when the preset is CUSTOM.
         val LIVE_LATENCY_MODE = stringPreferencesKey("live_latency_mode")
         val LIVE_LATENCY_CUSTOM_SECS = intPreferencesKey("live_latency_custom_secs")
@@ -541,7 +538,6 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         // The mobility layer, all of it touch-host only: a window that floats over another app, a
         // screen that switches itself off, and a data plan that gets billed. A television has none of
         // the three, so every default below is what a TV does today — nothing.
-        val MINI_PLAYER_STYLE = stringPreferencesKey("mini_player_style")
         val PIP_ON_BACK = booleanPreferencesKey("pip_on_back")
         val PIP_SIZE = stringPreferencesKey("pip_size")
         val PIP_SNAP = booleanPreferencesKey("pip_snap")
@@ -1549,17 +1545,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
     // --- The mobility layer (touch hosts only) ---------------------------------------------------
 
-    /** What keeps playing while the user browses: a window they drag, a bar docked above the tabs, or
-     *  nothing at all. */
-    enum class MiniPlayerStyle { FLOATING, DOCKED, OFF }
 
-    val miniPlayerStyle: Flow<MiniPlayerStyle> = prefsFlow { prefs ->
-        prefs[Keys.MINI_PLAYER_STYLE]?.let { runCatching { MiniPlayerStyle.valueOf(it) }.getOrNull() }
-            ?: MiniPlayerStyle.FLOATING
-    }
-    suspend fun setMiniPlayerStyle(style: MiniPlayerStyle) {
-        context.dataStore.edit { it[Keys.MINI_PLAYER_STYLE] = style.name }
-    }
 
     /** How big the floating window starts. The user pinches it from there. */
     enum class PipSize { SMALL, MEDIUM, LARGE }
@@ -2880,22 +2866,12 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         }
     }
 
-    /** Docked mini-player size as a percentage of screen width (clamped to the allowed range). */
-    val miniPlayerSizePct: Flow<Int> = prefsFlow { prefs ->
-        de.stubebox.tv.core.player.MiniPlayerSize.clamp(prefs[Keys.MINI_PLAYER_SIZE_PCT] ?: de.stubebox.tv.core.player.MiniPlayerSize.DEFAULT)
     }
 
-    suspend fun setMiniPlayerSizePct(percent: Int) {
-        context.dataStore.edit { it[Keys.MINI_PLAYER_SIZE_PCT] = de.stubebox.tv.core.player.MiniPlayerSize.clamp(percent) }
     }
 
-    /** Docked mini-player screen position (a [de.stubebox.tv.core.player.MiniPlayerPosition] name). */
-    val miniPlayerPosition: Flow<String> = prefsFlow { prefs ->
-        prefs[Keys.MINI_PLAYER_POSITION] ?: de.stubebox.tv.core.player.MiniPlayerPosition.DEFAULT.name
     }
 
-    suspend fun setMiniPlayerPosition(name: String) {
-        context.dataStore.edit { it[Keys.MINI_PLAYER_POSITION] = name }
     }
 
     /** Live TV latency preset (a [LiveLatency] name). */
@@ -3235,8 +3211,6 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.NAV_STYLE, Keys.NAV_SIZE, Keys.NAV_LENGTH, Keys.NAV_WIDEN,
             // The chosen icon colour. After a restore the app compares it with the applied icon and offers a restart.
             Keys.APP_ICON,
-            // Docked mini-player position rides with settings backup (size is an int key, see backupIntKeys).
-            Keys.MINI_PLAYER_POSITION,
             // Live TV latency preset (custom seconds is an int key, see backupIntKeys).
             Keys.LIVE_LATENCY_MODE,
             // Glass & background's picture path (Glass on/off and opacity are int keys). Only the path string
@@ -3255,9 +3229,9 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             // Surround mode (Auto/Stereo only/Surround). The legacy boolean is in backupBoolKeys and stays
             // in sync, but the string is what is read first, so it has to travel too.
             Keys.SURROUND_MODE,
-            // The mobility layer's two choices. Same reasoning as the touch-host booleans below: a phone
-            // restored from a phone keeps them, a television never reads them.
-            Keys.MINI_PLAYER_STYLE, Keys.PIP_SIZE,
+            // The mobility layer's choice. Same reasoning as the touch-host booleans below: a phone
+            // restored from a phone keeps it, a television never reads it.
+            Keys.PIP_SIZE,
             // Settings personalization: Quick pins (including their order) and the independently arranged
             // action order for each of the four long-press content menus.
             Keys.QUICK_PINNED,
@@ -3267,7 +3241,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.NAV_MENU_HIDDEN,
             Keys.REMOTE_SHORTCUT_BINDINGS,
         )
-        val ints = listOf(Keys.GUIDE_DAYS_TO_KEEP, Keys.FOCUS_HIGHLIGHT_WIDTH, Keys.DEFAULT_VOLUME, Keys.SEEK_STEP_SEC, Keys.LIVE_REWIND_STEP_SEC, Keys.UI_ZOOM_PCT, Keys.FONT_SIZE_PCT, Keys.AUDIO_DELAY_MS, Keys.CATCHUP_OFFSET_MIN, Keys.EPG_OFFSET_MIN, Keys.PROXY_PORT, Keys.DNS_PORT, Keys.CH_NAV_UP_SKIP, Keys.CH_NAV_DOWN_SKIP, Keys.MINI_PLAYER_SIZE_PCT, Keys.LIVE_LATENCY_CUSTOM_SECS, Keys.LIVE_PREROLL_SECS, Keys.LIVE_TUNE_TIMEOUT_SECS, Keys.GLASS_SCOPE, Keys.GLASS_ALPHA, Keys.BG_DIM, Keys.BG_BLUR, Keys.SUB_BG_OPACITY,
+        val ints = listOf(Keys.GUIDE_DAYS_TO_KEEP, Keys.FOCUS_HIGHLIGHT_WIDTH, Keys.DEFAULT_VOLUME, Keys.SEEK_STEP_SEC, Keys.LIVE_REWIND_STEP_SEC, Keys.UI_ZOOM_PCT, Keys.FONT_SIZE_PCT, Keys.AUDIO_DELAY_MS, Keys.CATCHUP_OFFSET_MIN, Keys.EPG_OFFSET_MIN, Keys.PROXY_PORT, Keys.DNS_PORT, Keys.CH_NAV_UP_SKIP, Keys.CH_NAV_DOWN_SKIP, Keys.LIVE_LATENCY_CUSTOM_SECS, Keys.LIVE_PREROLL_SECS, Keys.LIVE_TUNE_TIMEOUT_SECS, Keys.GLASS_SCOPE, Keys.GLASS_ALPHA, Keys.BG_DIM, Keys.BG_BLUR, Keys.SUB_BG_OPACITY,
             Keys.PANEL_W_LIVE_CAT, Keys.PANEL_W_LIVE_LIST, Keys.PANEL_W_LIVE_PREVIEW,
             Keys.LIVE_STAGE_SHEET, Keys.LIVE_STAGE_LIST, Keys.LIVE_STAGE_PREVIEW,
             Keys.PANEL_W_MOVIES_CAT, Keys.PANEL_W_MOVIES_LIST, Keys.PANEL_W_MOVIES_PREVIEW,

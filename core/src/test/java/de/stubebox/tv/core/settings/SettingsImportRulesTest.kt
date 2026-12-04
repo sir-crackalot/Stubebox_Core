@@ -27,7 +27,6 @@ class SettingsImportRulesTest {
     fun `unknown presets are skipped, known ones kept`() {
         assertNull(SettingsImportRules.string("live_latency_mode", "TURBO"))
         assertEquals("BALANCED", SettingsImportRules.string("live_latency_mode", "BALANCED"))
-        assertNull(SettingsImportRules.string("mini_player_position", "MIDDLE"))
     }
 
     @Test

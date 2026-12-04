@@ -111,14 +111,13 @@ enum class PlayerControl(
     /** The channel list over the picture. Phone-only today; the television reaches it with Left. */
     CHANNEL_LIST(ControlCluster.TOOLS, ControlHost.MOBILE_ONLY, R.string.content_channel_overlay_title),
 
-    MINI_PLAYER(ControlCluster.TOOLS, ControlHost.BOTH, R.string.player_tool_mini),
     AUDIO_ONLY(ControlCluster.TOOLS, ControlHost.BOTH, R.string.player_tool_audio_only),
 
     /**
      * Turn this channel into the first tile of the grid. Opt-in, live only.
      *
-     * Beside the mini-player button because that is its nearest relative: both take the one picture
-     * you are watching and put it somewhere else.
+     * Like audio-only, it takes the one picture
+     * you are watching and puts it somewhere else.
      */
     MULTIVIEW(ControlCluster.TOOLS, ControlHost.BOTH, R.string.multiview_button),
 

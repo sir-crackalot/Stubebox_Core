@@ -1,6 +1,5 @@
 package de.stubebox.tv.core.settings
 
-import de.stubebox.tv.core.player.MiniPlayerPosition
 import de.stubebox.tv.core.sports.SportsCatalog
 import de.stubebox.tv.core.sports.SportsConfig
 import de.stubebox.tv.core.sports.SportsRefreshPolicy
@@ -32,7 +31,6 @@ internal object SettingsImportRules {
     /** Named presets must name one this build has; the readers would fall back anyway, but silently. */
     fun string(name: String, v: String): String? = when (name) {
         "live_latency_mode" -> v.takeIf { value -> LiveLatency.entries.any { it.name == value } }
-        "mini_player_position" -> v.takeIf { value -> MiniPlayerPosition.entries.any { it.name == value } }
         "player_hold_ok" -> v.takeIf { value -> PlayerHoldOkAction.entries.any { it.name == value } }
         "player_short_ok" -> v.takeIf { value -> PlayerShortOkAction.entries.any { it.name == value } }
         "player_dpad_up_down" -> v.takeIf { value -> PlayerDpadUpDownAction.entries.any { it.name == value } }
