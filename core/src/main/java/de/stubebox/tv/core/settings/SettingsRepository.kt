@@ -1433,11 +1433,11 @@ class SettingsRepository(private val context: Context, private val localeStore: 
      * with Left; SEPARATE keeps a category column on screen beside the channel list and preview.
      */
     enum class LiveLayout { STAGE, SEPARATE }
-    val liveLayout: Flow<LiveLayout> = prefsFlow { prefs ->
-        prefs[Keys.LIVE_LAYOUT]?.let { runCatching { LiveLayout.valueOf(it) }.getOrNull() } ?: LiveLayout.STAGE
-    }
+    /** Live TV always uses Separate panels — the layout picker was removed. */
+    val liveLayout: Flow<LiveLayout> = prefsFlow { LiveLayout.SEPARATE }
     suspend fun setLiveLayout(layout: LiveLayout) {
-        context.dataStore.edit { it[Keys.LIVE_LAYOUT] = layout.name }
+        // No-op: kept for API compatibility. Separate is the only layout.
+        context.dataStore.edit { it[Keys.LIVE_LAYOUT] = LiveLayout.SEPARATE.name }
     }
 
     /** What Live TV opens in: the channel list, or the guide grid. Remembered from its toggle. */
@@ -1600,8 +1600,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit { it[Keys.SORT_GUIDE] = mode.name }
     }
 
-    /** The TV Guide also lists channels with no guide data (Order ▾ › Show), so they can be matched from there. */
-    val guideShowEmpty: Flow<Boolean> = prefsFlow { it[Keys.GUIDE_SHOW_EMPTY] ?: false }
+    /** The TV Guide also lists channels with no guide data (Order ▾ › Show), so they can be matched from there. On by default. */
+    val guideShowEmpty: Flow<Boolean> = prefsFlow { it[Keys.GUIDE_SHOW_EMPTY] ?: true }
     suspend fun setGuideShowEmpty(show: Boolean) {
         context.dataStore.edit { it[Keys.GUIDE_SHOW_EMPTY] = show }
     }
