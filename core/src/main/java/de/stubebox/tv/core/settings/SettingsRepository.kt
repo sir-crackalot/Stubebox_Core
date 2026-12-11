@@ -2494,11 +2494,12 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
     private val lowSpecDevice: Boolean by lazy { de.stubebox.tv.core.player.PlayerBudget.of(context).lowSpec }
 
-    /** Whether the Live preview plays audio (off by default so browsing stays quiet). */
-    val livePreviewAudio: Flow<Boolean> = prefsFlow { it[Keys.LIVE_PREVIEW_AUDIO] ?: false }
+    /** Whether the Live preview plays audio. Always on — the toggle was removed. */
+    val livePreviewAudio: Flow<Boolean> = prefsFlow { true }
 
     suspend fun setLivePreviewAudio(enabled: Boolean) {
-        context.dataStore.edit { it[Keys.LIVE_PREVIEW_AUDIO] = enabled }
+        // No-op: kept for API compatibility (old callers, old backups). Preview audio is always on.
+        context.dataStore.edit { it[Keys.LIVE_PREVIEW_AUDIO] = true }
     }
 
     /** TV Guide: OK on a channel first plays it in the preview, OK again goes full screen. */
