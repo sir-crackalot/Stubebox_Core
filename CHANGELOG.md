@@ -9,6 +9,13 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.1 — 2026-12-12
+### ✨ New features
+
+- **Preview audio always on (toggle removed)**
+- **Live TV layout fixed to Separate panels (layout picker removed)**
+- **TV Guide lists channels without programme data by default**
+
 ## core-1.3.0 — 2026-12-04
 ### ✨ New features
 
