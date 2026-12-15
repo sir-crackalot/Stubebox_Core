@@ -74,7 +74,8 @@ class MetadataRepository(
 
         val localKey = movieLocalKey(movie)
         val includeAdult = currentProfileAllowsAdult()
-        val matchKey = maturityMatchKey(localKey, includeAdult)
+        val rules = settings.tmdbTitleRules.first()
+        val matchKey = maturityMatchKey(localKey + rules.matchScope, includeAdult)
         val lang = currentLang()
         val now = System.currentTimeMillis()
 
@@ -90,7 +91,7 @@ class MetadataRepository(
         }
 
         // 2. Build the search query: a user override wins over the auto-normalizer.
-        val q = resolveQuery(localKey, movie.name, movie.year)
+        val q = resolveQuery(localKey, movie.name, movie.year, rules)
         if (q.query.isBlank()) return null
 
         // null = transport failure (offline / rate-limited / proxy down): bail WITHOUT negative-caching,
@@ -122,7 +123,8 @@ class MetadataRepository(
 
         val localKey = seriesLocalKey(series)
         val includeAdult = currentProfileAllowsAdult()
-        val matchKey = maturityMatchKey(localKey, includeAdult)
+        val rules = settings.tmdbTitleRules.first()
+        val matchKey = maturityMatchKey(localKey + rules.matchScope, includeAdult)
         val lang = currentLang()
         val now = System.currentTimeMillis()
 
@@ -135,7 +137,7 @@ class MetadataRepository(
             }
         }
 
-        val q = resolveQuery(localKey, series.name, series.year)
+        val q = resolveQuery(localKey, series.name, series.year, rules)
         if (q.query.isBlank()) return null
 
         // Same as resolveMovie: null = transport failure → no negative-cache, retry next open.
@@ -157,7 +159,7 @@ class MetadataRepository(
     suspend fun resolveKnownMovie(movie: MovieEntity, tmdbId: Int): MetadataCacheEntity? {
         if (!settings.metadataConfig().enabled) return null
         val localKey = movieLocalKey(movie)
-        val matchKey = maturityMatchKey(localKey, currentProfileAllowsAdult())
+        val matchKey = maturityMatchKey(localKey + settings.tmdbTitleRules.first().matchScope, currentProfileAllowsAdult())
         val lang = currentLang()
         val now = System.currentTimeMillis()
         dao.upsertMatch(MetadataMatchEntity(matchKey, TYPE_MOVIE, tmdbId, confidence = 1.0, updatedAt = now))
@@ -174,7 +176,7 @@ class MetadataRepository(
     ): MetadataCacheEntity? {
         if (!settings.metadataConfig().enabled) return null
         val localKey = seriesLocalKey(series)
-        val matchKey = maturityMatchKey(localKey, currentProfileAllowsAdult())
+        val matchKey = maturityMatchKey(localKey + settings.tmdbTitleRules.first().matchScope, currentProfileAllowsAdult())
         val lang = currentLang()
         val now = System.currentTimeMillis()
         dao.upsertMatch(MetadataMatchEntity(matchKey, TYPE_TV, tmdbId, confidence = 1.0, updatedAt = now))
@@ -371,7 +373,7 @@ class MetadataRepository(
         if (!cfg.enabled || episodes.isEmpty()) return@withContext emptyMap()
         val pid = settings.activeProfileIdNow()
         val allowsAdult = profileAllowsAdultMetadata(profileDao.getById(pid)?.isKids)
-        val matchKey = maturityMatchKey(seriesLocalKey(series), allowsAdult)
+        val matchKey = maturityMatchKey(seriesLocalKey(series) + settings.tmdbTitleRules.first().matchScope, allowsAdult)
         val tvId = dao.getMatch(matchKey)?.tmdbId ?: return@withContext emptyMap()
         episodesByCacheKey(tvId, episodes, cfg.resolvedLanguage)
     }
@@ -402,7 +404,8 @@ class MetadataRepository(
         val allowsAdult = profileAllowsAdultMetadata(profileDao.getById(pid)?.isKids)
         // Several local rows can share one TMDB id — the same film listed once per quality by the same
         // provider, which is exactly the case that makes a run of blank tiles — so ids are a list.
-        val matchKeyToIds = items.groupBy({ maturityMatchKey(it.second, allowsAdult) }, { it.first })
+        val scope = settings.tmdbTitleRules.first().matchScope
+        val matchKeyToIds = items.groupBy({ maturityMatchKey(it.second + scope, allowsAdult) }, { it.first })
         val cacheKeyToIds = dao.getMatches(matchKeyToIds.keys.toList())
             .mapNotNull { m -> m.tmdbId?.let { id -> m.localKey to (if (tv) tvCacheKey(id, cfg.resolvedLanguage) else cacheKey(id, cfg.resolvedLanguage)) } }
             .groupBy({ it.second }, { it.first })
@@ -503,7 +506,8 @@ class MetadataRepository(
     suspend fun clearMovie(movie: MovieEntity) {
         val localKey = movieLocalKey(movie)
         val lang = currentLang()
-        val matchKeys = listOf(localKey, maturityMatchKey(localKey, includeAdult = false))
+        val scopedKey = localKey + settings.tmdbTitleRules.first().matchScope
+        val matchKeys = listOf(scopedKey, maturityMatchKey(scopedKey, includeAdult = false))
         matchKeys.mapNotNull { dao.getMatch(it)?.tmdbId }.distinct().forEach {
             dao.deleteCache(cacheKey(it, lang))
             if (lang.isNotBlank()) dao.deleteCache(cacheKey(it)) // pre-language row
@@ -519,7 +523,8 @@ class MetadataRepository(
     suspend fun clearSeries(series: de.stubebox.tv.core.database.entity.SeriesEntity) {
         val localKey = seriesLocalKey(series)
         val lang = currentLang()
-        val matchKeys = listOf(localKey, maturityMatchKey(localKey, includeAdult = false))
+        val scopedKey = localKey + settings.tmdbTitleRules.first().matchScope
+        val matchKeys = listOf(scopedKey, maturityMatchKey(scopedKey, includeAdult = false))
         matchKeys.mapNotNull { dao.getMatch(it)?.tmdbId }.distinct().forEach {
             dao.deleteCache(tvCacheKey(it, lang))
             if (lang.isNotBlank()) dao.deleteCache(tvCacheKey(it)) // pre-language row
@@ -538,7 +543,8 @@ class MetadataRepository(
     ) {
         val localKey = seriesLocalKey(series)
         val lang = currentLang()
-        val matchKeys = listOf(localKey, maturityMatchKey(localKey, includeAdult = false))
+        val scopedKey = localKey + settings.tmdbTitleRules.first().matchScope
+        val matchKeys = listOf(scopedKey, maturityMatchKey(scopedKey, includeAdult = false))
         matchKeys.mapNotNull { dao.getMatch(it)?.tmdbId }.distinct().forEach { tid ->
             dao.deleteCache(tvCacheKey(tid, lang)) // show details
             dao.deleteCache(episodeCacheKey(tid, episode.seasonNumber, episode.episodeNumber, lang))
@@ -595,9 +601,12 @@ class MetadataRepository(
      * auto-normalized provider title. [ResolvedQuery.isOverride] lets the caller bypass the fuzzy
      * threshold and trust TMDB's top relevance hit when the user hand-typed the name.
      */
-    private suspend fun resolveQuery(localKey: String, rawName: String, providerYear: Int?): ResolvedQuery {
+    suspend fun normalizedTmdbTitle(rawName: String): TitleNormalizer.Normalized =
+        settings.tmdbTitleRules.first().normalize(rawName)
+
+    private suspend fun resolveQuery(localKey: String, rawName: String, providerYear: Int?, rules: TmdbTitleRules): ResolvedQuery {
         overrideStore.get(localKey)?.let { return ResolvedQuery(it.title, it.year ?: providerYear, isOverride = true) }
-        val norm = TitleNormalizer.normalize(rawName)
+        val norm = rules.normalize(rawName)
         return ResolvedQuery(norm.query, providerYear ?: norm.year, isOverride = false)
     }
 
@@ -690,7 +699,7 @@ class MetadataRepository(
          * their negative rows once ([healNegativeMatchesOnce]). 1 = scoring against `original_title`;
          * 2 = a trailing " - CAM" (and kin) stripped from the search title.
          */
-        private const val MATCH_HEURISTICS_VERSION = 2
+        private const val MATCH_HEURISTICS_VERSION = 3
 
         /**
          * Focus debounce for on-demand metadata resolves, shared by the movie / series / episode panes.

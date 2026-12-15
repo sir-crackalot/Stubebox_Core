@@ -574,6 +574,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         // TMDB default (en-US), which is what every install used before this setting existed, so leaving
         // it blank keeps existing users' metadata exactly as it was. "auto" = follow the device locale.
         val METADATA_LANGUAGE = stringPreferencesKey("metadata_language")
+        val TMDB_TITLE_PREFIXES = stringPreferencesKey("tmdb_title_prefixes")
+        val TMDB_TITLE_SUFFIXES = stringPreferencesKey("tmdb_title_suffixes")
         // Bumped whenever a matcher fix invalidates previously cached "no match" rows, so existing
         // installs drop them once instead of waiting out the 7-day negative TTL. See
         // MetadataRepository.MATCH_HEURISTICS_VERSION.
@@ -1050,6 +1052,17 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
     suspend fun setMetadataLanguage(code: String) {
         context.dataStore.edit { it[Keys.METADATA_LANGUAGE] = code.trim() }
+    }
+
+    val tmdbTitleRules = prefsFlow {
+        de.stubebox.tv.core.metadata.TmdbTitleRules(it[Keys.TMDB_TITLE_PREFIXES].orEmpty(), it[Keys.TMDB_TITLE_SUFFIXES].orEmpty())
+    }
+
+    suspend fun setTmdbTitleRules(prefixes: String, suffixes: String) {
+        context.dataStore.edit {
+            it[Keys.TMDB_TITLE_PREFIXES] = prefixes.trim()
+            it[Keys.TMDB_TITLE_SUFFIXES] = suffixes.trim()
+        }
     }
 
     /** Matcher generation the cached "no match" rows were written under (0 = never healed). */
@@ -3193,6 +3206,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             // TMDB metadata: source mode + self-host URL. The user's own TMDB API key (Keys.TMDB_API_KEY) is a
             // secret and is deliberately NOT backed up in plaintext (same policy as the proxy password).
             Keys.METADATA_SERVER_URL, Keys.METADATA_MODE, Keys.METADATA_LANGUAGE,
+            Keys.TMDB_TITLE_PREFIXES, Keys.TMDB_TITLE_SUFFIXES,
             Keys.OPEN_SUBTITLES_SERVER_URL,
             // Download folder. Backed up so a same-device reinstall keeps the chosen folder; on a different
             // device a path that no longer exists is harmless — StorageAccess.resolveRoot falls back to app
