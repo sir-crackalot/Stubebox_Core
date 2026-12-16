@@ -20,7 +20,7 @@ enum class AppFontFamily {
 object UiFontScale {
     const val MIN = 60
     const val MAX = 140
-    const val DEFAULT = 100
+    const val DEFAULT = 110
     const val STEP = 5
 
     fun clamp(percent: Int): Int = percent.coerceIn(MIN, MAX)
