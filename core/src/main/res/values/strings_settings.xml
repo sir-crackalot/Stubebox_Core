@@ -1019,6 +1019,14 @@
     <string name="settings_live_rewind_step">Live rewind step</string>
     <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">How far rewind and forward move on a live channel: in its catch-up archive, or in the copy saved by Pause and rewind live TV.</string>
+    <!-- Translators: Setting label for how long the channel banner stays visible after switching channel. -->
+    <string name="settings_osd_zap_duration">Channel info display time</string>
+    <!-- Translators: Description of the channel info display time setting. -->
+    <string name="settings_osd_zap_duration_description">How long the channel banner stays visible after switching to a channel.</string>
+    <!-- Translators: Setting label for how long the player controls stay visible after pressing OK. -->
+    <string name="settings_osd_controls_duration">Controls display time</string>
+    <!-- Translators: Description of the controls display time setting. -->
+    <string name="settings_osd_controls_duration_description">How long the player controls stay visible after pressing OK. Every key press restarts the time.</string>
     <!-- Translators: Setting label for the resume playback behavior. -->
     <string name="settings_resume_playback">Resume playback</string>
     <!-- Translators: Description of the resume playback setting. -->

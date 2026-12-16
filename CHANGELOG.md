@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.3 — 2026-12-16
+
+### ✨ New features
+
+- **Configurable player OSD display times**
+
 ## core-1.3.2 — 2026-12-15
 ### New features
 

@@ -281,6 +281,25 @@ object SeekSteps {
 }
 
 /**
+ * How long the player's on-screen information stays up. Two durations on purpose, like the seek
+ * steps above: the channel banner after a zap (a name to read while the picture settles, and
+ * restarted by every further zap) and the controls after OK (a bar to navigate, restarted by
+ * every key press) are different jobs that happened to be hardcoded at 3 s and 4.5 s — one
+ * number cannot be right for both. The controls' fixed 4.5 s is not an offered step, so its
+ * default is the nearest whole second above it: an untouched install gets half a second more
+ * grace, never less.
+ */
+object OsdDurations {
+    /** The channel banner shown when switching channels — the long-standing fixed 3 s. */
+    const val DEFAULT_ZAP_OSD_SEC = 3
+    val ZAP_CHOICES_SEC = listOf(1, 2, 3, 4, 5, 8, 10)
+
+    /** The controls shown after OK — 5 s, the nearest offered step above the old fixed 4.5 s. */
+    const val DEFAULT_CONTROLS_OSD_SEC = 5
+    val CONTROLS_CHOICES_SEC = listOf(2, 3, 4, 5, 6, 8, 10, 15)
+}
+
+/**
  * Persists app-level preferences: global ones in the settings file, per-profile ones under keys that
  * carry the profile id.
  */
@@ -471,6 +490,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val DEFAULT_VOLUME = intPreferencesKey("default_volume")
         val SEEK_STEP_SEC = intPreferencesKey("seek_step_sec")
         val LIVE_REWIND_STEP_SEC = intPreferencesKey("live_rewind_step_sec")
+        val OSD_ZAP_DURATION_SEC = intPreferencesKey("osd_zap_duration_sec")
+        val OSD_CONTROLS_DURATION_SEC = intPreferencesKey("osd_controls_duration_sec")
         /** Legacy single subtitle size, superseded by the two per-engine keys below but still read as
          *  their default so an existing size survives an upgrade — and still written by nothing. */
         val SUB_SCALE = floatPreferencesKey("sub_scale")
@@ -1928,6 +1949,37 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit { it[Keys.LIVE_REWIND_STEP_SEC] = seconds }
     }
 
+    /**
+     * How long the channel banner stays visible after switching channel (CH+/-, channel paging,
+     * number keys). Read only by the television HUD; each further zap restarts the time.
+     */
+    val zapOsdDurationSec: Flow<Int> = prefsFlow { prefs ->
+        prefs[Keys.OSD_ZAP_DURATION_SEC]?.takeIf { it in OsdDurations.ZAP_CHOICES_SEC }
+            ?: OsdDurations.DEFAULT_ZAP_OSD_SEC
+    }
+
+    suspend fun setZapOsdDurationSec(seconds: Int) {
+        if (seconds in OsdDurations.ZAP_CHOICES_SEC) {
+            context.dataStore.edit { it[Keys.OSD_ZAP_DURATION_SEC] = seconds }
+        }
+    }
+
+    /**
+     * How long the player controls stay visible after OK (and on entering the player) before
+     * they hide themselves. Any key press while they are up restarts the time, so this is the
+     * idle grace, not a limit on navigating.
+     */
+    val controlsOsdDurationSec: Flow<Int> = prefsFlow { prefs ->
+        prefs[Keys.OSD_CONTROLS_DURATION_SEC]?.takeIf { it in OsdDurations.CONTROLS_CHOICES_SEC }
+            ?: OsdDurations.DEFAULT_CONTROLS_OSD_SEC
+    }
+
+    suspend fun setControlsOsdDurationSec(seconds: Int) {
+        if (seconds in OsdDurations.CONTROLS_CHOICES_SEC) {
+            context.dataStore.edit { it[Keys.OSD_CONTROLS_DURATION_SEC] = seconds }
+        }
+    }
+
     // --- Subtitle appearance: size, text color, screen position, background transparency ---
     // Two levels of opt-in. The master toggle gates everything: while it's off NOTHING here is
     // applied and every renderer keeps its stock look (mpv defaults, the overlay's hardcoded 45%
@@ -3248,7 +3300,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.NAV_MENU_HIDDEN,
             Keys.REMOTE_SHORTCUT_BINDINGS,
         )
-        val ints = listOf(Keys.GUIDE_DAYS_TO_KEEP, Keys.FOCUS_HIGHLIGHT_WIDTH, Keys.DEFAULT_VOLUME, Keys.SEEK_STEP_SEC, Keys.LIVE_REWIND_STEP_SEC, Keys.UI_ZOOM_PCT, Keys.FONT_SIZE_PCT, Keys.AUDIO_DELAY_MS, Keys.CATCHUP_OFFSET_MIN, Keys.EPG_OFFSET_MIN, Keys.PROXY_PORT, Keys.DNS_PORT, Keys.CH_NAV_UP_SKIP, Keys.CH_NAV_DOWN_SKIP, Keys.LIVE_LATENCY_CUSTOM_SECS, Keys.LIVE_PREROLL_SECS, Keys.LIVE_TUNE_TIMEOUT_SECS, Keys.GLASS_SCOPE, Keys.GLASS_ALPHA, Keys.BG_DIM, Keys.BG_BLUR, Keys.SUB_BG_OPACITY,
+        val ints = listOf(Keys.GUIDE_DAYS_TO_KEEP, Keys.FOCUS_HIGHLIGHT_WIDTH, Keys.DEFAULT_VOLUME, Keys.SEEK_STEP_SEC, Keys.LIVE_REWIND_STEP_SEC, Keys.OSD_ZAP_DURATION_SEC, Keys.OSD_CONTROLS_DURATION_SEC, Keys.UI_ZOOM_PCT, Keys.FONT_SIZE_PCT, Keys.AUDIO_DELAY_MS, Keys.CATCHUP_OFFSET_MIN, Keys.EPG_OFFSET_MIN, Keys.PROXY_PORT, Keys.DNS_PORT, Keys.CH_NAV_UP_SKIP, Keys.CH_NAV_DOWN_SKIP, Keys.LIVE_LATENCY_CUSTOM_SECS, Keys.LIVE_PREROLL_SECS, Keys.LIVE_TUNE_TIMEOUT_SECS, Keys.GLASS_SCOPE, Keys.GLASS_ALPHA, Keys.BG_DIM, Keys.BG_BLUR, Keys.SUB_BG_OPACITY,
             Keys.PANEL_W_LIVE_CAT, Keys.PANEL_W_LIVE_LIST, Keys.PANEL_W_LIVE_PREVIEW,
             Keys.LIVE_STAGE_SHEET, Keys.LIVE_STAGE_LIST, Keys.LIVE_STAGE_PREVIEW,
             Keys.PANEL_W_MOVIES_CAT, Keys.PANEL_W_MOVIES_LIST, Keys.PANEL_W_MOVIES_PREVIEW,

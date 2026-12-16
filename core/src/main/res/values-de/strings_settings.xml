@@ -476,6 +476,10 @@
     <string name="settings_vod_network_auto">Auto</string>
     <string name="settings_live_rewind_step">Live-Rücklaufschritt</string>
     <string name="settings_live_rewind_step_description">Wie weit Zurück- und Vorspulen auf einem Live-Sender springen: in seinem Catch-up-Archiv oder in der von Live-TV anhalten und zurückspulen gespeicherten Kopie.</string>
+    <string name="settings_osd_zap_duration">Anzeigedauer der Senderinfo</string>
+    <string name="settings_osd_zap_duration_description">Wie lange das Senderbanner nach einem Kanalwechsel sichtbar bleibt.</string>
+    <string name="settings_osd_controls_duration">Anzeigedauer der Steuerung</string>
+    <string name="settings_osd_controls_duration_description">Wie lange die Player-Steuerung nach dem Drücken von OK sichtbar bleibt. Jeder Tastendruck startet die Zeit neu.</string>
     <string name="settings_resume_playback">Wiedergabe fortsetzen</string>
     <string name="settings_resume_playback_description">Legt fest, was geschieht, wenn für einen Film oder eine Folge eine Position gespeichert ist.</string>
     <string name="settings_subtitle_appearance">Untertiteldarstellung</string>
