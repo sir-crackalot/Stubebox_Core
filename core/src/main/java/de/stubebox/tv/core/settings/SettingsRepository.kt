@@ -873,10 +873,10 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     val lastGuideCategory: Flow<String> = profilePositionFlow(Keys.LAST_GUIDE_CATEGORY).map { it ?: "" }
     suspend fun setLastGuideCategory(key: String) = setProfilePosition(Keys.LAST_GUIDE_CATEGORY, key)
 
-    // --- "TV Guide follows Live TV's category" (default off: the Guide keeps a category of its own,
-    //     remembered per profile like Live TV's). On, the Guide opens on Live TV's remembered category
-    //     and a category picked there becomes it, so the two screens always share one list. ---
-    val guideFollowsLiveCategory: Flow<Boolean> = prefsFlow { it[Keys.GUIDE_FOLLOWS_LIVE_CATEGORY] ?: false }
+    // --- "TV Guide follows Live TV's category" (default on: the Guide opens on Live TV's remembered
+    //     category and a category picked there becomes it, so the two screens always share one list.
+    //     Off keeps a category of its own, remembered per profile like Live TV's.) ---
+    val guideFollowsLiveCategory: Flow<Boolean> = prefsFlow { it[Keys.GUIDE_FOLLOWS_LIVE_CATEGORY] ?: true }
     suspend fun setGuideFollowsLiveCategory(enabled: Boolean) {
         context.dataStore.edit { it[Keys.GUIDE_FOLLOWS_LIVE_CATEGORY] = enabled }
     }
@@ -896,9 +896,9 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit { it[Keys.REMEMBER_CAT_SERIES] = enabled }
     }
 
-    // --- Built-in Live TV categories (default ON each — the full list). ---
+    // --- Built-in Live TV categories (Catch-up shown by default; All channels hidden unless enabled). ---
     val liveBuiltIns: Flow<de.stubebox.tv.core.live.LiveBuiltIns> = prefsFlow {
-        de.stubebox.tv.core.live.LiveBuiltIns(showAll = it[Keys.LIVE_SHOW_ALL_RAIL] ?: true, showCatchup = it[Keys.LIVE_SHOW_CATCHUP_RAIL] ?: true)
+        de.stubebox.tv.core.live.LiveBuiltIns(showAll = it[Keys.LIVE_SHOW_ALL_RAIL] ?: false, showCatchup = it[Keys.LIVE_SHOW_CATCHUP_RAIL] ?: true)
     }
     suspend fun setLiveShowAllRail(enabled: Boolean) {
         context.dataStore.edit { it[Keys.LIVE_SHOW_ALL_RAIL] = enabled }
@@ -907,18 +907,18 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit { it[Keys.LIVE_SHOW_CATCHUP_RAIL] = enabled }
     }
 
-    // --- Per-section "remember last ITEM per category" (default OFF each).
+    // --- Per-section "remember last ITEM per category" (default ON each).
     //     OFF = switching category resets the browse list to the top; ON = each category keeps its own
     //     scroll position. The Live toggle additionally gates the lastLiveChannelId restore on re-entry. ---
-    val rememberLastLive: Flow<Boolean> = prefsFlow { it[Keys.REMEMBER_LAST_LIVE] ?: false }
+    val rememberLastLive: Flow<Boolean> = prefsFlow { it[Keys.REMEMBER_LAST_LIVE] ?: true }
     suspend fun setRememberLastLive(enabled: Boolean) {
         context.dataStore.edit { it[Keys.REMEMBER_LAST_LIVE] = enabled }
     }
-    val rememberLastMovies: Flow<Boolean> = prefsFlow { it[Keys.REMEMBER_LAST_MOVIES] ?: false }
+    val rememberLastMovies: Flow<Boolean> = prefsFlow { it[Keys.REMEMBER_LAST_MOVIES] ?: true }
     suspend fun setRememberLastMovies(enabled: Boolean) {
         context.dataStore.edit { it[Keys.REMEMBER_LAST_MOVIES] = enabled }
     }
-    val rememberLastSeries: Flow<Boolean> = prefsFlow { it[Keys.REMEMBER_LAST_SERIES] ?: false }
+    val rememberLastSeries: Flow<Boolean> = prefsFlow { it[Keys.REMEMBER_LAST_SERIES] ?: true }
     suspend fun setRememberLastSeries(enabled: Boolean) {
         context.dataStore.edit { it[Keys.REMEMBER_LAST_SERIES] = enabled }
     }
@@ -2272,12 +2272,14 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         if (s == PanelSection.MOVIES) Keys.CINEMATIC_SHEET_MOVIES else Keys.CINEMATIC_SHEET_SERIES
 
     // --- Guide column widths: toggle + two percentages that must total exactly 100 ---
-    val guideWidthEnabled: Flow<Boolean> = prefsFlow { it[Keys.GUIDE_WIDTH_ON] ?: false }
+    val guideWidthEnabled: Flow<Boolean> = prefsFlow { it[Keys.GUIDE_WIDTH_ON] ?: true }
 
     val guideWidthShares: Flow<GuideWidthShares?> = prefsFlow { prefs ->
         val channels = prefs[Keys.GUIDE_WIDTH_CHANNELS]
         val epg = prefs[Keys.GUIDE_WIDTH_EPG]
-        if (channels == null || epg == null) null
+        // Unset counts as the standard split, matching the enabled-by-default toggle above: the
+        // guide must actually lay out at the default, not at the stock pinned-column share.
+        if (channels == null || epg == null) GuideWidthLimits.defaults
         else normalizeGuideWidths(GuideWidthShares(channels, epg))
     }
 

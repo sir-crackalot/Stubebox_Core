@@ -19,8 +19,8 @@ object GuideWidthLimits {
     const val MAX = 90
     const val STEP = 5
     const val TOTAL = 100
-    const val DEFAULT_CHANNELS = 10
-    const val DEFAULT_EPG = 90
+    const val DEFAULT_CHANNELS = 30
+    const val DEFAULT_EPG = 70
 
     fun snap(value: Int): Int =
         ((value.toFloat() / STEP).roundToInt() * STEP).coerceIn(MIN, MAX)

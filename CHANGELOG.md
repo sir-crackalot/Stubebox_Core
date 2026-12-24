@@ -9,6 +9,15 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.5 — 2026-12-24
+
+### ✨ New features
+
+- **Browsing lists remember the last category and item by default**
+- **TV Guide follows the Live TV category by default**
+- **All-channels list hidden by default**
+- **Guide columns default to 30% channels, 70% timeline**
+
 ## core-1.3.4 — 2026-12-16
 
 ### ✨ New features
