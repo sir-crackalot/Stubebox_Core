@@ -24,19 +24,20 @@ class LiveBufferTest {
         // Balanced + Pre-buffer Off must never be a behaviour change for a user who touched nothing.
         val lc = LiveBuffer.loadControlFor(bufferSecs = null, prerollSecs = LiveBuffer.PREROLL_OFF)
         assertEquals(8_000, lc.minBufferMs)
-        assertEquals(10_000, lc.maxBufferMs)
+        assertEquals(8_000, lc.maxBufferMs)
         assertEquals(LiveBuffer.DEFAULT_START_MS, lc.bufferForPlaybackMs)
         assertEquals(LiveBuffer.DEFAULT_RESTART_MS, lc.bufferForPlaybackAfterRebufferMs)
     }
 
     @Test
-    fun `the socket idle window stays two seconds at every preset`() {
-        // max − min is the wall-clock window a raw-TS socket can sit idle, not the buffer depth. Provider
-        // restreamers cull a socket parked longer, and the EOF that follows costs a visible reconnect.
+    fun `there is no socket idle window at any preset`() {
+        // max == min: the loader keeps reading the moment the buffer dips below the depth, so a raw-TS
+        // socket never parks. A parked socket gets culled by provider restreamers, and the EOF that
+        // follows costs a visible reconnect (the buffer loss reported on ExoPlayer live channels).
         val presets = listOf(null, LiveBuffer.LOW_SECS, LiveBuffer.STABLE_SECS, LiveBuffer.CUSTOM_MIN, LiveBuffer.CUSTOM_MAX)
         for (secs in presets) {
             val lc = LiveBuffer.loadControlFor(secs, LiveBuffer.PREROLL_OFF)
-            assertEquals("idle window for $secs s", 2_000, lc.maxBufferMs - lc.minBufferMs)
+            assertEquals("idle window for $secs s", 0, lc.maxBufferMs - lc.minBufferMs)
         }
     }
 
@@ -56,7 +57,7 @@ class LiveBufferTest {
         assertEquals(10_000, lc.bufferForPlaybackMs)
         assertEquals(10_000, lc.bufferForPlaybackAfterRebufferMs)
         assertEquals(10_000, lc.minBufferMs)
-        assertEquals(12_000, lc.maxBufferMs)
+        assertEquals(10_000, lc.maxBufferMs)
         assertTrue(lc.minBufferMs >= lc.bufferForPlaybackMs)
         assertTrue(lc.minBufferMs >= lc.bufferForPlaybackAfterRebufferMs)
     }
