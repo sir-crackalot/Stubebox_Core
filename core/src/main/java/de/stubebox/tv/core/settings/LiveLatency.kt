@@ -57,13 +57,15 @@ object LiveBuffer {
 
     /**
      * What Balanced has always meant in ExoPlayer's `DefaultLoadControl` (8 s resume / 10 s stop).
-     * Every other preset is the same shape moved: `min = N`, `max = N + 2`, so the socket's idle
-     * window — which is `max − min` in wall-clock, not the buffer depth — stays 2 s at every setting.
-     * That narrow window is deliberate and load-bearing: a raw-TS socket parked longer gets culled by
-     * provider restreamers, and the EOF that follows costs a visible reconnect.
+     * The idle window (max - min in wall-clock, not the buffer depth) is ZERO at every preset:
+     * max = min, so the loader resumes the moment the buffer dips below the depth and the socket
+     * never parks. A parked raw-TS socket gets culled by provider restreamers, and the EOF that
+     * follows throws the whole buffer away in a visible reconnect - the player repeatedly losing
+     * its live buffer where mpv, which reads continuously, never did. The old 2 s window still
+     * parked long enough to be culled on some panels.
      */
     const val BALANCED_SECS = 8
-    private const val IDLE_WINDOW_SECS = 2
+    private const val IDLE_WINDOW_SECS = 0
 
     /** Today's hardcoded start thresholds, and what "Pre-buffer = Off" still means. */
     const val DEFAULT_START_MS = 1_000

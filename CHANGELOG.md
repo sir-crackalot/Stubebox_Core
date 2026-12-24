@@ -9,6 +9,14 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.6 — 2026-12-24
+
+### ✨ New features
+
+- **ExoPlayer live buffer keeps reading instead of parking**
+- **Live TV previews start on OK by default**
+- **Guide renamed to TV-Guide in the German menu**
+
 ## core-1.3.5 — 2026-12-24
 
 ### ✨ New features

@@ -2577,7 +2577,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     }
 
     /** Live TV: focus no longer auto-previews; OK previews first, OK again goes full screen. */
-    val livePreviewOnOk: Flow<Boolean> = prefsFlow { it[Keys.LIVE_PREVIEW_ON_OK] ?: false }
+    val livePreviewOnOk: Flow<Boolean> = prefsFlow { it[Keys.LIVE_PREVIEW_ON_OK] ?: true }
 
     suspend fun setLivePreviewOnOk(enabled: Boolean) {
         context.dataStore.edit { it[Keys.LIVE_PREVIEW_ON_OK] = enabled }

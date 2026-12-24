@@ -1553,7 +1553,12 @@ class LivePreviewEngine(
 
     /** [reprepare], held until the replacement surface arrives while one is awaited. */
     private fun prepareOnFreshSurface(p: ExoPlayer, url: String) {
-        if (!awaitingFreshSurface) { reprepare(p, url); return }
+        // No surface yet (first preview tune: the pane mounts its surface only after the OK that
+        // started this tune): hold the prepare for its arrival instead of letting the decoder start
+        // on Media3's placeholder. Decoders moved from the placeholder to a real surface can stop
+        // producing frames entirely (audio keeps playing) - the first-click preview symptom.
+        // Audio Mode deliberately runs without a surface, so it never waits.
+        if (!awaitingFreshSurface && (surface != null || _audioOnly.value)) { reprepare(p, url); return }
         // Just after a decoder and surface release: start the decoder on the new surface, not on a
         // placeholder that it would have to leave (see [releaseDecoderForUhd]). Bounded, so a screen that
         // never supplies one still plays as before.
@@ -3463,6 +3468,11 @@ class LivePreviewEngine(
                 lc.bufferForPlaybackAfterRebufferMs,
             )
             .setTargetBufferBytes(LiveBuffer.targetBufferBytes(effectiveLiveBufferSecs(), effectivePrerollSecs(), defaultBytes, lowSpec = budget.lowSpec))
+            // Time thresholds rule, byte cap is only the heap ceiling: with the default (false) a
+            // high-bitrate stream hits the byte cap below minBufferMs, playback starts on the byte
+            // rule a few frames at a time and re-buffers at once (the flap the watchdog then has to
+            // catch). With it set, loading only stops at maxBufferMs or true memory pressure.
+            .setPrioritizeTimeOverSizeThresholds(true)
             .build()
         // Decode-path config is shared with the other ExoPlayer engines — see [stubeboxRenderers].
         // The audio sink is pinned to stereo PCM when the user asked for "Stereo only" or when the
