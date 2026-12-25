@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.7 — 2026-12-25
+
+### 🐛 Fixes
+
+- **mpv preview keeps its picture after full screen**
+
 ## core-1.3.6 — 2026-12-24
 
 ### ✨ New features

@@ -4487,7 +4487,11 @@ class StubeboxPlayer(
             attachSurface(surface)
             mpvHasSurface = true
             setOptionString("force-window", "yes")
-            setOptionString("vo", targetVo())
+            // Property, not option: swapping the surface mid-playback (full screen <-> preview
+            // pane) must REINITIALISE the video output on the new surface. As a startup option it
+            // is only read when the vo is created, so after a detach (vo=null) the output stayed
+            // dead — audio only, black preview — until the next loadfile.
+            setPropertyString("vo", targetVo())
             LiveDiagnosticsLog.event("mpv surface attached in ${android.os.SystemClock.elapsedRealtime() - t0}ms, pending load=$pendingLoad")
         }
         // Flush a load that was waiting for the surface (so video output inits correctly the first time).
