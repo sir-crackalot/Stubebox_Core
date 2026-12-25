@@ -847,7 +847,6 @@ class LiveTuneController(
                 log = ::engineLog,
             )
         }
-    }
         // HDR-only under Prefer SDR: the picture ExoPlayer is showing is washed out on this TV,
         // so hand the channel to mpv (GPU path, tone-mapped to SDR) inside this same tune. mpv
         // keeps the full ladder (MPV_FIRST), so a copy-path failure still falls back to ExoPlayer.
@@ -861,6 +860,7 @@ class LiveTuneController(
             arm(channel, source, EnginePreference.firstOn(true), token)
             startOnMpv(channel, source, "hdr tone-mapped to sdr", token)
         }
+    }
 
     /**
      * mpv runs its own retry and format ladder first, so its deadline is looser than ExoPlayer's.
