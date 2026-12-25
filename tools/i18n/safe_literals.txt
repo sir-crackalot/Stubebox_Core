@@ -6915,7 +6915,7 @@
 1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	alliance for open media av1
 1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	android
 1	log	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	android-display=${androidDisplayHz()}
-1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	android-surface-size
+2	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	android-surface-size
 1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	ao
 1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	archive didn't start on hardware
 1	log	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	archive stalled for ${now - stillSince}ms at ${pos}ms
@@ -7116,7 +7116,7 @@
 1	log	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	no-video (mpv, Live) — reconnect budget exhausted, surfacing error
 3	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	none
 1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	nonref
-5	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	null
+6	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	null
 1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	off
 1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	on
 1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	on2 vp8
@@ -7229,7 +7229,7 @@
 1	mime	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	video/wvc1
 1	mime	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	video/x-vnd.on2.vp8
 1	mime	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	video/x-vnd.on2.vp9
-12	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	vo
+13	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	vo
 2	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	vo-delayed-frame-count
 1	log	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	vo-delayed=${getPropertyString("vo-delayed-frame-count")}
 1	log	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	vo-delayed=${m.getPropertyString("vo-delayed-frame-count")}

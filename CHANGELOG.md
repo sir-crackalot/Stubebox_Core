@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.9 — 2026-12-25
+
+### 🐛 Fixes
+
+- **mpv preview picture survives leaving full screen** (the video output is now forced to reinitialise on every surface swap instead of staying bound to the previous surface)
+
 ## core-1.3.8 — 2026-12-25
 
 ### 🐛 Fixes
