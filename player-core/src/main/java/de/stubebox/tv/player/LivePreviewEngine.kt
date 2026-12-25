@@ -565,6 +565,11 @@ class LivePreviewEngine(
     /** The provider refuses its own signed segment URLs; ExoPlayer cannot recover, mpv can. One-shot
      *  per load, collected by the ViewModel exactly like [noVideoDetected]. */
     val segmentsRefused: StateFlow<Boolean> = _segmentsRefused
+
+    /** The current stream's video is HDR (PQ/HLG), set when its format arrives. The tune controller
+     *  watches this to hand HDR-only channels to mpv for SDR tone-mapping when the user asked for SDR. */
+    private val _hdrDetected = MutableStateFlow(false)
+    val hdrDetected: StateFlow<Boolean> = _hdrDetected.asStateFlow()
     /** How many of those waits this tune has been through. The ViewModel's open deadline restarts while
      *  this moves, so the attempt made *after* a wait gets a full deadline of its own instead of
      *  inheriting the seconds left over from the refused one. */
@@ -1375,7 +1380,20 @@ class LivePreviewEngine(
             }
         }
 
+        /** HDR picture (PQ/HLG) on the current stream: learn it for later tunes (see
+         *  [LiveStreamQuirks.rememberHdr]) and tell the tune controller, which may hand the channel
+         *  to mpv to tone-map it to SDR instead of showing it washed out here. */
+        private fun noteHdrFromFormat() {
+            val transfer = player?.videoFormat?.colorInfo?.colorTransfer ?: return
+            if (transfer != C.COLOR_TRANSFER_ST2084 && transfer != C.COLOR_TRANSFER_HLG) return
+            val url = currentUrl ?: return
+            LiveStreamQuirks.rememberHdr(url)
+            if (!_hdrDetected.value) LiveDiagnosticsLog.event("hdr stream detected - tone-map lesson recorded")
+            _hdrDetected.value = true
+        }
+
         override fun onVideoSizeChanged(videoSize: VideoSize) {
+            noteHdrFromFormat()
             if (videoSize.height > 0) {
                 _videoRes.value = "${videoSize.height}p"
                 if (videoSize.height > 1080) sawUhd = true // mark UHD → full decoder release on leave
@@ -1699,7 +1717,7 @@ class LivePreviewEngine(
         diagnostics.start(); diagnostics.markLoad()
         this.muted = muted
         currentUrl = url
-        refusedSegments.clear(); _segmentsRefused.value = false
+        refusedSegments.clear(); _segmentsRefused.value = false; _hdrDetected.value = false
         // A new tune supersedes any wait the previous channel was serving (the user zapped away).
         cancelProviderBackOff()
         mainHandler.removeCallbacks(stallWatchdog); mainHandler.removeCallbacks(progressWatchdog); mainHandler.removeCallbacks(fpsFastRefresh)

@@ -14,7 +14,8 @@ class LiveRoutingTest {
         pin: Boolean? = null,
         drm: Boolean = false,
         refuses: Boolean = false,
-    ) = LiveRouting.decide(setting, pin, drm, refuses)
+        hdrSdr: Boolean = false,
+    ) = LiveRouting.decide(setting, pin, drm, refuses, hdrToneMapToSdr = hdrSdr)
 
     @Test
     fun `the setting decides an unpinned channel`() {
@@ -57,5 +58,18 @@ class LiveRoutingTest {
         assertEquals("mpv (panel refuses segments)", decide(refuses = true).why)
         assertFalse(decide(EnginePreference.EXO_ONLY, refuses = true).onMpv)
         assertFalse(decide(EnginePreference.EXO_FIRST, pin = false, refuses = true).onMpv)
+    }
+
+    @Test
+    fun `a learned HDR stream routes to mpv for tone-mapping only while both engines are allowed`() {
+        val r = decide(hdrSdr = true)
+        assertTrue(r.onMpv)
+        assertTrue(r.hdrToneMapped)
+        assertEquals("mpv (hdr tone-mapped to sdr)", r.why)
+        assertFalse(decide(EnginePreference.EXO_ONLY, hdrSdr = true).onMpv)
+        assertFalse(decide(pin = false, hdrSdr = true).onMpv)
+        val drm = decide(pin = true, drm = true, hdrSdr = true)
+        assertFalse(drm.onMpv)
+        assertFalse(drm.hdrToneMapped)
     }
 }

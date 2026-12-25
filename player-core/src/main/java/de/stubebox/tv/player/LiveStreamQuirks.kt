@@ -138,6 +138,7 @@ object LiveStreamQuirks {
     private val segmentRefusingHosts = ConcurrentHashMap.newKeySet<String>()
     private val singleSessionHosts = ConcurrentHashMap.newKeySet<String>()
     private val brokenTimestampStreams = urlLessonSet()
+    private val hdrStreams = urlLessonSet()
     private val noHlsVariantStreams = urlLessonSet()
     private val noHlsVariantMpvStreams = urlLessonSet()
     private val tolerantDemuxStreams = urlLessonSet()
@@ -425,6 +426,25 @@ object LiveStreamQuirks {
     fun hasBrokenTimestamps(url: String): Boolean = url in brokenTimestampStreams
 
     /**
+     * This stream's picture is HDR (PQ/HLG), learned from an ExoPlayer format. Keyed like the other
+     * URL lessons but on a normalised address: the `.ts`/`.m3u8` spelling is a routing choice
+     * (Prefer-HLS rewrites it), not a different stream, so both spellings must find the lesson.
+     */
+    fun rememberHdr(url: String) { hdrStreams += hdrKey(url) }
+
+    fun isHdr(url: String): Boolean = hdrKey(url) in hdrStreams
+
+    private fun hdrKey(url: String): String {
+        val noQuery = url.substringBefore('?')
+        val lower = noQuery.lowercase()
+        return when {
+            lower.endsWith(".ts") -> noQuery.dropLast(3)
+            lower.endsWith(".m3u8") -> noQuery.dropLast(5)
+            else -> noQuery
+        }
+    }
+
+    /**
      * Record that this channel has no `.m3u8` sibling **the given engine can play**, so "Prefer HLS"
      * must be ignored for it there.
      *
@@ -578,7 +598,7 @@ object LiveStreamQuirks {
     internal fun clearForTest() {
         hlsRedirectHosts.clear(); hlsRedirectStreams.clear(); mixedHlsHosts.clear(); segmentRefusingHosts.clear(); singleSessionHosts.clear()
         dashRedirectHosts.clear()
-        brokenTimestampStreams.clear(); softwareArchiveHosts.clear()
+        brokenTimestampStreams.clear(); hdrStreams.clear(); softwareArchiveHosts.clear()
         noHlsVariantStreams.clear(); noHlsVariantMpvStreams.clear(); prerollDefeatedStreams.clear()
         tolerantDemuxStreams.clear()
         uaBlockingHosts.clear(); providerMessages.clear()

@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.8 — 2026-12-25
+
+### 🐛 Fixes
+
+- **HDR-only streams can be tone-mapped to SDR** (Prefer SDR now also covers streams with no SDR variant)
+
 ## core-1.3.7 — 2026-12-25
 
 ### 🐛 Fixes

@@ -65,6 +65,9 @@ class LiveTuneController(
         suspend fun pin(channel: ChannelEntity, onMpv: Boolean)
         suspend fun globalPreference(): EnginePreference
         /** Settings → "Give up on a channel after", in seconds; 0 is Never. */
+        /** Settings -> Prefer SDR: an HDR-only stream is tone-mapped to SDR on mpv instead. */
+        suspend fun preferSdr(): Boolean = false
+
         suspend fun globalBudgetSecs(): Int
         fun meta(channel: ChannelEntity): MediaMeta
         /** Mirror a ladder decision into the user-visible playback error log. */
@@ -182,6 +185,12 @@ class LiveTuneController(
     private var mpvOutcomeJob: Job? = null
     private var mpvHandoffJob: Job? = null
     private var exoHandoffJob: Job? = null
+    private var hdrWatchJob: Job? = null
+
+    /** This tune reached mpv for HDR->SDR tone-mapping (Prefer SDR); carried on every [LiveRequest]. */
+    private var hdrToneMapThisTune = false
+    /** A mid-tune HDR detection may hand this tune to mpv (no pin, no DRM, handover allowed). */
+    private var hdrHandoverAllowed = false
     private var deadlineJob: Job? = null
 
     // --- Entry points -----------------------------------------------------------------------------
@@ -225,13 +234,21 @@ class LiveTuneController(
         val setting = source?.liveEnginePreference
             ?.let { name -> EnginePreference.entries.firstOrNull { it.name == name } }
             ?: host.globalPreference()
+        val pin = host.enginePin(channel)
+        val hdrSdr = host.preferSdr() && !host.needsResolve(source) &&
+            LiveStreamQuirks.isHdr(channel.playStreamUrl(source))
         val route = LiveRouting.decide(
             setting = setting,
-            pin = host.enginePin(channel),
+            pin = pin,
             drmProtected = channel.drmConfig != null,
             panelRefusesSegments = panelRefusesSegments(channel, source),
             untrustedCertificate = panelCertificateUntrusted(channel, source),
+            hdrToneMapToSdr = hdrSdr,
         )
+        hdrToneMapThisTune = route.hdrToneMapped
+        // A mid-tune HDR detection may hand this tune to mpv for tone-mapping, but only where the
+        // ladder may move at all: unpinned, unprotected, and a setting that permits handovers.
+        hdrHandoverAllowed = !route.hdrToneMapped && pin == null && setting.allowsHandover && channel.drmConfig == null
         engineLog("tune '${channel.name}' -> ${route.why} [${route.preference.name}]")
         // "Give up after" counts from here: the wait for a saved copy's first data is part of the tune.
         val startedAtMs = host.nowMs()
@@ -291,7 +308,10 @@ class LiveTuneController(
             host.pin(channel, goToMpv)
             val source = host.sourceOf(channel.sourceId)
             arm(channel, source, EnginePreference.onlyOn(goToMpv), token)
-            if (goToMpv) startOnMpv(channel, source, "user chose compatibility mode", token)
+            if (goToMpv) {
+                hdrToneMapThisTune = host.preferSdr() && LiveStreamQuirks.isHdr(channel.streamUrl)
+                startOnMpv(channel, source, "user chose compatibility mode", token)
+            }
             else switchToExo(channel, source, token)
         }
     }
@@ -828,6 +848,19 @@ class LiveTuneController(
             )
         }
     }
+        // HDR-only under Prefer SDR: the picture ExoPlayer is showing is washed out on this TV,
+        // so hand the channel to mpv (GPU path, tone-mapped to SDR) inside this same tune. mpv
+        // keeps the full ladder (MPV_FIRST), so a copy-path failure still falls back to ExoPlayer.
+        hdrWatchJob?.cancel()
+        hdrWatchJob = scope.launch {
+            if (!hdrHandoverAllowed) return@launch
+            engines.exoHdrDetected.first { it }
+            if (!isStillExo(token) || !host.preferSdr()) return@launch
+            engineLog("'${channel.name}' is HDR - handing to mpv to tone-map it to SDR")
+            hdrToneMapThisTune = true
+            arm(channel, source, EnginePreference.firstOn(true), token)
+            startOnMpv(channel, source, "hdr tone-mapped to sdr", token)
+        }
 
     /**
      * mpv runs its own retry and format ladder first, so its deadline is looser than ExoPlayer's.
@@ -989,6 +1022,7 @@ class LiveTuneController(
         mpvOutcomeJob?.cancel()
         mpvHandoffJob?.cancel()
         exoHandoffJob?.cancel()
+        hdrWatchJob?.cancel()
         deadlineJob?.cancel()
     }
 
@@ -1063,6 +1097,7 @@ class LiveTuneController(
         drmConfig = channel.drmConfig,
         manifestType = channel.manifestType,
         directSource = channel.directSource,
+        hdrToneMapToSdr = hdrToneMapThisTune,
     )
 
     /** Routing decisions go to logcat unconditionally (`adb logcat -s LiveEngine`) and to the
@@ -1116,6 +1151,8 @@ class LiveTuneController(
         // autoplay — is routed and budgeted by the stored settings, never by defaults.
         override suspend fun globalPreference(): EnginePreference =
             PlaybackSettings.await(settings).liveEnginePreference
+
+        override suspend fun preferSdr(): Boolean = settings.preferSdr.first()
 
         override suspend fun globalBudgetSecs(): Int = PlaybackSettings.await(settings).liveTuneTimeoutSecs
 

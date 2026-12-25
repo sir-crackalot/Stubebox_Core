@@ -17,6 +17,8 @@ object LiveRouting {
         val preference: EnginePreference,
         /** One line for the support log: which engine, and which rule chose it. */
         val why: String,
+        /** True when mpv was chosen so it tone-maps an HDR-only stream to SDR (Prefer SDR). */
+        val hdrToneMapped: Boolean = false,
     )
 
     /**
@@ -42,11 +44,13 @@ object LiveRouting {
         drmProtected: Boolean,
         panelRefusesSegments: Boolean,
         untrustedCertificate: Boolean = false,
+        hdrToneMapToSdr: Boolean = false,
     ): Route {
         val lessonApplies = pin == null && setting.allowsHandover
         val refusing = lessonApplies && panelRefusesSegments
         val untrusted = lessonApplies && untrustedCertificate
-        val onMpv = !drmProtected && (pin ?: (refusing || untrusted || setting.startsOnMpv))
+        val hdrLesson = lessonApplies && hdrToneMapToSdr
+        val onMpv = !drmProtected && (pin ?: (refusing || untrusted || hdrLesson || setting.startsOnMpv))
         val preference = when {
             drmProtected -> EnginePreference.EXO_ONLY
             setting.allowsHandover -> EnginePreference.firstOn(onMpv)
@@ -59,8 +63,9 @@ object LiveRouting {
             pin != null -> "$engine (pinned)"
             refusing -> "mpv (panel refuses segments)"
             untrusted -> "mpv (untrusted certificate)"
+            hdrLesson -> "mpv (hdr tone-mapped to sdr)"
             else -> "$engine (setting)"
         }
-        return Route(onMpv, preference, why)
+        return Route(onMpv, preference, why, hdrToneMapped = hdrLesson && onMpv)
     }
 }

@@ -1,5 +1,7 @@
 package de.stubebox.tv.player
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -16,6 +18,8 @@ data class LiveRequest(
     val drmConfig: String?,
     val manifestType: String?,
     val directSource: String?,
+    /** Play on mpv's GPU path with SDR tone-mapping (HDR-only stream, Prefer SDR). */
+    val hdrToneMapToSdr: Boolean = false,
 )
 
 /**
@@ -33,6 +37,9 @@ data class HandOver(val text: String, val httpStatus: Int? = null) {
             HandOver("$text: $detail", detail?.let { PlayerErrors.httpStatusIn(it) })
     }
 }
+
+/** Shared never-HDR signal for engines that cannot detect HDR (test fakes). */
+private val EXO_HDR_NEVER = MutableStateFlow(false)
 
 /** What mpv did with a channel it was just given: playback started, or an error. */
 data class MpvOutcome(val opened: Boolean, val error: String?)
@@ -64,6 +71,9 @@ interface LiveEngines {
     val exoStillReconnecting: Boolean get() = false
     /** ExoPlayer cannot play this stream's content (see [LivePreviewEngine.contentBroken]). */
     val exoContentBroken: Boolean get() = false
+    /** ExoPlayer's current stream is HDR (PQ/HLG) - see [LivePreviewEngine.hdrDetected]. */
+    val exoHdrDetected: StateFlow<Boolean> get() = EXO_HDR_NEVER
+
     /** Whether mpv holds a stream (full-screen live, a film, a catch-up). */
     val mpvHasStream: Boolean
 
@@ -131,6 +141,7 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: StubeboxPl
     override val exoFailed: Boolean get() = exo.state.value == LivePreviewEngine.State.ERROR
     override val exoStillReconnecting: Boolean get() = exo.stillReconnecting
     override val exoContentBroken: Boolean get() = exo.contentBroken
+    override val exoHdrDetected: StateFlow<Boolean> get() = exo.hdrDetected
     override val mpvHasStream: Boolean get() = mpv.hasActiveStream
 
     override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) = exo.play(url, muted, request)
@@ -165,6 +176,7 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: StubeboxPl
         contentKey = request.meta.contentKey,
         livePrerollSecsOverride = request.prerollSecs,
         liveBufferOverride = request.liveBuffer,
+        hdrToneMapToSdr = request.hdrToneMapToSdr,
     )
 
     override fun mpvStop() = mpv.stop()

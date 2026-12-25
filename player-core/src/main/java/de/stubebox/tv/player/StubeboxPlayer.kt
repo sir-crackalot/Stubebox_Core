@@ -844,6 +844,9 @@ class StubeboxPlayer(
         val lightDecode = item.forceSoftwareThisLoad && lowSpecDevice
         setPropertyString("vd-lavc-skiploopfilter", if (lightDecode) "nonref" else "default")
         setPropertyString("vd-lavc-fast", if (lightDecode) "yes" else "no")
+        // HDR tone-mapped to SDR on the GPU path: bt.2390 is the SDR tone curve mpv applies there
+        // (lowSpec keeps the cheap clip set at init). Meaningless on the direct path, never set then.
+        if (item.hdrToneMapThisLoad && !lowSpecDevice) setPropertyString("tone-mapping", "bt.2390")
     }
 
     /**
@@ -2966,6 +2969,8 @@ class StubeboxPlayer(
         vodEngineOverride: de.stubebox.tv.core.player.EnginePreference? = null,
         /** v44 — see [MediaMeta.trackKey]; null keys the remembered tracks on [contentKey]. */
         trackKey: String? = null,
+        /** HDR-only live stream with Prefer SDR on: play through the GPU path, tone-mapped to SDR. */
+        hdrToneMapToSdr: Boolean = false,
     ) {
         this.vodEngineOverride = vodEngineOverride
         // The provider belongs to the load. A VOD load with none clears whatever the previous
@@ -2995,6 +3000,7 @@ class StubeboxPlayer(
             muted,
             isArchive = isArchive,
             startPaused = startPaused,
+            hdrToneMapToSdr = hdrToneMapToSdr,
         )
     }
 
@@ -3166,6 +3172,7 @@ class StubeboxPlayer(
         resetRetries: Boolean = true,
         isArchive: Boolean = false,
         startPaused: Boolean = false,
+        hdrToneMapToSdr: Boolean = false,
     ) {
         // Internal retries keep the current item's notice; a new item must never inherit it.
         if (resetRetries) clearToast()
@@ -3258,9 +3265,9 @@ class StubeboxPlayer(
             // of the direct surface. On the TCL the direct decoder froze on an archive's first frame in about
             // one open in four and took mpv's core lock with it, so nothing could reset or retry; the
             // copy path never hands the decoder the surface. Archives are ≤1080p, where the copy is cheap.
-            val wantCopy = isArchive && !wantSoftware && !glUnsupported && hwDecoding
+            val wantCopy = (isArchive || hdrToneMapToSdr) && !wantSoftware && !glUnsupported && hwDecoding
             val needReconfig = item.forceSoftwareThisLoad != wantSoftware || item.ccSoftwareOverride ||
-                item.forceCopyThisLoad != wantCopy
+                item.forceCopyThisLoad != wantCopy || item.hdrToneMapThisLoad != hdrToneMapToSdr
             // THE reset. Everything a new item must not inherit is in [ItemState]; the values that are not
             // simply cleared are handed to the constructor, so the whole thing stays one statement.
             item = ItemState(
@@ -3268,6 +3275,7 @@ class StubeboxPlayer(
                 archiveThisItem = isArchive,
                 forceSoftwareThisLoad = wantSoftware,
                 forceCopyThisLoad = wantCopy,
+                hdrToneMapThisLoad = hdrToneMapToSdr && wantCopy,
                 // Already on the copy rung: the rescue ladder goes on to software, not back to copy.
                 triedCopyRescue = wantCopy,
             )
@@ -6117,6 +6125,8 @@ internal data class ItemState(
      *  only for a catch-up archive, whose first frame froze the direct path; otherwise it exists
      *  for the 4K file the direct path cannot open at all. */
     @field:Volatile var forceCopyThisLoad: Boolean = false,
+    /** HDR-only item played through the copy/GPU path so mpv tone-maps it to SDR (Prefer SDR). */
+    @field:Volatile var hdrToneMapThisLoad: Boolean = false,
     @field:Volatile var triedCopyRescue: Boolean = false,
     /** A catch-up that dropped too many frames on the copy path was moved to the direct path: once only. */
     @field:Volatile var triedDirectAfterDrops: Boolean = false,

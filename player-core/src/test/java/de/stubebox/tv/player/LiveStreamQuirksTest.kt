@@ -26,6 +26,18 @@ class LiveStreamQuirksTest {
         assertFalse(LiveStreamQuirks.isKnownDashHost(url))
     }
 
+    @Test
+    fun `an HDR lesson matches the same stream under its ts and m3u8 spellings only`() {
+        val ts = "http://panel.example:80/live/user/pass/136875.ts"
+        val m3u8 = "http://panel.example:80/live/user/pass/136875.m3u8"
+        val sibling = "http://panel.example:80/live/user/pass/999.ts"
+        LiveStreamQuirks.rememberHdr(ts)
+        assertTrue(LiveStreamQuirks.isHdr(ts))
+        assertTrue(LiveStreamQuirks.isHdr(m3u8))
+        assertTrue(LiveStreamQuirks.isHdr(ts + "?token=abc"))
+        assertFalse(LiveStreamQuirks.isHdr(sibling))
+    }
+
     // --- ".ts that is really HLS" ------------------------------------------------------------------
 
     @Test
