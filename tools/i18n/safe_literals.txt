@@ -6544,8 +6544,8 @@
 1	protocol	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	#EXTM3U
 1	protocol	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	$rewritten?$query
 1	log	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	${it.kind.name.lowercase()} ${it.host}
-2	protocol	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	.m3u8
-1	protocol	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	.ts
+3	protocol	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	.m3u8
+2	protocol	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	.ts
 1	protocol	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	://
 1	log	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	LiveEngine
 1	regex	player-core/src/main/java/de/stubebox/tv/player/LiveStreamQuirks.kt	Will (?:reconnect|retry) at (\\d+) in .*End of file
