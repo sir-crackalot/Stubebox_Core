@@ -903,6 +903,24 @@ class LivePreviewEngine(
                             "frames=$frames dropped=$dropped isPlaying=${p.isPlaying}",
                     )
                 }
+                // Download halted mid-live (the panel closed the .ts connection): the buffered-ahead
+                // falls at realtime pace poll after poll while the position advances. Reconnect
+                // while seconds of buffer remain instead of playing out to ENDED and then waiting
+                // out the backoff - immediate and not ladder-counted, like a session rotation.
+                val bufferAhead = p.totalBufferedDuration
+                if (bufferAhead >= 0L) {
+                    val prevBufferAhead = tune.lastBufferAheadMs
+                    tune.lastBufferAheadMs = bufferAhead
+                    if (prevBufferAhead >= 0L && bufferAhead < prevBufferAhead - 1500L && bufferAhead < 14000L) {
+                        if (++tune.bufferDrainPolls >= 2) {
+                            tune.bufferDrainPolls = 0
+                            LiveDiagnosticsLog.event("progressWatchdog: buffer draining with no refill (ahead=${bufferAhead}ms) - reconnecting before it empties")
+                            reconnect("buffer draining - no refill", immediate = true, sessionBusy = true); return
+                        }
+                    } else {
+                        tune.bufferDrainPolls = 0
+                    }
+                }
                 // Audio output health. Runs in EVERY surround mode including "Surround" — a user who asked
                 // for 5.1 did not ask for silence — and cannot be turned off. On a hit the session latches
                 // to stereo (which every engine reads) and this channel is rebuilt on a stereo-only sink.
@@ -989,6 +1007,7 @@ class LivePreviewEngine(
                 }
             } else {
                 tune.frozenChecks = 0; tune.lastProgressPos = -1L; tune.lastProgressWallMs = 0L
+                tune.lastBufferAheadMs = -1L; tune.bufferDrainPolls = 0
                 dropWatch.reset(); smoothWatch.reset()
             }
             mainHandler.postDelayed(this, PROGRESS_CHECK_MS)
@@ -3913,6 +3932,10 @@ internal data class TuneState(
     @field:Volatile var lastVideoDecoderHardware: Boolean? = null,
     var hasPlayed: Boolean = false,
     var retryCount: Int = 0,
+    /** Buffered-ahead at the previous progress poll (-1 = none yet); see the drain check in the progress watchdog. */
+    var lastBufferAheadMs: Long = -1L,
+    /** Consecutive polls spent draining with no refill (a halted download playing out its buffer). */
+    var bufferDrainPolls: Int = 0,
     /** Errors after the first frame that say the stream's *content* is unplayable here (see
      *  [LivePreviewEngine.isContentFailure]); reset by sustained playback. */
     var contentFailures: Int = 0,

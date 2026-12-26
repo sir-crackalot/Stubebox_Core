@@ -290,7 +290,7 @@ object PlaybackErrorLog {
      * needs no storage permission and creates the standard folder when necessary; Android 8–9 creates
      * the directory directly. Runs synchronously on the caller's IO dispatcher; the file is a few kB.
      */
-    fun export(context: Context): String? = runCatching {
+    fun export(context: Context, extraTitle: String? = null, extraText: String? = null): String? = runCatching {
         val appContext = context.applicationContext
         val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
         val text = buildString {
@@ -316,6 +316,10 @@ object PlaybackErrorLog {
             if (live.isNotBlank()) {
                 appendLine("--- live diagnostics (most recent) ---")
                 appendLine(live)
+            }
+            if (extraText != null && extraText.isNotBlank()) {
+                appendLine("--- " + (extraTitle ?: "extra diagnostics") + " (most recent) ---")
+                appendLine(extraText.trim())
             }
         }
         writeToDownloads(appContext, text)

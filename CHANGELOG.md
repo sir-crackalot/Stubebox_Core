@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.13 — 2026-12-26
+
+### Fixes
+- **Playback report can carry extra diagnostics**: `PlaybackErrorLog.export` accepts an optional title/text pair that is appended as its own section, so feature logs (e.g. Kodi) can ride along in `stubebox-playback-report.txt`.
+- **Live buffer drain reconnects early**: when a panel closes the .ts connection mid-live, ExoPlayer reconnects while seconds of buffer remain instead of playing out to ENDED and waiting through the backoff delays.
+
 ## core-1.3.12 — 2026-12-26
 
 ### Fixes
