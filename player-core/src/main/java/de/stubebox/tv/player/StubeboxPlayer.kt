@@ -707,6 +707,10 @@ class StubeboxPlayer(
     /** Bumped by every surface attach and detach, so a queued attach for a surface that has since gone is
      *  skipped instead of handing mpv a dead surface (and holding up the detach behind it). */
     @Volatile private var surfaceGeneration = 0
+
+    /** Last surface-swap reload (elapsedRealtime). One window change can attach twice in quick
+     *  succession; without this it would reload twice and the second loadfile lands mid-open. */
+    @Volatile private var lastSurfaceSwapReloadMs = 0L
     private var pendingUrlField: String? = null
     private var pendingUrl: String?
         get() = pendingUrlField
@@ -4473,7 +4477,7 @@ class StubeboxPlayer(
         // waiting for its surface (pendingUrl) opens there by itself - no reload needed.
         val replacedLiveSurface = surfaceAttached && attachedSurface != null && attachedSurface !== surface &&
             !exoActive && !load.pendingExoStart && pendingUrl == null && currentUrl != null &&
-            mpvHasActiveFile.get() && !_audioOnly.value
+            mpvHasActiveFile.get() && !_audioOnly.value && useDirect()
         attachedSurface = surface
         surfaceAttached = true
         val gen = ++surfaceGeneration
@@ -4521,6 +4525,19 @@ class StubeboxPlayer(
             if (replacedLiveSurface) {
                 // Rebuild the decoder on the new surface (see replacedLiveSurface): a vo
                 // reinit alone leaves the released codec's dead chain in place.
+                val now = android.os.SystemClock.elapsedRealtime()
+                if (now - lastSurfaceSwapReloadMs < 4000L) return@mpvAsync
+                lastSurfaceSwapReloadMs = now
+                // A VOD rebuilds on the copy path (mediacodec-copy + gpu): that decoder never
+                // renders to the surface, so the NEXT swap cannot kill it again - this reload
+                // is a one-off per item instead of one per window change. Live keeps the
+                // direct reload (cheap: it reopens at the live edge, no seek). Copy/software
+                // playback never reaches here (see the useDirect() guard) - the vo reinit
+                // above is all a swap needs there.
+                if (!isLiveContent) {
+                    item.forceCopyThisLoad = true
+                    applyRenderConfig()
+                }
                 scope.launch { if (!exoActive) reloadCurrentInPlace() }
             }
         }

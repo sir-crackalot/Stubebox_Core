@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.11 — 2026-12-26
+
+### Fixes
+
+- **mpv surface swaps stop reloading the item**: a VOD rebuilds once on the copy path (its decoder no longer renders to the surface), and copy/software playback no longer reloads on every window change.
+
 ## core-1.3.10 — 2026-12-25
 
 ### 🐛 Fixes
