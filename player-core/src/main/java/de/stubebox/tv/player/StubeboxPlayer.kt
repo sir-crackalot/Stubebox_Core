@@ -4466,6 +4466,14 @@ class StubeboxPlayer(
     fun attachSurface(surface: Surface) {
         assertMainThread("attachSurface")
         ensureInit()
+        // A swap onto a different surface while a file is playing: the hardware decoder is
+        // bound to the previous surface and dies rendering to it once that surface is gone
+        // (obsolete surface -> released codec -> dead video chain, audio only). The worker
+        // task below therefore reloads the current item onto the new surface. A load already
+        // waiting for its surface (pendingUrl) opens there by itself - no reload needed.
+        val replacedLiveSurface = surfaceAttached && attachedSurface != null && attachedSurface !== surface &&
+            !exoActive && !load.pendingExoStart && pendingUrl == null && currentUrl != null &&
+            mpvHasActiveFile.get() && !_audioOnly.value
         attachedSurface = surface
         surfaceAttached = true
         val gen = ++surfaceGeneration
@@ -4507,9 +4515,14 @@ class StubeboxPlayer(
             setPropertyString("vo", "null")
             setPropertyString("vo", targetVo())
             if (surfaceW > 0 && surfaceH > 0) {
-                setPropertyString("android-surface-size", "${surfaceW}x$surfaceH}")
+                setPropertyString("android-surface-size", "${surfaceW}x${surfaceH}")
             }
             LiveDiagnosticsLog.event("mpv surface attached in ${android.os.SystemClock.elapsedRealtime() - t0}ms, pending load=$pendingLoad")
+            if (replacedLiveSurface) {
+                // Rebuild the decoder on the new surface (see replacedLiveSurface): a vo
+                // reinit alone leaves the released codec's dead chain in place.
+                scope.launch { if (!exoActive) reloadCurrentInPlace() }
+            }
         }
         // Flush a load that was waiting for the surface (so video output inits correctly the first time).
         pendingUrl?.let { startLoad(it) }

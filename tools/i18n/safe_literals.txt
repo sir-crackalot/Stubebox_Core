@@ -7330,4 +7330,4 @@
 1	log	player-core/src/main/java/de/stubebox/tv/player/LiveRouting.kt	mpv (hdr tone-mapped to sdr)
 1	log	player-core/src/main/java/de/stubebox/tv/player/LiveTuneController.kt	'${channel.name}' is HDR - handing to mpv to tone-map it to SDR
 1	log	player-core/src/main/java/de/stubebox/tv/player/LiveTuneController.kt	hdr tone-mapped to sdr
-1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	${surfaceW}x$surfaceH}
+1	technical	player-core/src/main/java/de/stubebox/tv/player/StubeboxPlayer.kt	${surfaceW}x${surfaceH}

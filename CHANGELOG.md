@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.10 — 2026-12-25
+
+### 🐛 Fixes
+
+- **mpv preview picture survives surface swaps** (the item reloads onto the new surface instead of dying on the obsolete one; also fixes the surface-size value)
+
 ## core-1.3.9 — 2026-12-25
 
 ### 🐛 Fixes
