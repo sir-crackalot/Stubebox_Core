@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.12 — 2026-12-26
+
+### Fixes
+
+- **mpv window swaps no longer stall**: the forced vo reinit now runs only on the direct surface path; the copy/gpu path just rebinds its output, so switching windows or full screen no longer freezes the picture or drops the sound for half a second.
+
 ## core-1.3.11 — 2026-12-26
 
 ### Fixes
