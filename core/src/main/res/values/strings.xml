@@ -59,6 +59,8 @@
     <string name="common_nav_movies">Movies</string>
     <!-- Translators: Navigation label for the Series screen in the sidebar. -->
     <string name="common_nav_series">Series</string>
+    <!-- Translators: Navigation label for the Kodi screen in the sidebar. -->
+    <string name="common_nav_kodi">Kodi</string>
     <!-- Translators: Navigation label for the Downloads screen in the sidebar. Also used in download notifications. -->
     <string name="common_nav_downloads">Downloads</string>
     <!-- Translators: Navigation label for the TV Guide screen in the sidebar. -->

@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">Canlı TV</string>
     <string name="common_nav_movies">Filmler</string>
     <string name="common_nav_series">Diziler</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">İndirilenler</string>
     <string name="common_nav_guide">TV Rehberi</string>
     <string name="common_nav_guide_short">Rehber</string>

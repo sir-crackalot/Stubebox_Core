@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">ТБ наживо</string>
     <string name="common_nav_movies">Фільми</string>
     <string name="common_nav_series">Серіали</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">Завантаження</string>
     <string name="common_nav_guide">Програма передач</string>
     <string name="common_nav_guide_short">Програма передач</string>

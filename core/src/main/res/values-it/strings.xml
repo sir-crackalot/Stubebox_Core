@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">TV in diretta</string>
     <string name="common_nav_movies">Film</string>
     <string name="common_nav_series">Serie</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">Download</string>
     <string name="common_nav_guide">Guida TV</string>
     <string name="common_nav_guide_short">Guida TV</string>

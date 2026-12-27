@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">Telewizja na żywo</string>
     <string name="common_nav_movies">Filmy</string>
     <string name="common_nav_series">Seriale</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">Pobrane</string>
     <string name="common_nav_guide">Przewodnik TV</string>
     <string name="common_nav_guide_short">Program</string>

@@ -9,6 +9,11 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.14 — 2026-12-27
+
+### Features
+- **Kodi section**: new browse destination `KODI` between Series and Downloads, always visible (like Home/Sports) in dynamic mode and hideable by name in static mode; gets the `common_nav_kodi` label in every locale.
+
 ## core-1.3.13 — 2026-12-26
 
 ### Fixes

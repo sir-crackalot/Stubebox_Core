@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">البث التلفزيوني المباشر</string>
     <string name="common_nav_movies">أفلام</string>
     <string name="common_nav_series">مسلسلات</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">التنزيلات</string>
     <string name="common_nav_guide">دليل البرامج</string>
     <string name="common_nav_guide_short">الدليل</string>

@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">Živé vysílání</string>
     <string name="common_nav_movies">Filmy</string>
     <string name="common_nav_series">Seriály</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">Stahování</string>
     <string name="common_nav_guide">TV program</string>
     <string name="common_nav_guide_short">Program</string>

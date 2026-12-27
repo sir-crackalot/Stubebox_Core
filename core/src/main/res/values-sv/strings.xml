@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">Live-tv</string>
     <string name="common_nav_movies">Filmer</string>
     <string name="common_nav_series">Serier</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">Nedladdningar</string>
     <string name="common_nav_guide">Programguide</string>
     <string name="common_nav_guide_short">Guide</string>

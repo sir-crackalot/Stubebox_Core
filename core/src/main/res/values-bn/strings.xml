@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">লাইভ টিভি</string>
     <string name="common_nav_movies">সিনেমা</string>
     <string name="common_nav_series">সিরিজ</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">ডাউনলোড</string>
     <string name="common_nav_guide">অনুষ্ঠান নির্দেশিকা</string>
     <string name="common_nav_guide_short">গাইড</string>

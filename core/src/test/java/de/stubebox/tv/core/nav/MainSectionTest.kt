@@ -20,7 +20,7 @@ class MainSectionTest {
         for (live in listOf(false, true)) for (movies in listOf(false, true)) for (series in listOf(false, true)) {
             assertTrue(MainSection.SPORTS in MainSection.dynamicVisible(live, movies, series))
         }
-        assertEquals(setOf(MainSection.HOME, MainSection.SPORTS), MainSection.dynamicVisible(false, false, false))
+        assertEquals(setOf(MainSection.HOME, MainSection.SPORTS, MainSection.KODI), MainSection.dynamicVisible(false, false, false))
     }
 
     @Test
@@ -28,5 +28,14 @@ class MainSectionTest {
         // An existing user's hidden set never names SPORTS, so the update shows it.
         assertTrue(MainSection.SPORTS in MainSection.staticVisible(setOf("MOVIES", "DOWNLOADS", "GONE")))
         assertFalse(MainSection.SPORTS in MainSection.staticVisible(setOf("SPORTS")))
+        assertTrue(MainSection.KODI in MainSection.staticVisible(setOf(MainSection.MOVIES.name, MainSection.DOWNLOADS.name)))
+        assertFalse(MainSection.KODI in MainSection.staticVisible(setOf(MainSection.KODI.name)))
+    }
+
+    @Test
+    fun `kodi sits right after Series in the browse order`() {
+        val order = MainSection.browseOrder
+        assertEquals(order.indexOf(MainSection.SERIES) + 1, order.indexOf(MainSection.KODI))
+        assertTrue(MainSection.KODI.isBrowse)
     }
 }

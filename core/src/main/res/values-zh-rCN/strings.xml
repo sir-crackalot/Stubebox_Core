@@ -29,6 +29,7 @@
     <string name="common_nav_live_tv">直播电视</string>
     <string name="common_nav_movies">电影</string>
     <string name="common_nav_series">剧集</string>
+    <string name="common_nav_kodi">Kodi</string>
     <string name="common_nav_downloads">下载内容</string>
     <string name="common_nav_guide">节目指南</string>
     <string name="common_nav_guide_short">节目单</string>
