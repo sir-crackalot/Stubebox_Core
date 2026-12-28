@@ -30,6 +30,7 @@
     <string name="common_nav_movies">Filmer</string>
     <string name="common_nav_series">Serier</string>
     <string name="common_nav_kodi">Kodi</string>
+    <string name="common_nav_youtube">YouTube</string>
     <string name="common_nav_downloads">Nedlastinger</string>
     <string name="common_nav_guide">Programoversikt</string>
     <string name="common_nav_guide_short">Program</string>

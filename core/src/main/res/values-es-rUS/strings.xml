@@ -30,6 +30,7 @@
     <string name="common_nav_movies">Películas</string>
     <string name="common_nav_series">Series</string>
     <string name="common_nav_kodi">Kodi</string>
+    <string name="common_nav_youtube">YouTube</string>
     <string name="common_nav_downloads">Descargas</string>
     <string name="common_nav_guide">Guía de TV</string>
     <string name="common_nav_guide_short">Guía</string>

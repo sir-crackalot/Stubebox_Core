@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.3.15 — 2026-12-28
+
+### Features
+- **YouTube section**: new browse destination `YOUTUBE` right after Kodi, always visible (like Home/Sports/Kodi) in dynamic mode and hideable by name in static mode; gets the `common_nav_youtube` label in every locale.
+- **YouTube glyph**: new `YOUTUBE` entry in `StageGlyph` (rounded rectangle with play triangle) for the rail/tab bar icon.
+
 ## core-1.3.14 — 2026-12-27
 
 ### Features

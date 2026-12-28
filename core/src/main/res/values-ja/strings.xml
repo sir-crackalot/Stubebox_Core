@@ -30,6 +30,7 @@
     <string name="common_nav_movies">映画</string>
     <string name="common_nav_series">シリーズ</string>
     <string name="common_nav_kodi">Kodi</string>
+    <string name="common_nav_youtube">YouTube</string>
     <string name="common_nav_downloads">ダウンロード</string>
     <string name="common_nav_guide">番組表</string>
     <string name="common_nav_guide_short">番組表</string>

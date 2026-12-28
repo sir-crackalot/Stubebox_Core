@@ -30,6 +30,7 @@
     <string name="common_nav_movies">സിനിമകൾ</string>
     <string name="common_nav_series">സീരീസ്</string>
     <string name="common_nav_kodi">Kodi</string>
+    <string name="common_nav_youtube">YouTube</string>
     <string name="common_nav_downloads">ഡൗൺലോഡുകൾ</string>
     <string name="common_nav_guide">പരിപാടികളുടെ ഗൈഡ്</string>
     <string name="common_nav_guide_short">ഗൈഡ്</string>

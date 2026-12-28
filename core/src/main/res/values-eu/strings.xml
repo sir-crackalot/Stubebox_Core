@@ -30,6 +30,7 @@
     <string name="common_nav_movies">Filmak</string>
     <string name="common_nav_series">Telesailak</string>
     <string name="common_nav_kodi">Kodi</string>
+    <string name="common_nav_youtube">YouTube</string>
     <string name="common_nav_downloads">Deskargak</string>
     <string name="common_nav_guide">Gida</string>
     <string name="common_nav_guide_short">Telebista-gida</string>

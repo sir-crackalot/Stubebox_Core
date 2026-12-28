@@ -20,7 +20,7 @@ class MainSectionTest {
         for (live in listOf(false, true)) for (movies in listOf(false, true)) for (series in listOf(false, true)) {
             assertTrue(MainSection.SPORTS in MainSection.dynamicVisible(live, movies, series))
         }
-        assertEquals(setOf(MainSection.HOME, MainSection.SPORTS, MainSection.KODI), MainSection.dynamicVisible(false, false, false))
+        assertEquals(setOf(MainSection.HOME, MainSection.SPORTS, MainSection.KODI, MainSection.YOUTUBE), MainSection.dynamicVisible(false, false, false))
     }
 
     @Test
@@ -37,5 +37,15 @@ class MainSectionTest {
         val order = MainSection.browseOrder
         assertEquals(order.indexOf(MainSection.SERIES) + 1, order.indexOf(MainSection.KODI))
         assertTrue(MainSection.KODI.isBrowse)
+    }
+
+    @Test
+    fun `youtube sits right after Kodi in the browse order`() {
+        val order = MainSection.browseOrder
+        assertEquals(order.indexOf(MainSection.KODI) + 1, order.indexOf(MainSection.YOUTUBE))
+        assertTrue(MainSection.YOUTUBE.isBrowse)
+        assertTrue(MainSection.YOUTUBE in MainSection.dynamicVisible(false, false, false))
+        assertTrue(MainSection.YOUTUBE in MainSection.staticVisible(setOf(MainSection.MOVIES.name, MainSection.DOWNLOADS.name)))
+        assertFalse(MainSection.YOUTUBE in MainSection.staticVisible(setOf(MainSection.YOUTUBE.name)))
     }
 }

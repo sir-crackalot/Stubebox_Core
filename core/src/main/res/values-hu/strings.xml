@@ -30,6 +30,7 @@
     <string name="common_nav_movies">Filmek</string>
     <string name="common_nav_series">Sorozatok</string>
     <string name="common_nav_kodi">Kodi</string>
+    <string name="common_nav_youtube">YouTube</string>
     <string name="common_nav_downloads">Letöltések</string>
     <string name="common_nav_guide">Műsorújság</string>
     <string name="common_nav_guide_short">Műsor</string>

@@ -30,6 +30,7 @@
     <string name="common_nav_movies">영화</string>
     <string name="common_nav_series">시리즈</string>
     <string name="common_nav_kodi">Kodi</string>
+    <string name="common_nav_youtube">YouTube</string>
     <string name="common_nav_downloads">다운로드</string>
     <string name="common_nav_guide">편성표</string>
     <string name="common_nav_guide_short">편성표</string>

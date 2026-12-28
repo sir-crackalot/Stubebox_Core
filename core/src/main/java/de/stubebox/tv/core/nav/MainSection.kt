@@ -22,6 +22,8 @@ enum class MainSection(@param:StringRes val labelRes: Int) {
     SERIES(R.string.common_nav_series),
     /** Kodi addons need no playlist rows, so DYNAMIC mode always shows it, like [HOME]. */
     KODI(R.string.common_nav_kodi),
+    /** YouTube (the external TizenTube Cobalt app) needs no playlist rows either, so DYNAMIC mode always shows it, like [HOME]. */
+    YOUTUBE(R.string.common_nav_youtube),
     DOWNLOADS(R.string.common_nav_downloads),
     EPG(R.string.common_nav_guide),
     SETTINGS(R.string.common_nav_settings), // pinned, not part of the browse set
@@ -41,7 +43,7 @@ enum class MainSection(@param:StringRes val labelRes: Int) {
 
     companion object {
         /** Fixed order of the browse items (Settings is pinned separately). */
-        val browseOrder: List<MainSection> = listOf(HOME, LIVE_TV, SPORTS, MOVIES, SERIES, KODI, DOWNLOADS, EPG)
+        val browseOrder: List<MainSection> = listOf(HOME, LIVE_TV, SPORTS, MOVIES, SERIES, KODI, YOUTUBE, DOWNLOADS, EPG)
 
         /** Every browse item — the default value, so a cold start shows a full nav rather than
          *  flickering through an empty one before the first real emission lands. */
@@ -54,13 +56,14 @@ enum class MainSection(@param:StringRes val labelRes: Int) {
 
         /**
          * DYNAMIC-mode rule: which browse items show, given the active playlist's content caps.
-         * Home, Sports and Kodi always; Live and Guide when there are channels; Movies/Series when their
+         * Home, Sports, Kodi and YouTube always; Live and Guide when there are channels; Movies/Series when their
          * tables have rows; Downloads when Movies OR Series exist, because Live has no download.
          */
         fun dynamicVisible(hasLive: Boolean, hasMovies: Boolean, hasSeries: Boolean): Set<MainSection> = buildSet {
             add(HOME)
             add(SPORTS)
             add(KODI)
+            add(YOUTUBE)
             if (hasLive) { add(LIVE_TV); add(EPG) }
             if (hasMovies) add(MOVIES)
             if (hasSeries) add(SERIES)
